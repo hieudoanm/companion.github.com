@@ -163,6 +163,38 @@ const enhanceRepoPage = (): void => {
 
 const LIST_ATTR = 'data-ghc-ci';
 
+const STAR_SVG =
+  '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 .25l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L2.2 4.55l4-.6z"/></svg>';
+const FORK_SVG =
+  '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="3" r="1.8"/><circle cx="8" cy="13" r="1.8"/><path d="M4 4.8v2.4a3.2 3.2 0 0 0 3.2 3.2h1.6A3.2 3.2 0 0 0 12 7.2V4.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+const countFrom = (row: ParentNode, suffix: string): string | null => {
+  const link = row.querySelector(`a[href$="${suffix}"]`);
+  const match = link?.textContent?.match(/[\d][\d.,]*[kKmM]?/);
+  return match ? match[0] : null;
+};
+
+// Climb from the repo-name link to the row that also holds the
+// stargazers/forks links, then read their counts from the DOM.
+const repoCounts = (
+  anchor: HTMLAnchorElement
+): { stars: string | null; forks: string | null } => {
+  let row: HTMLElement | null = anchor.parentElement;
+  for (let i = 0; i < 8 && row; i++) {
+    if (row.querySelector('a[href$="/stargazers"]')) {
+      break;
+    }
+    row = row.parentElement;
+  }
+  if (!row) {
+    return { stars: null, forks: null };
+  }
+  return {
+    stars: countFrom(row, '/stargazers'),
+    forks: countFrom(row, '/forks'),
+  };
+};
+
 const enhanceProfileRepos = (): void => {
   const owner = profileOwnerFromPath(location.pathname, location.search);
   if (!owner) {
@@ -186,17 +218,40 @@ const enhanceProfileRepos = (): void => {
     }
     anchor.dataset.ghcCi = '1';
 
+    const wrap = document.createElement('span');
+    wrap.style.cssText =
+      'display:inline-flex;align-items:center;gap:6px;margin-left:8px;' +
+      'vertical-align:middle;white-space:nowrap;';
+
     const pill = document.createElement('a');
     pill.href = `/${owner}/${name}/actions`;
     pill.setAttribute(LIST_ATTR, '');
     pill.title = 'GitHub Actions';
     pill.style.cssText =
-      'display:inline-block;margin-left:8px;padding:1px 9px;border-radius:10px;' +
+      'display:inline-block;padding:1px 9px;border-radius:10px;' +
       'font-size:11px;font-weight:600;line-height:18px;color:#fff;' +
-      'background:#59636e;text-decoration:none;vertical-align:middle;' +
-      'white-space:nowrap;';
+      'background:#59636e;text-decoration:none;vertical-align:middle;';
     pill.textContent = 'CI …';
-    anchor.insertAdjacentElement('afterend', pill);
+    wrap.appendChild(pill);
+
+    const { stars, forks } = repoCounts(anchor);
+    if (stars !== null || forks !== null) {
+      const meta = document.createElement('span');
+      meta.style.cssText =
+        'display:inline-flex;align-items:center;gap:6px;' +
+        'color:var(--fgColor-muted,#59636e);font-size:11px;line-height:18px;';
+      const parts: string[] = [];
+      if (stars !== null) {
+        parts.push(`${STAR_SVG}<span>${stars}</span>`);
+      }
+      if (forks !== null) {
+        parts.push(`${FORK_SVG}<span>${forks}</span>`);
+      }
+      meta.innerHTML = parts.join('');
+      wrap.appendChild(meta);
+    }
+
+    anchor.insertAdjacentElement('afterend', wrap);
 
     const ref: RepoRef = { owner, name };
     void fetchCiState(ref)
