@@ -4,14 +4,16 @@ Scope: the `@githubcompanion/browser` extension. Two jobs: intercept clicks on
 GitHub links from **external sites** and open them in a new tab (on github.com
 itself, links navigate normally); and on `github.com/<owner>/<repo>`
 pages inject a repositories link + CI status badge next to the Public/Private
-badge. Ships as **two variants**: MV3 (`dist/v3`, Chrome/Edge/Firefox ≥ 109)
+badge; profile `?tab=repositories` lists get a per-repo CI pill after each
+repo-name link (same API + 5 min `storage.local` cache, re-scans on Turbo
+navigations and DOM mutations). Ships as **two variants**: MV3 (`dist/v3`, Chrome/Edge/Firefox ≥ 109)
 and MV2 (`dist/v2`, Firefox legacy / older Chrome).
 
 ## Structure
 
 | Path                  | Holds                                                     |
 | --------------------- | --------------------------------------------------------- |
-| `src/content.ts`      | Capture-phase click interceptor on `<all_urls>`           |
+| `src/content.ts`      | Click interceptor, repo-page + profile-list enhancers     |
 | `src/lib/links.ts`    | `isGitHubUrl` / `githubUrlFromAnchor` — pure, unit-tested |
 | `src/lib/settings.ts` | `isEnabled`/`setEnabled` over `storage.sync` (`enabled`)  |
 | `src/popup.ts`        | Popup wiring: toggle + status line                        |

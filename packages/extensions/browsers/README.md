@@ -2,7 +2,8 @@
 
 GitHub Companion browser extension — always open github.com links in a new
 tab, and decorate repo pages with an owner repositories link plus a live CI
-status badge.
+status badges — on repo pages and on profile `?tab=repositories`
+lists.
 
 ## Features
 
@@ -16,6 +17,9 @@ status badge.
   - a **CI badge** → repo Actions page, showing the latest workflow-run state
     (passing / failing / running) fetched from `api.github.com` and cached in
     `storage.local` for 5 minutes
+- On `github.com/<owner>?tab=repositories` (and `/orgs/<org>/repositories`),
+  injects a **CI pill** after each repo-name link → `/{owner}/{repo}/actions`,
+  same API + cache; re-scans on Turbo navigations and DOM mutations
 - Ctrl/Cmd/Shift/Alt-click keeps native browser behaviour
 - Links already targeting `_blank` are untouched
 - Enable/disable toggle in the popup (persisted via `storage.sync`)
@@ -39,9 +43,10 @@ Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
 ## Layout
 
 - `src/content.ts` — click interceptor (capture phase, `document_idle`) + repo
-  page enhancer
+  page enhancer + profile repositories-list badge injector
 - `src/lib/links.ts` — GitHub host detection (pure, unit-tested)
-- `src/lib/repo.ts` — `/{owner}/{repo}` path parsing + URL builders (pure)
+- `src/lib/repo.ts` — path parsing (`/{owner}/{repo}`, profile/org repos tab)
+  - URL builders (pure)
 - `src/lib/ci.ts` — workflow-run → badge-state mapping (pure)
 - `src/lib/kv.ts` — `storage.local` get/set helpers for the CI cache
 - `src/lib/settings.ts` — `storage.sync` `enabled` flag helpers

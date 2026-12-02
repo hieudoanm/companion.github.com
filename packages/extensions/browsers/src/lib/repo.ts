@@ -63,6 +63,55 @@ export const repoFromPath = (pathname: string): RepoRef | null => {
 export const ownerRepositoriesUrl = (owner: string): string =>
   `https://github.com/${owner}?tab=repositories`;
 
+// Repo names allow dots/underscores/hyphens (owner logins do not allow dots).
+const REPO_NAME = /^[A-Za-z0-9_.-]{1,100}$/;
+
+/**
+ * Owner shown on a profile repositories tab: `/{owner}?tab=repositories`,
+ * or the org listing `/orgs/{org}/repositories`. Returns null elsewhere.
+ */
+export const profileOwnerFromPath = (
+  pathname: string,
+  search = ''
+): string | null => {
+  const segments = pathname.split('/').filter(Boolean);
+  if (
+    segments.length === 3 &&
+    segments[0] === 'orgs' &&
+    segments[2] === 'repositories' &&
+    LOGIN.test(segments[1])
+  ) {
+    return segments[1];
+  }
+  if (segments.length !== 1 || !/[?&]tab=repositories\b/.test(search)) {
+    return null;
+  }
+  const [owner] = segments;
+  if (RESERVED_OWNERS.has(owner.toLowerCase()) || !LOGIN.test(owner)) {
+    return null;
+  }
+  return owner;
+};
+
+/**
+ * Repo name from a profile-list anchor path like `/{owner}/{name}` —
+ * exactly two segments, name matching GitHub's repo-name charset.
+ */
+export const repoNameFromListPath = (
+  pathname: string,
+  owner: string
+): string | null => {
+  const prefix = `/${owner}/`;
+  if (!pathname.toLowerCase().startsWith(prefix.toLowerCase())) {
+    return null;
+  }
+  const rest = pathname.slice(prefix.length);
+  if (rest.includes('/') || !REPO_NAME.test(rest)) {
+    return null;
+  }
+  return rest;
+};
+
 export const repoActionsUrl = (ref: RepoRef): string =>
   `https://github.com/${ref.owner}/${ref.name}/actions`;
 

@@ -2,7 +2,13 @@ import { badgeMeta, pickRun, stateFromRun, workflowRunsUrl } from './lib/ci';
 import type { CiState, WorkflowRun } from './lib/ci';
 import { kvGet, kvSet } from './lib/kv';
 import { githubUrlFromAnchor, isGitHubUrl } from './lib/links';
-import { ownerRepositoriesUrl, repoActionsUrl, repoFromPath } from './lib/repo';
+import {
+  ownerRepositoriesUrl,
+  profileOwnerFromPath,
+  repoActionsUrl,
+  repoFromPath,
+  repoNameFromListPath,
+} from './lib/repo';
 import type { RepoRef } from './lib/repo';
 import { isEnabled } from './lib/settings';
 import { createLogger } from './utils/log';
@@ -69,34 +75,42 @@ const setPill = (pill: HTMLElement, state: CiState): void => {
   pill.style.background = meta.color;
 };
 
+const fetchCiState = async (
+  ref: RepoRef,
+  branch?: string | null
+): Promise<CiState> => {
+  const cacheKey = `ci:${ref.owner}/${ref.name}${branch ? `:${branch}` : ''}`;
+  const cached = (await kvGet(cacheKey)) as
+    { ts?: number; state?: CiState } | undefined;
+  if (cached?.state && Date.now() - (cached.ts ?? 0) < CI_TTL_MS) {
+    return cached.state;
+  }
+  const res = await fetch(workflowRunsUrl(ref), {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`api ${res.status}`);
+  }
+  const data = (await res.json()) as { workflow_runs?: WorkflowRun[] };
+  const run = pickRun(data.workflow_runs ?? [], branch);
+  const state = run ? stateFromRun(run) : 'none';
+  void kvSet(cacheKey, { ts: Date.now(), state });
+  return state;
+};
+
 const updateCiBadge = async (
   ref: RepoRef,
   pill: HTMLElement
 ): Promise<void> => {
-  const cacheKey = `ci:${ref.owner}/${ref.name}`;
-  let state: CiState = 'unknown';
+  let state: CiState;
   try {
-    const cached = (await kvGet(cacheKey)) as
-      { ts?: number; state?: CiState } | undefined;
-    if (cached?.state && Date.now() - (cached.ts ?? 0) < CI_TTL_MS) {
-      state = cached.state;
-    } else {
-      const res = await fetch(workflowRunsUrl(ref), {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-      });
-      if (!res.ok) {
-        throw new Error(`api ${res.status}`);
-      }
-      const data = (await res.json()) as { workflow_runs?: WorkflowRun[] };
-      const run = pickRun(data.workflow_runs ?? [], displayedBranch());
-      state = run ? stateFromRun(run) : 'none';
-      void kvSet(cacheKey, { ts: Date.now(), state });
-    }
+    state = await fetchCiState(ref, displayedBranch());
   } catch (err) {
     log.warn('ci lookup failed', err);
+    return;
   }
   if (state === 'none') {
     pill.closest('a')?.remove();
@@ -147,13 +161,74 @@ const enhanceRepoPage = (): void => {
   void updateCiBadge(ref, pill);
 };
 
+const LIST_ATTR = 'data-ghc-ci';
+
+const enhanceProfileRepos = (): void => {
+  const owner = profileOwnerFromPath(location.pathname, location.search);
+  if (!owner) {
+    return;
+  }
+  for (const anchor of document.querySelectorAll<HTMLAnchorElement>(
+    'a[href]'
+  )) {
+    if (anchor.dataset.ghcCi) {
+      continue;
+    }
+    let path: string;
+    try {
+      path = new URL(anchor.href, location.origin).pathname;
+    } catch {
+      continue;
+    }
+    const name = repoNameFromListPath(path, owner);
+    if (!name) {
+      continue;
+    }
+    anchor.dataset.ghcCi = '1';
+
+    const pill = document.createElement('a');
+    pill.href = `/${owner}/${name}/actions`;
+    pill.setAttribute(LIST_ATTR, '');
+    pill.title = 'GitHub Actions';
+    pill.style.cssText =
+      'display:inline-block;margin-left:8px;padding:1px 9px;border-radius:10px;' +
+      'font-size:11px;font-weight:600;line-height:18px;color:#fff;' +
+      'background:#59636e;text-decoration:none;vertical-align:middle;' +
+      'white-space:nowrap;';
+    pill.textContent = 'CI …';
+    anchor.insertAdjacentElement('afterend', pill);
+
+    const ref: RepoRef = { owner, name };
+    void fetchCiState(ref)
+      .then((state) => setPill(pill, state))
+      .catch((err) => log.warn('ci lookup failed', err));
+  }
+};
+
+const onPageReady = (): void => {
+  enhanceRepoPage();
+  enhanceProfileRepos();
+};
+
 const boot = async (): Promise<void> => {
   if (!(await isEnabled())) {
     return;
   }
   document.addEventListener('click', intercept, true);
-  enhanceRepoPage();
-  window.addEventListener('pageshow', enhanceRepoPage);
+  onPageReady();
+  window.addEventListener('pageshow', onPageReady);
+  // GitHub navigates via Turbo — the content script survives, the DOM does not.
+  document.addEventListener('turbo:load', onPageReady);
+  let timer: number | undefined;
+  new MutationObserver(() => {
+    if (timer !== undefined) {
+      return;
+    }
+    timer = window.setTimeout(() => {
+      timer = undefined;
+      enhanceProfileRepos();
+    }, 400);
+  }).observe(document.body, { childList: true, subtree: true });
 };
 
 void boot();
