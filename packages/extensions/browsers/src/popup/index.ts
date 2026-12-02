@@ -1,5 +1,5 @@
-import { isEnabled, setEnabled } from './lib/settings';
-import { createLogger } from './utils/log';
+import { isEnabled, setEnabled } from '../settings/storage';
+import { createLogger } from '../shared/logger';
 
 const log = createLogger('popup');
 

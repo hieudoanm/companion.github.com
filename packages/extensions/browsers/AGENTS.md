@@ -13,10 +13,12 @@ and MV2 (`dist/v2`, Firefox legacy / older Chrome).
 
 | Path                  | Holds                                                     |
 | --------------------- | --------------------------------------------------------- |
-| `src/content.ts`      | Click interceptor, repo-page + profile-list enhancers     |
-| `src/lib/links.ts`    | `isGitHubUrl` / `githubUrlFromAnchor` — pure, unit-tested |
-| `src/lib/settings.ts` | `isEnabled`/`setEnabled` over `storage.sync` (`enabled`)  |
-| `src/popup.ts`        | Popup wiring: toggle + status line                        |
+| `src/content/index.ts`            | Click interceptor, repo-page + profile-list enhancers     |
+| `src/features/open-in-new-tab/`   | `links.ts` — `isGitHubUrl` / `githubUrlFromAnchor`, pure, unit-tested |
+| `src/features/repo-tools/`        | `repo.ts` URL parsing + `ci.ts` badge state               |
+| `src/settings/storage.ts`         | `isEnabled`/`setEnabled` over `storage.sync` (`enabled`)  |
+| `src/shared/`                     | `kv.ts` storage cache, `logger.ts`                        |
+| `src/popup/index.ts`              | Popup wiring: toggle + status line                        |
 | `public/popup.html    | css`                                                      | Popup UI                                                      |
 | `public/manifest/v2   | v3/`                                                      | Per-variant manifests (keep name/version/description in sync) |
 | `public/icons/`       | PNG sizes + `icon.svg` source                             |
@@ -40,8 +42,8 @@ make package     # build + zip + xpi + crx → download/
   extension has no bundler beyond webpack's per-file output.
 - No runtime dependencies and no remote code — content scripts use only Web
   Extension APIs; keep it that way (no analytics, no telemetry).
-- Interception rules live in `src/content.ts`; URL classification lives in
-  `src/lib/links.ts` — keep the lib pure so it stays unit-testable under
+- Interception rules live in `src/content/index.ts`; URL classification lives in
+  `src/features/open-in-new-tab/links.ts` — keep the lib pure so it stays unit-testable under
   vitest/jsdom.
 - Respect modifier clicks (`meta`/`ctrl`/`shift`/`alt`) and `target="_blank"`
   anchors — the browser already does the right thing there.
@@ -49,7 +51,7 @@ make package     # build + zip + xpi + crx → download/
   but explicit `false` as enabled.
 - Manifests: content script matches `<all_urls>`; `permissions` is `storage`
   only (v3) / `storage` + `<all_urls>` (v2).
-- Debug logging goes through `src/utils/log.ts` — it self-strips to
+- Debug logging goes through `src/shared/logger.ts` — it self-strips to
   warn/error in production builds.
 - Artifacts are named `github-companion-v{2,3}.{zip,xpi,crx}` — CI staging and
   `scripts/install.sh` depend on that naming.

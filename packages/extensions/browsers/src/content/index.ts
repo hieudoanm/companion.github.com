@@ -1,17 +1,25 @@
-import { badgeMeta, pickRun, stateFromRun, workflowRunsUrl } from './lib/ci';
-import type { CiState, WorkflowRun } from './lib/ci';
-import { kvGet, kvSet } from './lib/kv';
-import { githubUrlFromAnchor, isGitHubUrl } from './lib/links';
+import {
+  badgeMeta,
+  pickRun,
+  stateFromRun,
+  workflowRunsUrl,
+} from '../features/repo-tools/ci';
+import type { CiState, WorkflowRun } from '../features/repo-tools/ci';
+import { kvGet, kvSet } from '../shared/kv';
+import {
+  githubUrlFromAnchor,
+  isGitHubUrl,
+} from '../features/open-in-new-tab/links';
 import {
   ownerRepositoriesUrl,
   profileOwnerFromPath,
   repoActionsUrl,
   repoFromPath,
   repoNameFromListPath,
-} from './lib/repo';
-import type { RepoRef } from './lib/repo';
-import { isEnabled } from './lib/settings';
-import { createLogger } from './utils/log';
+} from '../features/repo-tools/repo';
+import type { RepoRef } from '../features/repo-tools/repo';
+import { isEnabled } from '../settings/storage';
+import { createLogger } from '../shared/logger';
 
 const log = createLogger('content');
 

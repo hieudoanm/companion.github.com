@@ -32,8 +32,8 @@ const baseConfig = {
   mode,
   devtool: isProduction ? 'source-map' : 'inline-source-map',
   entry: {
-    content: './src/content.ts',
-    popup: './src/popup.ts',
+    content: './src/content/index.ts',
+    popup: './src/popup/index.ts',
   },
   resolve: {
     extensions: ['.tsx', '.ts', '.jsx', '.js', '...'],

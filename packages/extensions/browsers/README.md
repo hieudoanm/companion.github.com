@@ -42,14 +42,15 @@ Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
 
 ## Layout
 
-- `src/content.ts` — click interceptor (capture phase, `document_idle`) + repo
-  page enhancer + profile repositories-list badge injector
-- `src/lib/links.ts` — GitHub host detection (pure, unit-tested)
-- `src/lib/repo.ts` — path parsing (`/{owner}/{repo}`, profile/org repos tab)
-  - URL builders (pure)
-- `src/lib/ci.ts` — workflow-run → badge-state mapping (pure)
-- `src/lib/kv.ts` — `storage.local` get/set helpers for the CI cache
-- `src/lib/settings.ts` — `storage.sync` `enabled` flag helpers
-- `src/popup.ts` + `public/popup.html|css` — enable toggle UI
+- `src/content/index.ts` — click interceptor (capture phase, `document_idle`)
+  + repo page enhancer + profile repositories-list badge injector
+- `src/features/open-in-new-tab/links.ts` — GitHub host detection (pure,
+  unit-tested)
+- `src/features/repo-tools/repo.ts` — path parsing (`/{owner}/{repo}`,
+  profile/org repos tab) + URL builders (pure)
+- `src/features/repo-tools/ci.ts` — workflow-run → badge-state mapping (pure)
+- `src/shared/kv.ts` — `storage.local` get/set helpers for the CI cache
+- `src/settings/storage.ts` — `storage.sync` `enabled` flag helpers
+- `src/popup/index.ts` + `public/popup.html|css` — enable toggle UI
 - `public/manifest/v2|v3` — per-variant manifests
 - `webpack.config.ts` — dual build → `dist/v2` + `dist/v3`
