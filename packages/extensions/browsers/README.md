@@ -6,7 +6,8 @@ status badge.
 
 ## Features
 
-- Click any `github.com` link on any site → opens in a new tab
+- Click any `github.com` link while browsing **other sites** → opens in a new
+  tab; on `github.com` itself, links navigate normally in the same tab
 - Covers `github.com`, `gist.github.com`, `*.githubusercontent.com` and other
   GitHub-owned hosts
 - On `github.com/<owner>/<repo>` pages, injects next to the Public/Private

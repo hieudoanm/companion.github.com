@@ -1,7 +1,8 @@
 # AGENTS.md — packages/extensions/browsers
 
 Scope: the `@githubcompanion/browser` extension. Two jobs: intercept clicks on
-GitHub links and open them in a new tab; and on `github.com/<owner>/<repo>`
+GitHub links from **external sites** and open them in a new tab (on github.com
+itself, links navigate normally); and on `github.com/<owner>/<repo>`
 pages inject a repositories link + CI status badge next to the Public/Private
 badge. Ships as **two variants**: MV3 (`dist/v3`, Chrome/Edge/Firefox ≥ 109)
 and MV2 (`dist/v2`, Firefox legacy / older Chrome).

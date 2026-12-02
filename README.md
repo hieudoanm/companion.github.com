@@ -5,7 +5,8 @@ Browser extensions that make [github.com](https://github.com) nicer to use.
 ## Features
 
 - **New tab links** (`packages/extensions/browsers`) — click any github.com link
-  on any site and it opens in a new tab instead of navigating away. Modifier
+  on another site and it opens in a new tab instead of navigating away; on
+  github.com itself links navigate normally. Modifier
   clicks (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target
   `_blank` are untouched. Ships as MV3 (Chrome/Edge/Firefox ≥ 109) and MV2
   (Firefox legacy).

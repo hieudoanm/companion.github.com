@@ -1,7 +1,7 @@
 import { badgeMeta, pickRun, stateFromRun, workflowRunsUrl } from './lib/ci';
 import type { CiState, WorkflowRun } from './lib/ci';
 import { kvGet, kvSet } from './lib/kv';
-import { githubUrlFromAnchor } from './lib/links';
+import { githubUrlFromAnchor, isGitHubUrl } from './lib/links';
 import { ownerRepositoriesUrl, repoActionsUrl, repoFromPath } from './lib/repo';
 import type { RepoRef } from './lib/repo';
 import { isEnabled } from './lib/settings';
@@ -14,6 +14,10 @@ const hasModifier = (event: MouseEvent): boolean =>
 
 const intercept = (event: MouseEvent): void => {
   if (event.button !== 0 || event.defaultPrevented || hasModifier(event)) {
+    return;
+  }
+  // Already on a GitHub page — internal navigation stays in the same tab.
+  if (isGitHubUrl(location.href)) {
     return;
   }
   const target = event.target;
