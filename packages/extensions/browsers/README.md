@@ -1,18 +1,25 @@
 # @githubcompanion/browser
 
 GitHub Companion browser extension — always open github.com links in a new
-tab.
+tab, and decorate repo pages with an owner repositories link plus a live CI
+status badge.
 
 ## Features
 
 - Click any `github.com` link on any site → opens in a new tab
 - Covers `github.com`, `gist.github.com`, `*.githubusercontent.com` and other
   GitHub-owned hosts
+- On `github.com/<owner>/<repo>` pages, injects next to the Public/Private
+  badge:
+  - a **Repositories** link → `github.com/<owner>?tab=repositories`
+  - a **CI badge** → repo Actions page, showing the latest workflow-run state
+    (passing / failing / running) fetched from `api.github.com` and cached in
+    `storage.local` for 5 minutes
 - Ctrl/Cmd/Shift/Alt-click keeps native browser behaviour
 - Links already targeting `_blank` are untouched
 - Enable/disable toggle in the popup (persisted via `storage.sync`)
 - Manifest V3 (Chromium/Firefox ≥ 109) + V2 (legacy) built from one source
-- No tracking, no remote code — pure content-script click interception
+- No tracking, no remote code — content scripts + the public GitHub API only
 
 ## Development
 
@@ -30,8 +37,12 @@ Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
 
 ## Layout
 
-- `src/content.ts` — click interceptor (capture phase, `document_idle`)
+- `src/content.ts` — click interceptor (capture phase, `document_idle`) + repo
+  page enhancer
 - `src/lib/links.ts` — GitHub host detection (pure, unit-tested)
+- `src/lib/repo.ts` — `/{owner}/{repo}` path parsing + URL builders (pure)
+- `src/lib/ci.ts` — workflow-run → badge-state mapping (pure)
+- `src/lib/kv.ts` — `storage.local` get/set helpers for the CI cache
 - `src/lib/settings.ts` — `storage.sync` `enabled` flag helpers
 - `src/popup.ts` + `public/popup.html|css` — enable toggle UI
 - `public/manifest/v2|v3` — per-variant manifests

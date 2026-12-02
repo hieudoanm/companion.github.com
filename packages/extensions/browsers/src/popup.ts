@@ -24,7 +24,7 @@ const main = async (): Promise<void> => {
       log.info('enabled =', toggle.checked);
       showStatus(
         toggle.checked
-          ? 'GitHub links open in new tabs.'
+          ? 'GitHub links open in new tabs; repo badges on.'
           : 'Disabled — links behave normally.'
       );
     });

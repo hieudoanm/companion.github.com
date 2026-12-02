@@ -2,8 +2,9 @@
 
 Guidance for AI agents working in this repository.
 
-GitHub Companion: browser extensions that improve github.com. Currently one
-feature — always open GitHub links in a new tab.
+GitHub Companion: browser extensions that improve github.com — open GitHub
+links in a new tab, and on repo pages add an owner-repositories link plus a
+live CI status badge next to the Public/Private badge.
 
 ## Structure
 

@@ -1,7 +1,7 @@
 {
   "name": "GitHub Companion",
   "version": "0.0.1",
-  "description": "Always open GitHub links in a new tab — click any github.com link on any site and it opens in a background tab.",
+  "description": "GitHub Companion — open github.com links in new tabs, plus repo-page tools: owner repositories link and a live CI status badge.",
   "author": "Hieu Doan",
   "icons": {
     "16": "icons/16x16.png",
