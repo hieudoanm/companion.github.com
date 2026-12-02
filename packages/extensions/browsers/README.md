@@ -43,7 +43,7 @@ Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
 ## Layout
 
 - `src/content/index.ts` — click interceptor (capture phase, `document_idle`)
-  + repo page enhancer + profile repositories-list badge injector
+  - repo page enhancer + profile repositories-list badge injector
 - `src/features/open-in-new-tab/links.ts` — GitHub host detection (pure,
   unit-tested)
 - `src/features/repo-tools/repo.ts` — path parsing (`/{owner}/{repo}`,

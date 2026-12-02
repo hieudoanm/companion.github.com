@@ -11,20 +11,20 @@ and MV2 (`dist/v2`, Firefox legacy / older Chrome).
 
 ## Structure
 
-| Path                  | Holds                                                     |
-| --------------------- | --------------------------------------------------------- |
-| `src/content/index.ts`            | Click interceptor, repo-page + profile-list enhancers     |
-| `src/features/open-in-new-tab/`   | `links.ts` — `isGitHubUrl` / `githubUrlFromAnchor`, pure, unit-tested |
-| `src/features/repo-tools/`        | `repo.ts` URL parsing + `ci.ts` badge state               |
-| `src/settings/storage.ts`         | `isEnabled`/`setEnabled` over `storage.sync` (`enabled`)  |
-| `src/shared/`                     | `kv.ts` storage cache, `logger.ts`                        |
-| `src/popup/index.ts`              | Popup wiring: toggle + status line                        |
-| `public/popup.html    | css`                                                      | Popup UI                                                      |
-| `public/manifest/v2   | v3/`                                                      | Per-variant manifests (keep name/version/description in sync) |
-| `public/icons/`       | PNG sizes + `icon.svg` source                             |
-| `webpack.config.ts`   | Dual build → `dist/v2` + `dist/v3`                        |
-| `Makefile`            | `build`/`package`/`zip`/`xpi`/`crx`/`lint`                |
-| `dist/`, `download/`  | Build output + packaged artifacts (gitignored)            |
+| Path                            | Holds                                                                 |
+| ------------------------------- | --------------------------------------------------------------------- |
+| `src/content/index.ts`          | Click interceptor, repo-page + profile-list enhancers                 |
+| `src/features/open-in-new-tab/` | `links.ts` — `isGitHubUrl` / `githubUrlFromAnchor`, pure, unit-tested |
+| `src/features/repo-tools/`      | `repo.ts` URL parsing + `ci.ts` badge state                           |
+| `src/settings/storage.ts`       | `isEnabled`/`setEnabled` over `storage.sync` (`enabled`)              |
+| `src/shared/`                   | `kv.ts` storage cache, `logger.ts`                                    |
+| `src/popup/index.ts`            | Popup wiring: toggle + status line                                    |
+| `public/popup.html              | css`                                                                  | Popup UI                                                      |
+| `public/manifest/v2             | v3/`                                                                  | Per-variant manifests (keep name/version/description in sync) |
+| `public/icons/`                 | PNG sizes + `icon.svg` source                                         |
+| `webpack.config.ts`             | Dual build → `dist/v2` + `dist/v3`                                    |
+| `Makefile`                      | `build`/`package`/`zip`/`xpi`/`crx`/`lint`                            |
+| `dist/`, `download/`            | Build output + packaged artifacts (gitignored)                        |
 
 ## Commands
 
