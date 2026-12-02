@@ -9,11 +9,14 @@ feature — always open GitHub links in a new tab.
 
 - `packages/extensions/browsers` — `@githubcompanion/browser`, dual MV2/MV3
   webpack build. See its `AGENTS.md`.
+- `packages/landing` — `@githubcompanion/landing`, Next.js static export under
+  `basePath: /github.com`, deployed to GitHub Pages. See its `AGENTS.md`.
 - `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local build).
 - `assets/` — branding SVG sources; `svg-to-png.sh` regenerates PNGs,
   `sync-assets.sh` copies into consumers.
 - `docs/` — product/technical docs.
-- `.github/workflows/ci.yaml` — extension quality + build + `latest` release.
+- `.github/workflows/ci.yaml` — extension quality + build + `latest` release +
+  landing build/deploy.
 
 ## Commands
 

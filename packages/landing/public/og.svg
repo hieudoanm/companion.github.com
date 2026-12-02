@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#16120f"/>
+  <g transform="translate(540 215) scale(2.6)">
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="#D97757"/>
+    <path d="M18 40a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <line x1="32" y1="40" x2="43" y2="29" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="32" cy="40" r="4.5" fill="#fff"/>
+  </g>
+  <text x="600" y="430" text-anchor="middle" font-family="Inter, sans-serif" font-size="64" font-weight="700" fill="#f3ede8">github.com</text>
+  <text x="600" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" fill="#b8a99c">GitHub Companion — know your limits before you hit them.</text>
+</svg>

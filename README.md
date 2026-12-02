@@ -15,8 +15,9 @@ Browser extensions that make [github.com](https://github.com) nicer to use.
 ```text
 github.com/
 ├── packages/
-│   └── extensions/
-│       └── browsers/   # @githubcompanion/browser — the extension (MV2 + MV3)
+│   ├── extensions/
+│   │   └── browsers/   # @githubcompanion/browser — the extension (MV2 + MV3)
+│   └── landing/        # @githubcompanion/landing — Next.js static site (Pages)
 ├── scripts/            # install.sh / install-local.sh for the extension
 ├── assets/             # branding SVGs + svg-to-png/sync-assets scripts
 └── docs/               # product & technical docs
@@ -38,6 +39,9 @@ Install from a release instead:
 ./scripts/install.sh --legacy     # MV2 zip for older browsers
 ./scripts/install-local.sh --all  # build from this checkout instead
 ```
+
+Site: <https://hieudoanm.github.io/github.com/> — product page +
+`/downloads/` for the extension artifacts.
 
 ## Validation
 

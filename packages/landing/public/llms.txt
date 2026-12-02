@@ -1,0 +1,7 @@
+# github.com
+
+> GitHub Companion — a free, open-source browser extension (MIT) that opens github.com links in a new tab on any site. Manifest V2 (Firefox) and V3 (Chromium) builds.
+
+- Repository: https://github.com/hieudoanm/github.com
+- Site: https://hieudoanm.github.io/github.com/
+- Downloads: https://hieudoanm.github.io/github.com/downloads/

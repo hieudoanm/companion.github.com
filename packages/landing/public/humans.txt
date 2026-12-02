@@ -1,0 +1,4 @@
+/* TEAM */
+Project: github.com — GitHub Companion
+Site: https://hieudoanm.github.io/github.com/
+Source: https://github.com/hieudoanm/github.com

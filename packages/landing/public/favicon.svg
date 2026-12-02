@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8834A"/>
+      <stop offset="100%" stop-color="#A84E32"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)"/>
+  <text x="32" y="43" text-anchor="middle"
+        font-family="Helvetica, Arial, sans-serif"
+        font-size="30" font-weight="800" letter-spacing="-1" fill="#FFF4EA">AI</text>
+</svg>
