@@ -1,0 +1,32 @@
+# Spec — always open GitHub links in a new tab
+
+## Problem
+
+GitHub links embedded in articles, READMEs, docs, and social sites navigate the
+current tab away, losing scroll position and context.
+
+## Behaviour
+
+- A content script runs on `<all_urls>` at `document_idle`.
+- On a plain left-click (`button === 0`, no `metaKey`/`ctrlKey`/`shiftKey`/
+  `altKey`, not already `defaultPrevented`), the nearest `a[href]` ancestor of
+  the click target is resolved.
+- If the anchor's URL is `http(s)` on `github.com` or a subdomain
+  (`gist.github.com`, `*.githubusercontent.com`, …), the default navigation is
+  cancelled and `window.open(url, '_blank', 'noopener,noreferrer')` runs.
+- Anchors with `target="_blank"` are skipped — the browser already opens them
+  in a new tab.
+- The feature can be disabled from the popup; the flag persists in
+  `storage.sync` under `enabled` (default: on).
+
+## Non-goals
+
+- No middle-click/auxclick handling — the browser already opens those in a new
+  tab.
+- No keyboard-shortcut remapping, no tab stacking, no link rewriting.
+
+## Surfaces
+
+- MV3 (`dist/v3`): Chrome, Edge, Chromium, Firefox ≥ 109.
+- MV2 (`dist/v2`): Firefox legacy / older Chrome.
+- Popup (`popup.html` + `popup.js`): enable toggle and explainer copy.

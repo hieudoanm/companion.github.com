@@ -1,0 +1,40 @@
+# AGENTS.md — github.com
+
+Guidance for AI agents working in this repository.
+
+GitHub Companion: browser extensions that improve github.com. Currently one
+feature — always open GitHub links in a new tab.
+
+## Structure
+
+- `packages/extensions/browsers` — `@githubcompanion/browser`, dual MV2/MV3
+  webpack build. See its `AGENTS.md`.
+- `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local build).
+- `assets/` — branding SVG sources; `svg-to-png.sh` regenerates PNGs,
+  `sync-assets.sh` copies into consumers.
+- `docs/` — product/technical docs.
+- `.github/workflows/ci.yaml` — extension quality + build + `latest` release.
+
+## Commands
+
+```bash
+pnpm install
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+pnpm --filter @githubcompanion/browser package   # dist + zip/xpi/crx artifacts
+```
+
+## Conventions
+
+- Runtime code stays dependency-free — content scripts and popup use only Web
+  Extension APIs; no remote code, analytics, or telemetry.
+- pnpm workspace + Turborepo; commit messages are Conventional Commits
+  (commitlint enforced).
+- Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}` — CI and
+  `scripts/install.sh` depend on that naming.
+- Content scripts match `<all_urls>`; keep them cheap and silent — debug
+  logging is stripped in production builds.
+
+## Validation
+
+`pnpm typecheck` + `pnpm lint` + `pnpm test` + `pnpm build` green;
+`web-ext lint` clean on `dist/v2`; `make package` produces all artifacts.

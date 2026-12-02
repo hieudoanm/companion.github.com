@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Companion</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <span class="brand-name">github</span>
+        <span class="brand-tag">companion __BUILD_VERSION__</span>
+      </div>
+    </div>
+
+    <main class="pane">
+      <section class="card">
+        <h2 class="card-title">New tab links</h2>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="enabledToggle" checked />
+          <span>Always open GitHub links in a new tab</span>
+        </label>
+
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">How it works</h2>
+        <ul class="steps">
+          <li>Click any github.com link on any site — it opens in a new tab.</li>
+          <li>Ctrl/Cmd/Shift/Alt-click still uses your browser's normal behaviour.</li>
+          <li>Links that already target a new tab are left alone.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

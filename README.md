@@ -1,0 +1,48 @@
+# GitHub Companion
+
+Browser extensions that make [github.com](https://github.com) nicer to use.
+
+## Features
+
+- **New tab links** (`packages/extensions/browsers`) — click any github.com link
+  on any site and it opens in a new tab instead of navigating away. Modifier
+  clicks (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target
+  `_blank` are untouched. Ships as MV3 (Chrome/Edge/Firefox ≥ 109) and MV2
+  (Firefox legacy).
+
+## Repository layout
+
+```text
+github.com/
+├── packages/
+│   └── extensions/
+│       └── browsers/   # @githubcompanion/browser — the extension (MV2 + MV3)
+├── scripts/            # install.sh / install-local.sh for the extension
+├── assets/             # branding SVGs + svg-to-png/sync-assets scripts
+└── docs/               # product & technical docs
+```
+
+## Getting started
+
+```bash
+pnpm install
+pnpm --filter @githubcompanion/browser build     # extension → dist/v2 + dist/v3
+pnpm --filter @githubcompanion/browser package   # + download/*.zip + *.xpi + *.crx
+```
+
+Install from a release instead:
+
+```bash
+./scripts/install.sh --chrome     # MV3 zip for Chrome/Edge
+./scripts/install.sh --firefox    # MV3 xpi for Firefox ≥ 109
+./scripts/install.sh --legacy     # MV2 zip for older browsers
+./scripts/install-local.sh --all  # build from this checkout instead
+```
+
+## Validation
+
+```bash
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+```
+
+Per-package conventions live in each package's `AGENTS.md`.
