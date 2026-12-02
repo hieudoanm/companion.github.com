@@ -240,14 +240,23 @@ const enhanceProfileRepos = (): void => {
       meta.style.cssText =
         'display:inline-flex;align-items:center;gap:6px;' +
         'color:var(--fgColor-muted,#59636e);font-size:11px;line-height:18px;';
-      const parts: string[] = [];
+      const countLink = (href: string, icon: string, text: string) => {
+        const a = document.createElement('a');
+        a.href = href;
+        a.style.cssText =
+          'display:inline-flex;align-items:center;gap:3px;' +
+          'color:inherit;text-decoration:none;';
+        a.innerHTML = `${icon}<span>${text}</span>`;
+        return a;
+      };
       if (stars !== null) {
-        parts.push(`${STAR_SVG}<span>${stars}</span>`);
+        meta.appendChild(
+          countLink(`/${owner}/${name}/stargazers`, STAR_SVG, stars)
+        );
       }
       if (forks !== null) {
-        parts.push(`${FORK_SVG}<span>${forks}</span>`);
+        meta.appendChild(countLink(`/${owner}/${name}/forks`, FORK_SVG, forks));
       }
-      meta.innerHTML = parts.join('');
       wrap.appendChild(meta);
     }
 
