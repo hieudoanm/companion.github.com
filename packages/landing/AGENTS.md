@@ -39,8 +39,8 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/github.com` in production builds; `next/link`
   and metadata handle it automatically, raw `<img src>` paths must include it
   (see the `LOGO` constant in `layout.tsx`).
-- Theme is light/dark via
-  `data-theme="githubcompanion"`/`"githubcompanion-dark"` on `<html>`; the init
+- Themes are
+  `data-theme="githubcompanion-light"`/`"githubcompanion-dark"` on `<html>`; the init
   script in `layout.tsx` must stay in sync with `ThemeToggle`'s storage key
   (`githubcompanion-theme`) and theme names.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
