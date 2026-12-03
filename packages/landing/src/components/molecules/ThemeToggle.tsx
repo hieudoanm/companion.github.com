@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'githubcompanion-theme';
-export const LIGHT_THEME = 'githubcompanion';
+export const LIGHT_THEME = 'githubcompanion-light';
 export const DARK_THEME = 'githubcompanion-dark';
 
 const toggleTheme = () => {

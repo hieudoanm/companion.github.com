@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @plugin 'daisyui' {
-  themes: githubcompanion --default;
+  themes: githubcompanion-dark --default, githubcompanion-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'githubcompanion';
-  default: true;
+  name: 'githubcompanion-light';
+  default: false;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: #ffffff;
@@ -41,21 +41,21 @@
 
 @plugin 'daisyui/theme' {
   name: 'githubcompanion-dark';
-  default: false;
-  prefersdark: false;
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #0d1117;
-  --color-base-200: #161b22;
-  --color-base-300: #30363d;
-  --color-base-content: #e6edf3;
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
   --color-primary: #2f81f7;
   --color-primary-content: #0d1117;
   --color-secondary: #58a6ff;
   --color-secondary-content: #0d1117;
   --color-accent: #d29922;
   --color-accent-content: #0d1117;
-  --color-neutral: oklch(14% 0.005 55);
-  --color-neutral-content: oklch(92% 0.004 60);
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -76,7 +76,7 @@
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
 [data-theme='githubcompanion-dark'] .theme-icon-moon,
-[data-theme='githubcompanion'] .theme-icon-sun {
+[data-theme='githubcompanion-light'] .theme-icon-sun {
   display: none;
 }
 
