@@ -64,7 +64,7 @@ const Downloads: FC = () => (
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Download GitHub Companion
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="mt-3 text-lg text-base-content/60">
             A free, open-source browser extension that opens github.com links in
             a new tab on any site — so you never lose your place.
           </p>
