@@ -58,7 +58,8 @@ jobs:
   extension-build:
     name: Extension - Build
     needs: extension-quality
-    runs-on: ubuntu-latest
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -82,6 +83,12 @@ jobs:
         working-directory: packages/extensions/browsers
         run: pnpm build
 
+      # Requires macOS + Xcode — produces download/github-companion-safari.zip
+      # (<App>.app with the .appex in PlugIns, ad-hoc signed).
+      - name: Package Safari extension
+        working-directory: packages/extensions/browsers
+        run: make safari
+
       # Rename to github-companion-v{2,3}.<ext> — the names
       # scripts/install.sh expects on the release.
       - name: Stage release artifacts
@@ -93,7 +100,9 @@ jobs:
               [ -f "$src" ] && cp "$src" "release/github-companion-$v.$ext"
             done
           done
-          ls -la release/
+          src="packages/extensions/browsers/download/github-companion-safari.zip"
+          [ -f "$src" ] && cp "$src" "release/github-companion-safari.zip"
+          ls -la release/"
 
       - name: Upload extension build
         uses: actions/upload-artifact@v7.0.2

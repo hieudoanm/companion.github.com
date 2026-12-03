@@ -1,4 +1,4 @@
-.PHONY: lint package build zip xpi crx clean
+.PHONY: lint package build zip xpi crx safari clean
 
 EXTENSION_NAME := github-companion
 SOURCE_DIR_V2 := ./dist/v2
@@ -53,6 +53,27 @@ crx:
 	else \
 		echo "Warning: Chrome not found at $(CHROME). Skipping CRX packaging."; \
 	fi
+
+# Package the MV3 build as a Safari web extension: syncs dist/v3 into the
+# Xcode project's resources, builds <App>.app with the .appex in PlugIns and
+# zips it to download/. Requires macOS + Xcode (xcodegen only needed to
+# regenerate safari/*.xcodeproj). Set SAFARI_IDENTITY to a signing identity
+# for a signed build; default is ad-hoc.
+SAFARI_DIR := safari
+SAFARI_APP := GitHub Companion
+SAFARI_IDENTITY ?= -
+
+safari:
+	@test -d $(SOURCE_DIR_V3) || pnpm build
+	rsync -a --delete --exclude .gitkeep $(SOURCE_DIR_V3)/ $(SAFARI_DIR)/Resources/
+	xcodebuild -project $(SAFARI_DIR)/GitHubCompanion.xcodeproj \
+		-scheme GitHubCompanion -configuration Release \
+		-derivedDataPath $(SAFARI_DIR)/build/dd \
+		CODE_SIGN_IDENTITY="$(SAFARI_IDENTITY)" build
+	mkdir -p $(ARTIFACTS_DIR)
+	rm -f $(ARTIFACTS_DIR)/github-companion-safari.zip
+	cd "$(SAFARI_DIR)/build/dd/Build/Products/Release" && \
+		zip -r -y $(ARTIFACTS_DIR)/github-companion-safari.zip "$(SAFARI_APP).app"
 
 clean:
 	rm -rf $(ARTIFACTS_DIR)

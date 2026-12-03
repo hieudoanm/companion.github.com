@@ -1,0 +1,53 @@
+name: GitHubCompanion
+options:
+  bundleIdPrefix: com.hieudoan
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+targets:
+  GitHubCompanion:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        type: syncedFolder
+    dependencies:
+      - target: GitHubCompanionExtension
+        embed: true
+        link: false
+        copy:
+          destination: plugins
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.github-companion
+        PRODUCT_NAME: GitHub Companion
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+  GitHubCompanionExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Handler
+        type: syncedFolder
+      - path: Resources
+        type: syncedFolder
+        excludes:
+          - ".gitkeep"
+        explicitFolders:
+          - icons
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.github-companion.extension
+        PRODUCT_NAME: GitHub Companion Extension
+        INFOPLIST_FILE: Extension/Info.plist
+schemes:
+  GitHubCompanion:
+    build:
+      targets:
+        GitHubCompanion: all
+        GitHubCompanionExtension: all
