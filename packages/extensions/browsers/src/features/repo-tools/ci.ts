@@ -43,9 +43,14 @@ export const stateFromRun = (run: WorkflowRun | null | undefined): CiState => {
   return 'unknown';
 };
 
+// Default-branch names tried before the displayed branch, so the badge
+// reflects the repo's mainline CI rather than whatever ref happens to be open.
+const DEFAULT_BRANCHES = ['master', 'main'];
+
 /**
- * Pick the most relevant run from a `workflow_runs` list: prefer the run on
- * `branch` (the branch shown in the repo header), else the newest run.
+ * Pick the most relevant run from a `workflow_runs` list: prefer the newest
+ * run on a default branch (`master`/`main`), then the run on `branch` (the
+ * branch shown in the repo header), else the newest run overall.
  */
 export const pickRun = (
   runs: WorkflowRun[],
@@ -54,8 +59,12 @@ export const pickRun = (
   if (runs.length === 0) {
     return null;
   }
-  if (branch) {
-    const match = runs.find((run) => run.head_branch === branch);
+  const candidates = [...DEFAULT_BRANCHES];
+  if (branch && !candidates.includes(branch)) {
+    candidates.push(branch);
+  }
+  for (const name of candidates) {
+    const match = runs.find((run) => run.head_branch === name);
     if (match) {
       return match;
     }
@@ -80,5 +89,5 @@ export const badgeMeta = (state: CiState): BadgeMeta => {
   }
 };
 
-export const workflowRunsUrl = (ref: RepoRef, perPage = 10): string =>
+export const workflowRunsUrl = (ref: RepoRef, perPage = 30): string =>
   `https://api.github.com/repos/${ref.owner}/${ref.name}/actions/runs?per_page=${perPage}`;

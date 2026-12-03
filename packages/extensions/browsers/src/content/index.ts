@@ -57,7 +57,17 @@ const intercept = (event: MouseEvent): void => {
 
 const VISIBILITY = new Set(['Public', 'Private']);
 const WRAP_ATTR = 'data-ghc-repo-tools';
-const CI_TTL_MS = 5 * 60 * 1000;
+// Successful lookups are cached for 30 min; failures (e.g. rate limiting)
+// for 5 min so repeated page views don't keep hitting the API.
+const CI_TTL_MS = 30 * 60 * 1000;
+const CI_ERROR_TTL_MS = 5 * 60 * 1000;
+
+interface CiCacheEntry {
+  ts?: number;
+  state?: CiState;
+  etag?: string;
+  failed?: boolean;
+}
 
 const findVisibilityBadge = (): Element | null => {
   const root: ParentNode =
@@ -88,24 +98,52 @@ const fetchCiState = async (
   branch?: string | null
 ): Promise<CiState> => {
   const cacheKey = `ci:${ref.owner}/${ref.name}${branch ? `:${branch}` : ''}`;
-  const cached = (await kvGet(cacheKey)) as
-    { ts?: number; state?: CiState } | undefined;
-  if (cached?.state && Date.now() - (cached.ts ?? 0) < CI_TTL_MS) {
+  const cached = (await kvGet(cacheKey)) as CiCacheEntry | undefined;
+  const ttl = cached?.failed ? CI_ERROR_TTL_MS : CI_TTL_MS;
+  if (cached?.state && Date.now() - (cached.ts ?? 0) < ttl) {
     return cached.state;
   }
-  const res = await fetch(workflowRunsUrl(ref), {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
-  });
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  // Conditional request: a 304 doesn't count against the API rate limit.
+  if (cached?.etag) {
+    headers['If-None-Match'] = cached.etag;
+  }
+  let res: Response;
+  try {
+    res = await fetch(workflowRunsUrl(ref), { headers });
+  } catch (err) {
+    log.warn('ci lookup failed', err);
+    await kvSet(cacheKey, {
+      ts: Date.now(),
+      state: 'unknown',
+      failed: true,
+    });
+    return 'unknown';
+  }
+  if (res.status === 304 && cached?.state) {
+    await kvSet(cacheKey, { ...cached, ts: Date.now(), failed: false });
+    return cached.state;
+  }
   if (!res.ok) {
-    throw new Error(`api ${res.status}`);
+    await kvSet(cacheKey, {
+      ts: Date.now(),
+      state: 'unknown',
+      failed: true,
+    });
+    return 'unknown';
   }
   const data = (await res.json()) as { workflow_runs?: WorkflowRun[] };
   const run = pickRun(data.workflow_runs ?? [], branch);
   const state = run ? stateFromRun(run) : 'none';
-  void kvSet(cacheKey, { ts: Date.now(), state });
+  await kvSet(cacheKey, {
+    ts: Date.now(),
+    state,
+    etag: res.headers.get('ETag') ?? undefined,
+    failed: false,
+  });
   return state;
 };
 

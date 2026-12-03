@@ -1,6 +1,6 @@
 # GitHub Companion
 
-[![CI](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml)
+[![CI](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml?query=branch%3Amaster)
 
 Browser extensions that make [github.com](https://github.com) nicer to use.
 

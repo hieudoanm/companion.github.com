@@ -47,14 +47,21 @@ describe('pickRun', () => {
     { status: 'completed', conclusion: 'success', head_branch: 'master' },
   ];
 
-  it('prefers the run on the displayed branch', () => {
+  it('prefers the newest run on a default branch', () => {
     expect(pickRun(runs, 'master')).toBe(runs[1]);
-    expect(pickRun(runs, 'feature')).toBe(runs[0]);
+    expect(pickRun(runs)).toBe(runs[1]);
+    // A non-default displayed branch does not win over master.
+    expect(pickRun(runs, 'feature')).toBe(runs[1]);
+    expect(pickRun(runs, 'no-such-branch')).toBe(runs[1]);
   });
 
-  it('falls back to the newest run', () => {
-    expect(pickRun(runs)).toBe(runs[0]);
-    expect(pickRun(runs, 'no-such-branch')).toBe(runs[0]);
+  it('falls back to the displayed branch, then the newest run', () => {
+    const mainless: WorkflowRun[] = [
+      { status: 'completed', conclusion: 'success', head_branch: 'dev' },
+      { status: 'completed', conclusion: 'failure', head_branch: 'feature' },
+    ];
+    expect(pickRun(mainless, 'feature')).toBe(mainless[1]);
+    expect(pickRun(mainless)).toBe(mainless[0]);
     expect(pickRun([], 'master')).toBeNull();
   });
 });
@@ -79,7 +86,7 @@ describe('badgeMeta', () => {
 describe('workflowRunsUrl', () => {
   it('targets the actions runs endpoint', () => {
     expect(workflowRunsUrl({ owner: 'o', name: 'r' })).toBe(
-      'https://api.github.com/repos/o/r/actions/runs?per_page=10'
+      'https://api.github.com/repos/o/r/actions/runs?per_page=30'
     );
   });
 });
