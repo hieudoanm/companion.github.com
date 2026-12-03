@@ -3,12 +3,12 @@ options:
   bundleIdPrefix: com.hieudoan
   developmentLanguage: en
   deploymentTarget:
-    macOS: "13.0"
-  xcodeVersion: "16.0"
+    macOS: '13.0'
+  xcodeVersion: '16.0'
 settings:
   base:
-    SWIFT_VERSION: "5.0"
-    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    SWIFT_VERSION: '5.0'
+    MACOSX_DEPLOYMENT_TARGET: '13.0'
 targets:
   GitHubCompanion:
     type: application
@@ -37,7 +37,7 @@ targets:
       - path: Resources
         type: syncedFolder
         excludes:
-          - ".gitkeep"
+          - '.gitkeep'
         explicitFolders:
           - icons
     settings:
