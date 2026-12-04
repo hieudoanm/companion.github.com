@@ -17,7 +17,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ratatui = "0.29"
-crossterm = "0.28"
+crossterm = "0.29"
 
 [profile.release]
 lto = true
