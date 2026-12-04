@@ -1,6 +1,5 @@
 # GitHub Companion
-
-[![CI](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml?query=branch%3Amaster)
+[![CI](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml?query=branch%3Amaster) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Browser extensions that make [github.com](https://github.com) nicer to use.
 
@@ -21,6 +20,9 @@ github.com/
 │   ├── extensions/
 │   │   └── browsers/   # @githubcompanion/browser — the extension (MV2 + MV3)
 │   └── landing/        # @githubcompanion/landing — Next.js static site (Pages)
+├── crates/
+│   ├── github-core/     # GitHub API client, models and generators
+│   └── github-cli/      # `github` binary — dashboard TUI and repo generators
 ├── scripts/            # install.sh / install-local.sh for the extension
 ├── assets/             # branding SVGs + svg-to-png/sync-assets scripts
 └── docs/               # product & technical docs
@@ -53,3 +55,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
 Per-package conventions live in each package's `AGENTS.md`.
+
+## License
+
+[MIT](LICENSE)
