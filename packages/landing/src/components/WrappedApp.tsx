@@ -1,14 +1,20 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { type FC, useEffect, useState } from 'react';
-import { LuRefreshCw } from 'react-icons/lu';
+import { LuPlay, LuRefreshCw } from 'react-icons/lu';
 import Activity from '@/components/wrapped/Activity';
 import Heatmap from '@/components/wrapped/Heatmap';
 import RepoLists from '@/components/wrapped/RepoLists';
 import StatCard from '@/components/wrapped/StatCard';
 import { clearGithubCache } from '@/lib/github';
 import { fetchWrappedStats, type WrappedStats } from '@/lib/wrapped';
+
+const StoryView = dynamic(
+  () => import('@/components/wrapped/story/StoryView'),
+  { ssr: false }
+);
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
@@ -42,9 +48,17 @@ const Skeleton: FC = () => (
 );
 
 const WrappedView: FC<{ stats: WrappedStats }> = ({ stats }) => {
+  const [showStories, setShowStories] = useState(false);
   const displayName = stats.name ?? stats.login;
   return (
     <div className="space-y-4">
+      <div className="flex justify-end">
+        <button
+          className="btn btn-primary btn-sm"
+          onClick={() => setShowStories(true)}>
+          <LuPlay className="h-4 w-4" /> View stories
+        </button>
+      </div>
       <header className="card border-base-300 bg-base-100 rounded-2xl border p-6 text-center">
         <Image
           src={stats.avatarUrl}
@@ -58,8 +72,8 @@ const WrappedView: FC<{ stats: WrappedStats }> = ({ stats }) => {
           {displayName}
         </h1>
         <p className="text-base-content/60 m-0 mt-1 text-sm">
-          @{stats.login} · GitHub Wrapped · last 12 months ·{' '}
-          {stats.yearsActive} yrs of contributions
+          @{stats.login} · GitHub Wrapped · last 12 months · {stats.yearsActive}{' '}
+          yrs of contributions
         </p>
         {stats.restrictedContributions > 0 && (
           <p className="text-base-content/50 m-0 mt-1 text-xs">
@@ -89,8 +103,8 @@ const WrappedView: FC<{ stats: WrappedStats }> = ({ stats }) => {
         </p>
         <p className="text-base-content/60 m-0 mt-1 text-sm">
           across {stats.contributedRepoCount} repos · {fmt(stats.repoCount)}{' '}
-          repos owned · {fmt(stats.followers)} followers ·{' '}
-          {fmt(stats.gists)} gists
+          repos owned · {fmt(stats.followers)} followers · {fmt(stats.gists)}{' '}
+          gists
         </p>
       </section>
 
@@ -119,12 +133,30 @@ const WrappedView: FC<{ stats: WrappedStats }> = ({ stats }) => {
         <StatCard label="Pull requests" value={fmt(stats.pullRequests)} />
         <StatCard label="Issues" value={fmt(stats.issues)} />
         <StatCard label="Reviews" value={fmt(stats.reviews)} />
-        <StatCard label="PRs merged" value={fmt(stats.mergedPrs)} sub="all time" />
-        <StatCard label="Issues closed" value={fmt(stats.closedIssues)} sub="all time" />
-        <StatCard label="Repos created" value={fmt(stats.reposCreated)} sub="last 12 months" />
-        <StatCard label="Repos committed to" value={fmt(stats.reposWithCommits)} />
+        <StatCard
+          label="PRs merged"
+          value={fmt(stats.mergedPrs)}
+          sub="all time"
+        />
+        <StatCard
+          label="Issues closed"
+          value={fmt(stats.closedIssues)}
+          sub="all time"
+        />
+        <StatCard
+          label="Repos created"
+          value={fmt(stats.reposCreated)}
+          sub="last 12 months"
+        />
+        <StatCard
+          label="Repos committed to"
+          value={fmt(stats.reposWithCommits)}
+        />
         <StatCard label="Repos with PRs" value={fmt(stats.reposWithPrs)} />
-        <StatCard label="Repos with issues" value={fmt(stats.reposWithIssues)} />
+        <StatCard
+          label="Repos with issues"
+          value={fmt(stats.reposWithIssues)}
+        />
         <StatCard label="Repos reviewed" value={fmt(stats.reposWithReviews)} />
         <StatCard label="Following" value={fmt(stats.following)} />
       </section>
@@ -139,6 +171,10 @@ const WrappedView: FC<{ stats: WrappedStats }> = ({ stats }) => {
       </section>
 
       <RepoLists stats={stats} />
+
+      {showStories && (
+        <StoryView stats={stats} onClose={() => setShowStories(false)} />
+      )}
     </div>
   );
 };

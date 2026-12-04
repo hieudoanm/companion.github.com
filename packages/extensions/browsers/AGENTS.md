@@ -1,6 +1,6 @@
 # AGENTS.md — packages/extensions/browsers
 
-Scope: the `@githubcompanion/browser` extension. Two jobs: intercept clicks on
+Scope: the `@github.com/browser` extension. Two jobs: intercept clicks on
 GitHub links from **external sites** and open them in a new tab (on github.com
 itself, links navigate normally); and on `github.com/<owner>/<repo>`
 pages inject a repositories link + CI status badge next to the Public/Private

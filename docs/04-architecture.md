@@ -21,7 +21,7 @@
 
 ## Package
 
-`packages/extensions/browsers` — `@githubcompanion/browser`, dual
+`packages/extensions/browsers` — `@github.com/browser`, dual
 MV2/MV3 webpack build.
 
 ## Modules

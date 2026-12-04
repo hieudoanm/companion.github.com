@@ -9,9 +9,9 @@ status badge next to the Public/Private badge.
 
 ## Structure
 
-- `packages/extensions/browsers` — `@githubcompanion/browser`, dual MV2/MV3
+- `packages/extensions/browsers` — `@github.com/browser`, dual MV2/MV3
   webpack build. See its `AGENTS.md`.
-- `packages/landing` — `@githubcompanion/landing`, Next.js static export under
+- `packages/landing` — `@github.com/landing`, Next.js static export under
   `basePath: /github.com`, deployed to GitHub Pages. See its `AGENTS.md`.
 - `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local build).
 - `assets/` — branding SVG sources; `svg-to-png.sh` regenerates PNGs,
@@ -31,7 +31,7 @@ status badge next to the Public/Private badge.
 ```bash
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
-pnpm --filter @githubcompanion/browser package   # dist + zip/xpi/crx artifacts
+pnpm --filter @github.com/browser package   # dist + zip/xpi/crx artifacts
 cargo build --workspace && cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p github-cli -- dashboard             # TUI
 ```

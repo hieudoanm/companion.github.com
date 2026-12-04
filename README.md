@@ -18,8 +18,8 @@ Browser extensions that make [github.com](https://github.com) nicer to use.
 github.com/
 ├── packages/
 │   ├── extensions/
-│   │   └── browsers/   # @githubcompanion/browser — the extension (MV2 + MV3)
-│   └── landing/        # @githubcompanion/landing — Next.js static site (Pages)
+│   │   └── browsers/   # @github.com/browser — the extension (MV2 + MV3)
+│   └── landing/        # @github.com/landing — Next.js static site (Pages)
 ├── crates/
 │   ├── github-core/     # GitHub API client, models and generators
 │   └── github-cli/      # `github` binary — dashboard TUI and repo generators
@@ -32,8 +32,8 @@ github.com/
 
 ```bash
 pnpm install
-pnpm --filter @githubcompanion/browser build     # extension → dist/v2 + dist/v3
-pnpm --filter @githubcompanion/browser package   # + download/*.zip + *.xpi + *.crx
+pnpm --filter @github.com/browser build     # extension → dist/v2 + dist/v3
+pnpm --filter @github.com/browser package   # + download/*.zip + *.xpi + *.crx
 ```
 
 Install from a release instead:

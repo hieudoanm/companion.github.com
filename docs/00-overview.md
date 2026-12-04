@@ -7,7 +7,7 @@ Product vision and scope for `github.com` (GitHub Companion).
   tab automatically.
 - **Why it exists:** GitHub links in feeds/docs often navigate away;
   forcing new-tab keeps context.
-- **Surfaces:** `packages/extensions/browsers` (`@githubcompanion/
+- **Surfaces:** `packages/extensions/browsers` (`@github.com/
   browser`, dual MV2/MV3 webpack build), `assets/` branding,
   `scripts/install*.sh`.
 - **Scope boundary:** dependency-free — content scripts and popup use

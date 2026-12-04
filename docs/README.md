@@ -65,7 +65,7 @@ See [`01-requirements.md`](01-requirements.md).
 
 | Surface                     | Purpose                                   |
 | --------------------------- | ----------------------------------------- |
-| `packages/extensions/browsers` | `@githubcompanion/browser` — MV2+MV3 webpack extension |
+| `packages/extensions/browsers` | `@github.com/browser` — MV2+MV3 webpack extension |
 | `assets/`                   | Branding SVG sources + sync scripts       |
 | `scripts/`                  | `install.sh` / `install-local.sh`         |
 | `.github/workflows/ci.yaml` | Extension checks + `latest` release       |

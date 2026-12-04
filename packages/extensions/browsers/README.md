@@ -1,4 +1,4 @@
-# @githubcompanion/browser
+# @github.com/browser
 
 GitHub Companion browser extension — always open github.com links in a new
 tab, and decorate repo pages with an owner repositories link plus a live CI

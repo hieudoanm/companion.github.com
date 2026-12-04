@@ -1,4 +1,4 @@
-# @githubcompanion/landing
+# @github.com/landing
 
 Static landing site for [github.com](https://hieudoanm.github.io/github.com/) —
 promotes the GitHub Companion browser extension and hosts the downloads page.

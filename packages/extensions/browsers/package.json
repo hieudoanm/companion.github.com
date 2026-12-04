@@ -1,5 +1,5 @@
 {
-  "name": "@githubcompanion/browser",
+  "name": "@github.com/browser",
   "version": "0.0.1",
   "private": true,
   "description": "GitHub Companion browser extension - always open github.com links in a new tab.",
