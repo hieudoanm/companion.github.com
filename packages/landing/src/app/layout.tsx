@@ -15,7 +15,10 @@ const BASE = process.env.NODE_ENV === 'production' ? '/github.com' : '';
 const LOGO =
   process.env.NODE_ENV === 'production' ? '/github.com/logo.svg' : '/logo.svg';
 
-const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
+const NAV_LINKS = [
+  { label: 'Dashboard', href: '/dashboard/' },
+  { label: 'Downloads', href: '/downloads/' },
+];
 
 const DESCRIPTION =
   'GitHub Companion — a free, open-source browser extension that opens github.com links in a new tab on any site. Manifest V2 (Firefox) and V3 (Chromium) builds.';
@@ -86,7 +89,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
     data-theme="githubcompanion-dark"
     suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
-    <body className="bg-base-100 text-base-content m-0 leading-relaxed">
+    <body className="bg-base-100 text-base-content m-0 flex min-h-dvh flex-col leading-relaxed">
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <script
         type="application/ld+json"
