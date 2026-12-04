@@ -142,6 +142,8 @@ export type CheckState =
 export interface RepoNode {
   nameWithOwner: string;
   url: string;
+  homepageUrl?: string | null;
+  isPrivate: boolean;
   stargazerCount: number;
   forkCount: number;
   issues: { totalCount: number };

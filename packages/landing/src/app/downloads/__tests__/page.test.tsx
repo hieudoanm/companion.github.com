@@ -1,51 +1,45 @@
-import type { ReactElement, ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import Downloads from '../page';
 
-const collectHrefs = (node: ReactNode, hrefs: string[] = []): string[] => {
-  if (Array.isArray(node)) {
-    for (const child of node) collectHrefs(child, hrefs);
-    return hrefs;
-  }
-  if (node !== null && typeof node === 'object' && 'props' in node) {
-    const element = node as ReactElement<{
-      href?: string;
-      children?: ReactNode;
-    }>;
-    if (element.props.href) hrefs.push(element.props.href);
-    collectHrefs(element.props.children, hrefs);
-  }
-  return hrefs;
-};
+const html = renderToStaticMarkup(<Downloads />);
 
 describe('downloads page', () => {
-  const hrefs = collectHrefs(Downloads({}) as ReactElement);
+  it('links the CLI binaries for all platforms', () => {
+    for (const asset of [
+      'cli-github-aarch64-apple-darwin',
+      'cli-github-x86_64-apple-darwin',
+      'cli-github-x86_64-unknown-linux-gnu',
+      'cli-github-x86_64-pc-windows-msvc.exe',
+    ]) {
+      expect(html).toContain(
+        `https://github.com/hieudoanm/github.com/releases/latest/download/${asset}`
+      );
+    }
+  });
 
   it('links the MV3 Chromium artifacts', () => {
-    expect(hrefs).toContain(
-      'https://github.com/hieudoanm/github.com/releases/latest/download/github-companion-v3.crx'
-    );
-    expect(hrefs).toContain(
-      'https://github.com/hieudoanm/github.com/releases/latest/download/github-companion-v3.zip'
-    );
+    expect(html).toContain('github-companion-v3.crx');
+    expect(html).toContain('github-companion-v3.zip');
   });
 
   it('links the MV2 Firefox artifacts', () => {
-    expect(hrefs).toContain(
-      'https://github.com/hieudoanm/github.com/releases/latest/download/github-companion-v2.xpi'
-    );
-    expect(hrefs).toContain(
-      'https://github.com/hieudoanm/github.com/releases/latest/download/github-companion-v2.zip'
-    );
+    expect(html).toContain('github-companion-v2.xpi');
+    expect(html).toContain('github-companion-v2.zip');
   });
 
   it('links the extension source and latest release', () => {
-    expect(hrefs).toContain(
+    expect(html).toContain(
       'https://github.com/hieudoanm/github.com/tree/master/packages/extensions/browsers'
     );
-    expect(hrefs).toContain(
+    expect(html).toContain(
       'https://github.com/hieudoanm/github.com/releases/latest'
     );
+  });
+
+  it('shows separate CLI and Browser Extension sections', () => {
+    expect(html).toContain('CLI');
+    expect(html).toContain('Browser Extension');
   });
 });

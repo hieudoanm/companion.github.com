@@ -1,23 +1,28 @@
 import type { Metadata } from 'next';
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 import type { IconType } from 'react-icons';
 import {
+  PiAppleLogo,
   PiBrowser,
   PiDownloadSimple,
   PiGithubLogo,
+  PiLinuxLogo,
   PiTerminal,
+  PiWindowsLogo,
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download GitHub Companion — the free, open-source browser extension that opens github.com links in a new tab — for Chromium and Firefox.',
+    'Download GitHub Companion — the free, open-source browser extension that opens github.com links in a new tab — and the github CLI for macOS, Windows, and Linux.',
   alternates: { canonical: '/downloads/' },
 };
 
 const REPO = 'https://github.com/hieudoanm/github.com';
 const RELEASES = `${REPO}/releases/latest/download`;
+const RELEASE_PAGE = `${REPO}/releases/latest`;
 const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
+const INSTALL_SH = `curl -fsSL ${REPO}/raw/master/scripts/install.sh | sh`;
 
 interface Asset {
   label: string;
@@ -31,18 +36,51 @@ interface Cell {
   assets: Asset[];
 }
 
-const CELLS: Cell[] = [
+const CLI: Cell[] = [
   {
-    name: 'CLI',
-    icon: PiTerminal,
-    desc: 'github — a terminal dashboard for your repos and PRs, plus repo generators (LICENSE, .gitignore, CODE_OF_CONDUCT, languages SVG).',
+    name: 'macOS (Silicon)',
+    icon: PiAppleLogo,
+    desc: 'Apple Silicon Macs — M1 and later.',
     assets: [
-      { label: 'macOS (Apple Silicon)', href: `${RELEASES}/cli-github-aarch64-apple-darwin` },
-      { label: 'macOS (Intel)', href: `${RELEASES}/cli-github-x86_64-apple-darwin` },
-      { label: 'Linux', href: `${RELEASES}/cli-github-x86_64-unknown-linux-gnu` },
-      { label: 'Windows', href: `${RELEASES}/cli-github-x86_64-pc-windows-msvc.exe` },
+      {
+        label: 'Apple Silicon',
+        href: `${RELEASES}/cli-github-aarch64-apple-darwin`,
+      },
     ],
   },
+  {
+    name: 'macOS (Intel)',
+    icon: PiAppleLogo,
+    desc: 'Intel-based Macs.',
+    assets: [
+      { label: 'Intel', href: `${RELEASES}/cli-github-x86_64-apple-darwin` },
+    ],
+  },
+  {
+    name: 'Linux',
+    icon: PiLinuxLogo,
+    desc: 'x86_64 GNU/Linux distributions.',
+    assets: [
+      {
+        label: 'x86_64',
+        href: `${RELEASES}/cli-github-x86_64-unknown-linux-gnu`,
+      },
+    ],
+  },
+  {
+    name: 'Windows',
+    icon: PiWindowsLogo,
+    desc: 'Windows 10/11, x86_64.',
+    assets: [
+      {
+        label: '.exe',
+        href: `${RELEASES}/cli-github-x86_64-pc-windows-msvc.exe`,
+      },
+    ],
+  },
+];
+
+const EXTENSIONS: Cell[] = [
   {
     name: 'Chromium',
     icon: PiBrowser,
@@ -67,10 +105,63 @@ const CELLS: Cell[] = [
     desc: 'Build it yourself — the extension is plain TypeScript + webpack.',
     assets: [
       { label: 'Repository', href: EXTENSION },
-      { label: 'Latest release', href: `${REPO}/releases/latest` },
+      { label: 'Latest release', href: RELEASE_PAGE },
     ],
   },
 ];
+
+function Section({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: IconType;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mb-12 last:mb-0">
+      <h2 className="text-base-content mb-6 flex items-center gap-2 text-2xl leading-tight">
+        <Icon className="text-primary h-6 w-6" />
+        {title}
+      </h2>
+      {children}
+    </div>
+  );
+}
+
+function CardGrid({ cells, cols }: { cells: Cell[]; cols: string }) {
+  const visible = cells.filter((c) => c.assets.length > 0);
+  if (visible.length === 0) return null;
+  return (
+    <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${cols}`}>
+      {visible.map((c) => (
+        <div
+          key={c.name}
+          className="card border-base-300 bg-base-100 border p-6">
+          <div className="bg-primary/10 text-primary mb-3.5 flex h-11 w-11 items-center justify-center rounded-lg">
+            <c.icon className="h-6 w-6" />
+          </div>
+          <h3 className="text-base-content m-0 text-lg leading-tight">
+            {c.name}
+          </h3>
+          <p className="text-base-content/60 mt-1 text-sm">{c.desc}</p>
+          <div className="mt-4 flex flex-col gap-2">
+            {c.assets.map((a) => (
+              <a
+                key={a.href}
+                href={a.href}
+                className="btn btn-primary btn-sm gap-2">
+                <PiDownloadSimple className="h-3.5 w-3.5" />
+                {a.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 const Downloads: FC = () => (
   <main>
@@ -82,35 +173,46 @@ const Downloads: FC = () => (
           </h1>
           <p className="mt-3 text-lg text-base-content/60">
             A free, open-source browser extension that opens github.com links in
-            a new tab on any site — so you never lose your place.
+            a new tab on any site — plus a terminal dashboard for your repos
+            and PRs.
+          </p>
+          <p className="mt-3 text-lg text-base-content/60">
+            Assets are in the{' '}
+            <a href={RELEASE_PAGE} className="text-primary">
+              latest release
+            </a>
+            .
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CELLS.map((c) => (
-            <div
-              key={c.name}
-              className="card border-base-300 bg-base-100 border p-6">
-              <div className="bg-primary/10 text-primary mb-3.5 flex h-11 w-11 items-center justify-center rounded-lg">
-                <c.icon className="h-6 w-6" />
-              </div>
-              <h3 className="text-base-content m-0 text-lg leading-tight">
-                {c.name}
-              </h3>
-              <p className="text-base-content/60 mt-1 text-sm">{c.desc}</p>
-              <div className="mt-4 flex flex-col gap-2">
-                {c.assets.map((a) => (
-                  <a
-                    key={a.href}
-                    href={a.href}
-                    className="btn btn-primary btn-sm gap-2">
-                    <PiDownloadSimple className="h-3.5 w-3.5" />
-                    {a.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+        <Section icon={PiTerminal} title="CLI">
+          <CardGrid cells={CLI} cols="lg:grid-cols-4" />
+        </Section>
+
+        <Section icon={PiBrowser} title="Browser Extension">
+          <CardGrid cells={EXTENSIONS} cols="lg:grid-cols-3" />
+        </Section>
+
+        <div className="border-base-300 bg-base-200/50 rounded-2xl border p-6">
+          <h2 className="text-base-content m-0 mb-2 flex items-center gap-2 text-lg leading-tight">
+            <PiTerminal className="text-primary h-5 w-5" />
+            Install from source
+          </h2>
+          <p className="text-base-content/60 mb-4 text-sm">
+            The extension installs straight from a release asset — no build
+            step:
+          </p>
+          <pre className="bg-base-300 mb-4 overflow-x-auto rounded-lg p-4 font-mono text-sm">
+            <code>{INSTALL_SH}</code>
+          </pre>
+          <p className="text-base-content/60 text-sm">
+            The <code>github</code> CLI builds locally with{' '}
+            <a href="https://rustup.rs" className="text-primary">
+              rustup
+            </a>{' '}
+            — <code>cargo install --path crates/github-cli</code> from a clone
+            of the repository.
+          </p>
         </div>
       </div>
     </section>
