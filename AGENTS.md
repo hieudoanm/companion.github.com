@@ -17,8 +17,14 @@ status badge next to the Public/Private badge.
 - `assets/` — branding SVG sources; `svg-to-png.sh` regenerates PNGs,
   `sync-assets.sh` copies into consumers.
 - `docs/` — product/technical docs.
+- `crates/github-core` — GitHub API client (REST + GraphQL), models, doc
+  template generators (licenses/gitignore via api.github.com, CoC embedded),
+  languages-bar SVG renderer (colors embedded from github-linguist).
+- `crates/github-cli` — `github` binary: `dashboard` TUI (ratatui), `repos`,
+  `pulls`, `merge`, `docs`, `languages`. Token from `GITHUB_TOKEN`/`GH_TOKEN`
+  or `gh auth token`.
 - `.github/workflows/ci.yaml` — extension quality + build + `latest` release +
-  landing build/deploy.
+  CLI build (4 platforms) + landing build/deploy.
 
 ## Commands
 
@@ -26,6 +32,8 @@ status badge next to the Public/Private badge.
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 pnpm --filter @githubcompanion/browser package   # dist + zip/xpi/crx artifacts
+cargo build --workspace && cargo clippy --workspace --all-targets -- -D warnings
+cargo run -p github-cli -- dashboard             # TUI
 ```
 
 ## Conventions
@@ -34,12 +42,14 @@ pnpm --filter @githubcompanion/browser package   # dist + zip/xpi/crx artifacts
   Extension APIs; no remote code, analytics, or telemetry.
 - pnpm workspace + Turborepo; commit messages are Conventional Commits
   (commitlint enforced).
-- Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}` — CI and
-  `scripts/install.sh` depend on that naming.
+- Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}` and
+  `cli-github-<target-triple>[.exe]` — CI and `scripts/install.sh` depend on
+  that naming.
 - Content scripts match `<all_urls>`; keep them cheap and silent — debug
   logging is stripped in production builds.
 
 ## Validation
 
 `pnpm typecheck` + `pnpm lint` + `pnpm test` + `pnpm build` green;
-`web-ext lint` clean on `dist/v2`; `make package` produces all artifacts.
+`cargo fmt --check` + `cargo clippy --workspace --all-targets -- -D warnings`
+clean; `web-ext lint` clean on `dist/v2`; `make package` produces all artifacts.

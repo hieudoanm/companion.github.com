@@ -112,10 +112,77 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  cli-quality:
+    name: CLI - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+  cli-build:
+    name: CLI - Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # Release binaries are only needed on master; PRs are covered by cli-quality.
+    if: github.event_name != 'pull_request'
+    needs: cli-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - macos-15-intel
+          - windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Build
+        run: cargo build --release --locked -p github-cli
+
+      - name: Rename binary for release
+        shell: bash
+        run: |
+          mkdir -p dist
+          case "${{ matrix.os }}" in
+            ubuntu-latest) mv target/release/github dist/cli-github-x86_64-unknown-linux-gnu ;;
+            macos-latest) mv target/release/github dist/cli-github-aarch64-apple-darwin ;;
+            macos-15-intel) mv target/release/github dist/cli-github-x86_64-apple-darwin ;;
+            windows-latest) mv target/release/github.exe dist/cli-github-x86_64-pc-windows-msvc.exe ;;
+          esac
+
+      - name: Upload CLI binary
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cli-github-${{ matrix.os }}
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
   release:
     name: Release
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-    needs: [extension-build]
+    needs: [extension-build, cli-build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -128,6 +195,13 @@ jobs:
         with:
           name: browser-extension
           path: dist
+
+      - name: Download CLI artifacts
+        uses: actions/download-artifact@v8.0.2
+        with:
+          path: dist
+          pattern: cli-github-*
+          merge-multiple: true
 
       - name: Publish "latest" release
         env:

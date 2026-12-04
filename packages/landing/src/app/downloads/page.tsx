@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import type { FC } from 'react';
 import type { IconType } from 'react-icons';
-import { PiBrowser, PiDownloadSimple, PiGithubLogo } from 'react-icons/pi';
+import {
+  PiBrowser,
+  PiDownloadSimple,
+  PiGithubLogo,
+  PiTerminal,
+} from 'react-icons/pi';
 
 export const metadata: Metadata = {
   title: 'Downloads',
@@ -27,6 +32,17 @@ interface Cell {
 }
 
 const CELLS: Cell[] = [
+  {
+    name: 'CLI',
+    icon: PiTerminal,
+    desc: 'github — a terminal dashboard for your repos and PRs, plus repo generators (LICENSE, .gitignore, CODE_OF_CONDUCT, languages SVG).',
+    assets: [
+      { label: 'macOS (Apple Silicon)', href: `${RELEASES}/cli-github-aarch64-apple-darwin` },
+      { label: 'macOS (Intel)', href: `${RELEASES}/cli-github-x86_64-apple-darwin` },
+      { label: 'Linux', href: `${RELEASES}/cli-github-x86_64-unknown-linux-gnu` },
+      { label: 'Windows', href: `${RELEASES}/cli-github-x86_64-pc-windows-msvc.exe` },
+    ],
+  },
   {
     name: 'Chromium',
     icon: PiBrowser,
@@ -70,7 +86,7 @@ const Downloads: FC = () => (
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CELLS.map((c) => (
             <div
               key={c.name}
