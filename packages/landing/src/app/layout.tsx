@@ -16,6 +16,7 @@ const LOGO =
   process.env.NODE_ENV === 'production' ? '/github.com/logo.svg' : '/logo.svg';
 
 const NAV_LINKS = [
+  { label: 'Wrapped', href: '/wrapped/' },
   { label: 'Dashboard', href: '/dashboard/' },
   { label: 'Downloads', href: '/downloads/' },
 ];

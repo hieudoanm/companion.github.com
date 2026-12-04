@@ -66,8 +66,8 @@ const GitHubGate: FC<{ children: ReactNode }> = ({ children }) => {
             </button>
           </div>
           <p className="text-base-content/70 text-sm">
-            The dashboard reads your repos and PRs from the GitHub API. Paste a
-            personal access token — it is stored only in this browser&apos;s
+            The dashboard and Wrapped read your GitHub data from the API. Paste
+            a personal access token — it is stored only in this browser&apos;s
             localStorage and sent directly to api.github.com.
           </p>
           <p className="text-base-content/50 text-xs">
