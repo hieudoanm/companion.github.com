@@ -6,23 +6,28 @@ order: 0
 # github.com documentation
 
 `github.com` is a collection of GitHub tooling: a browser extension (**GitHub
-Companion**) that opens github.com links in a new tab, a `github` CLI with a
-terminal dashboard, and browser apps for your GitHub data — Wrapped stats, a
-repo/PR dashboard, and your following list.
+Companion**) that improves github.com, a `github` CLI with a terminal dashboard,
+and browser apps for your GitHub data — Wrapped stats, a repo/PR dashboard, and
+your following list.
 
-## Contents
+## Sections
 
-- **[Specification](spec/README.md)** — the product spec: vision, requirements,
-  features, architecture, data model, API contract, UX, tech stack, testing,
-  delivery plan, deployment and operations (`spec/00`–`spec/12`).
+- **Getting started** — try the apps and install the extension or CLI.
+- **Guides** — installation per platform, the CLI reference, and how the browser
+  apps work.
+- **Concepts** — how the monorepo, extension, and GitHub API pieces fit
+  together.
 
 ## Apps
 
-- [Wrapped](/apps/wrapped/) — your year on GitHub, computed in the browser
-- [Dashboard](/apps/dashboard/) — repositories and pull requests
-- [My Following](/apps/following/) — accounts and organizations you follow
+- [Wrapped](https://hieudoanm.github.io/github.com/apps/wrapped/) — your year on
+  GitHub, computed in the browser
+- [Dashboard](https://hieudoanm.github.io/github.com/apps/dashboard/) —
+  repositories and pull requests
+- [My Following](https://hieudoanm.github.io/github.com/apps/following/) —
+  accounts and organizations you follow
 
-## Extension
+## Downloads
 
-GitHub Companion is a Manifest V2 (Firefox) / V3 (Chromium) browser extension.
-Prebuilt artifacts are on the [downloads](/downloads/) page.
+Prebuilt extension packages and CLI binaries are on the
+[downloads](https://hieudoanm.github.io/github.com/downloads/) page.
