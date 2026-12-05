@@ -1,5 +1,23 @@
 [
   {
+    "username": "bitwarden",
+    "id": 15990069,
+    "link": "https://github.com/bitwarden",
+    "type": "Organization",
+    "name": "Bitwarden",
+    "description": "Open source security solutions for individuals, teams, and business organizations. Explore Password Manager, Secrets Manager, and passkey innovations.",
+    "category": "Security"
+  },
+  {
+    "username": "open-cogsci",
+    "id": 67461602,
+    "link": "https://github.com/open-cogsci",
+    "type": "Organization",
+    "name": "Cogsci.nl",
+    "description": "Open-source scientific software",
+    "category": "Open Source"
+  },
+  {
     "username": "stanfordmlgroup",
     "id": 19228750,
     "link": "https://github.com/stanfordmlgroup",
@@ -1878,7 +1896,7 @@
     "type": "User",
     "name": "Anna Kowalczyk",
     "description": "",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "andrewyng",
@@ -1887,7 +1905,7 @@
     "type": "User",
     "name": "Andrew Ng",
     "description": "",
-    "category": "Personal"
+    "category": "AI/ML"
   },
   {
     "username": "bellard",
@@ -1896,7 +1914,7 @@
     "type": "User",
     "name": "",
     "description": "",
-    "category": "Personal"
+    "category": "Dev Tools"
   },
   {
     "username": "CharFraza",
@@ -1905,7 +1923,7 @@
     "type": "User",
     "name": "Charlotte Fraza",
     "description": "Charlotte Fraza\r\n\r\nMaster Cognitive neuroscience (CNS)\r\n\r\nRadboud university",
-    "category": "Personal"
+    "category": "Neuroscience"
   },
   {
     "username": "elebumm",
@@ -1914,7 +1932,7 @@
     "type": "User",
     "name": "Lewis Menelaws",
     "description": "Dad, Husband, Coder and Creator.",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "htx-studio",
@@ -1923,7 +1941,7 @@
     "type": "User",
     "name": "",
     "description": "",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "marclou",
@@ -1932,7 +1950,7 @@
     "type": "User",
     "name": "Marc Lou",
     "description": "making stuff",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "Nothing-Developer-Programme",
@@ -1941,7 +1959,7 @@
     "type": "User",
     "name": "",
     "description": "",
-    "category": "Personal"
+    "category": "Mobile"
   },
   {
     "username": "nvd916",
@@ -1950,7 +1968,7 @@
     "type": "User",
     "name": "\u7537",
     "description": "\u697d\u89b3\u7684\u865a\u7121\u4e3b\u7fa9\u8005\u3002",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "olsonac",
@@ -1959,7 +1977,7 @@
     "type": "User",
     "name": "Dr Andrew Olson",
     "description": "Associate professor in Psychology, University of Birmingham\r\nneuropsychology, psychology of language, statistical modelling of cognition",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "pewdiepie-archdaemon",
@@ -1968,7 +1986,7 @@
     "type": "User",
     "name": "PewDiePie",
     "description": "Tinkering sminkering blinkering",
-    "category": "Personal"
+    "category": "Gaming"
   },
   {
     "username": "QN-lab",
@@ -1977,7 +1995,7 @@
     "type": "User",
     "name": "Quantum Neurotechnology Laboratory",
     "description": "Quantum Neurotechnology Lab at CHBH. Building novel quantum sensors, brain imaging technologies, and developing open-source analysis tools.",
-    "category": "Personal"
+    "category": "Neuroscience"
   },
   {
     "username": "sabrina-aip",
@@ -1986,7 +2004,7 @@
     "type": "User",
     "name": "",
     "description": "",
-    "category": "Personal"
+    "category": "Other"
   },
   {
     "username": "smathot",
@@ -1995,7 +2013,7 @@
     "type": "User",
     "name": "Sebastiaan Mathot",
     "description": "",
-    "category": "Personal"
+    "category": "Python"
   },
   {
     "username": "t3dotgg",
@@ -2004,7 +2022,7 @@
     "type": "User",
     "name": "Theo Browne",
     "description": "I'm just here for the vibes, man",
-    "category": "Personal"
+    "category": "TypeScript"
   },
   {
     "username": "tailwindtoolbox",
@@ -2013,7 +2031,7 @@
     "type": "User",
     "name": "Tailwind Toolbox",
     "description": "Free HTML Starter Templates and Components for Tailwind CSS",
-    "category": "Personal"
+    "category": "Frontend"
   },
   {
     "username": "tannerlinsley",
@@ -2022,7 +2040,7 @@
     "type": "User",
     "name": "Tanner Linsley",
     "description": "Founder & maintainer of @TanStack. Building type-safe tools for the web. Open source full-time since 2024.",
-    "category": "Personal"
+    "category": "TypeScript"
   },
   {
     "username": "ThePrimeagen",
@@ -2031,7 +2049,7 @@
     "type": "User",
     "name": "ThePrimeagen",
     "description": "",
-    "category": "Personal"
+    "category": "Dev Tools"
   },
   {
     "username": "torvalds",
@@ -2040,7 +2058,7 @@
     "type": "User",
     "name": "Linus Torvalds",
     "description": "",
-    "category": "Personal"
+    "category": "Tech"
   },
   {
     "username": "tungnguyenkstnk58",
@@ -2049,6 +2067,6 @@
     "type": "User",
     "name": "Tung Nguyen",
     "description": "PhD student",
-    "category": "Personal"
+    "category": "Other"
   }
 ]

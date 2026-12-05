@@ -15,15 +15,32 @@ Usage:
 
 import csv
 import json
+import logging
 import os
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
 API = "https://api.github.com"
 LANDING = Path(__file__).resolve().parent.parent
 OUT_DIRS = [LANDING / "src" / "data"]
+
+log = logging.getLogger("get-following")
+
+
+def setup_logging() -> None:
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(
+        logging.Formatter(
+            "%(asctime)s %(levelname)-7s %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+    )
+    root = logging.getLogger()
+    root.handlers[:] = [handler]
+    root.setLevel(logging.INFO)
 
 
 def get_token() -> str | None:
@@ -44,9 +61,8 @@ def get_token() -> str | None:
 def fetch_all(username: str) -> list[dict]:
     token = get_token()
     if not token:
-        sys.exit(
-            "error: no token — set GITHUB_TOKEN/GH_TOKEN or log in with `gh auth login`"
-        )
+        log.error("no token — set GITHUB_TOKEN/GH_TOKEN or log in with `gh auth login`")
+        sys.exit(1)
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
@@ -60,7 +76,7 @@ def fetch_all(username: str) -> list[dict]:
             with urllib.request.urlopen(req) as res:
                 return json.load(res)
         except urllib.error.HTTPError as e:
-            print(f"warning: GET {path} -> {e.code}", file=sys.stderr)
+            log.warning("GET %s -> %s", path, e.code)
             return None
 
     entries = []
@@ -69,6 +85,7 @@ def fetch_all(username: str) -> list[dict]:
         batch = get(f"/users/{username}/following?per_page=100&page={page}")
         if not batch:
             break
+        log.info("following page %d: %d entries", page, len(batch))
         entries.extend(
             {
                 "username": u["login"],
@@ -96,7 +113,8 @@ def fetch_all(username: str) -> list[dict]:
             (profile or {}).get("bio") or (profile or {}).get("description") or ""
         )
         if i % 50 == 0:
-            print(f"  fetched {i}/{len(out)} profiles", file=sys.stderr)
+            log.info("fetched %d/%d profiles", i, len(out))
+    log.info("profiles done: %d entries", len(out))
     return out
 
 
@@ -110,7 +128,10 @@ def load_categories() -> dict[str, str]:
 
 
 def main() -> None:
+    setup_logging()
     username = sys.argv[1] if len(sys.argv) > 1 else "hieudoanm"
+    started = time.monotonic()
+    log.info("fetching @%s following list", username)
     entries = fetch_all(username)
     categories = load_categories()
     for e in entries:
@@ -118,6 +139,13 @@ def main() -> None:
             "Personal" if e["type"] == "User" else ""
         )
     entries.sort(key=lambda e: (e["type"], e["category"], e["username"].lower()))
+    mapped = sum(1 for e in entries if e["username"] in categories)
+    log.info(
+        "%d/%d entries mapped via %s",
+        mapped,
+        len(entries),
+        CATEGORIES_PATH.name,
+    )
     for out_dir in OUT_DIRS:
         out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -141,12 +169,18 @@ def main() -> None:
             writer.writeheader()
             writer.writerows(entries)
 
-        print(f"wrote {json_path.relative_to(LANDING)}")
-        print(f"wrote {csv_path.relative_to(LANDING)}")
+        log.info("wrote %s", json_path.relative_to(LANDING))
+        log.info("wrote %s", csv_path.relative_to(LANDING))
 
     users = sum(1 for e in entries if e["type"] == "User")
-    print(
-        f"{username}: {len(entries)} entries ({len(entries) - users} orgs, {users} users)"
+    elapsed = time.monotonic() - started
+    log.info(
+        "%s: %d entries (%d orgs, %d users) in %.1fs",
+        username,
+        len(entries),
+        len(entries) - users,
+        users,
+        elapsed,
     )
 
 

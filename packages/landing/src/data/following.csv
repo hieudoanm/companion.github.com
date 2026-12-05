@@ -1,4 +1,6 @@
 username,id,name,description,link,type,category
+bitwarden,15990069,Bitwarden,"Open source security solutions for individuals, teams, and business organizations. Explore Password Manager, Secrets Manager, and passkey innovations.",https://github.com/bitwarden,Organization,Security
+open-cogsci,67461602,Cogsci.nl,Open-source scientific software,https://github.com/open-cogsci,Organization,Open Source
 stanfordmlgroup,19228750,Stanford Machine Learning Group,Our mission is to significantly improve people's lives through our work in AI,https://github.com/stanfordmlgroup,Organization,AI Research
 VinAIResearch,53032212,VinAI Research,,https://github.com/VinAIResearch,Organization,AI Research
 anthropics,76263028,Anthropic,,https://github.com/anthropics,Organization,AI/ML
@@ -207,28 +209,28 @@ microsoft,6154722,Microsoft,Open source projects and samples from Microsoft,http
 cypress-io,8908513,Cypress.io,"Easily create tests for your modern web applications, debug them visually, and automatically run them in your continuous integration builds.",https://github.com/cypress-io,Organization,Testing
 jest-community,32196900,Jest Community,Community repos for Jest related projects,https://github.com/jest-community,Organization,Testing
 TypeStrong,6759814,TypeStrong,TypeScript workflows,https://github.com/TypeStrong,Organization,TypeScript
-a-u-k,222603703,Anna Kowalczyk,,https://github.com/a-u-k,User,Personal
-andrewyng,3710007,Andrew Ng,,https://github.com/andrewyng,User,Personal
-bellard,6490144,,,https://github.com/bellard,User,Personal
+a-u-k,222603703,Anna Kowalczyk,,https://github.com/a-u-k,User,Other
+andrewyng,3710007,Andrew Ng,,https://github.com/andrewyng,User,AI/ML
+bellard,6490144,,,https://github.com/bellard,User,Dev Tools
 CharFraza,61728977,Charlotte Fraza,"Charlotte Fraza
 
 Master Cognitive neuroscience (CNS)
 
-Radboud university",https://github.com/CharFraza,User,Personal
-elebumm,6053155,Lewis Menelaws,"Dad, Husband, Coder and Creator.",https://github.com/elebumm,User,Personal
-htx-studio,208568155,,,https://github.com/htx-studio,User,Personal
-marclou,12645328,Marc Lou,making stuff,https://github.com/marclou,User,Personal
-Nothing-Developer-Programme,158436130,,,https://github.com/Nothing-Developer-Programme,User,Personal
-nvd916,9978161,男,楽観的虚無主義者。,https://github.com/nvd916,User,Personal
+Radboud university",https://github.com/CharFraza,User,Neuroscience
+elebumm,6053155,Lewis Menelaws,"Dad, Husband, Coder and Creator.",https://github.com/elebumm,User,Other
+htx-studio,208568155,,,https://github.com/htx-studio,User,Other
+marclou,12645328,Marc Lou,making stuff,https://github.com/marclou,User,Other
+Nothing-Developer-Programme,158436130,,,https://github.com/Nothing-Developer-Programme,User,Mobile
+nvd916,9978161,男,楽観的虚無主義者。,https://github.com/nvd916,User,Other
 olsonac,62860600,Dr Andrew Olson,"Associate professor in Psychology, University of Birmingham
-neuropsychology, psychology of language, statistical modelling of cognition",https://github.com/olsonac,User,Personal
-pewdiepie-archdaemon,229018391,PewDiePie,Tinkering sminkering blinkering,https://github.com/pewdiepie-archdaemon,User,Personal
-QN-lab,155636898,Quantum Neurotechnology Laboratory,"Quantum Neurotechnology Lab at CHBH. Building novel quantum sensors, brain imaging technologies, and developing open-source analysis tools.",https://github.com/QN-lab,User,Personal
-sabrina-aip,93457861,,,https://github.com/sabrina-aip,User,Personal
-smathot,594936,Sebastiaan Mathot,,https://github.com/smathot,User,Personal
-t3dotgg,6751787,Theo Browne,"I'm just here for the vibes, man",https://github.com/t3dotgg,User,Personal
-tailwindtoolbox,43570497,Tailwind Toolbox,Free HTML Starter Templates and Components for Tailwind CSS,https://github.com/tailwindtoolbox,User,Personal
-tannerlinsley,5580297,Tanner Linsley,Founder & maintainer of @TanStack. Building type-safe tools for the web. Open source full-time since 2024.,https://github.com/tannerlinsley,User,Personal
-ThePrimeagen,4458174,ThePrimeagen,,https://github.com/ThePrimeagen,User,Personal
-torvalds,1024025,Linus Torvalds,,https://github.com/torvalds,User,Personal
-tungnguyenkstnk58,68898772,Tung Nguyen,PhD student,https://github.com/tungnguyenkstnk58,User,Personal
+neuropsychology, psychology of language, statistical modelling of cognition",https://github.com/olsonac,User,Other
+pewdiepie-archdaemon,229018391,PewDiePie,Tinkering sminkering blinkering,https://github.com/pewdiepie-archdaemon,User,Gaming
+QN-lab,155636898,Quantum Neurotechnology Laboratory,"Quantum Neurotechnology Lab at CHBH. Building novel quantum sensors, brain imaging technologies, and developing open-source analysis tools.",https://github.com/QN-lab,User,Neuroscience
+sabrina-aip,93457861,,,https://github.com/sabrina-aip,User,Other
+smathot,594936,Sebastiaan Mathot,,https://github.com/smathot,User,Python
+t3dotgg,6751787,Theo Browne,"I'm just here for the vibes, man",https://github.com/t3dotgg,User,TypeScript
+tailwindtoolbox,43570497,Tailwind Toolbox,Free HTML Starter Templates and Components for Tailwind CSS,https://github.com/tailwindtoolbox,User,Frontend
+tannerlinsley,5580297,Tanner Linsley,Founder & maintainer of @TanStack. Building type-safe tools for the web. Open source full-time since 2024.,https://github.com/tannerlinsley,User,TypeScript
+ThePrimeagen,4458174,ThePrimeagen,,https://github.com/ThePrimeagen,User,Dev Tools
+torvalds,1024025,Linus Torvalds,,https://github.com/torvalds,User,Tech
+tungnguyenkstnk58,68898772,Tung Nguyen,PhD student,https://github.com/tungnguyenkstnk58,User,Other
