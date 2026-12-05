@@ -5,8 +5,8 @@ import { usePathname } from 'next/navigation';
 import type { FC } from 'react';
 
 const TABS = [
-  { href: '/dashboard', label: 'Repositories' },
-  { href: '/dashboard/pulls', label: 'Pull requests' },
+  { href: '/apps/dashboard', label: 'Repositories' },
+  { href: '/apps/dashboard/pulls', label: 'Pull requests' },
 ];
 
 const DashboardTabs: FC = () => {

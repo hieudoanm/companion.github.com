@@ -1,0 +1,2054 @@
+[
+  {
+    "username": "stanfordmlgroup",
+    "id": 19228750,
+    "link": "https://github.com/stanfordmlgroup",
+    "type": "Organization",
+    "name": "Stanford Machine Learning Group",
+    "description": "Our mission is to significantly improve people's lives through our work in AI",
+    "category": "AI Research"
+  },
+  {
+    "username": "VinAIResearch",
+    "id": 53032212,
+    "link": "https://github.com/VinAIResearch",
+    "type": "Organization",
+    "name": "VinAI Research",
+    "description": "",
+    "category": "AI Research"
+  },
+  {
+    "username": "anthropics",
+    "id": 76263028,
+    "link": "https://github.com/anthropics",
+    "type": "Organization",
+    "name": "Anthropic",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "BrainJS",
+    "id": 23732838,
+    "link": "https://github.com/BrainJS",
+    "type": "Organization",
+    "name": "brain.js",
+    "description": "Some cool AI tools. Now the community carries the torch.",
+    "category": "AI/ML"
+  },
+  {
+    "username": "deepseek-ai",
+    "id": 148330874,
+    "link": "https://github.com/deepseek-ai",
+    "type": "Organization",
+    "name": "DeepSeek",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "google-gemini",
+    "id": 161781182,
+    "link": "https://github.com/google-gemini",
+    "type": "Organization",
+    "name": "google-gemini",
+    "description": "Get started building with the Gemini API",
+    "category": "AI/ML"
+  },
+  {
+    "username": "huggingface",
+    "id": 25720743,
+    "link": "https://github.com/huggingface",
+    "type": "Organization",
+    "name": "Hugging Face",
+    "description": "The AI community building the future.",
+    "category": "AI/ML"
+  },
+  {
+    "username": "langchain-ai",
+    "id": 126733545,
+    "link": "https://github.com/langchain-ai",
+    "type": "Organization",
+    "name": "LangChain",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "manaflow-ai",
+    "id": 171392238,
+    "link": "https://github.com/manaflow-ai",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "meta-llama",
+    "id": 153379578,
+    "link": "https://github.com/meta-llama",
+    "type": "Organization",
+    "name": "Meta Llama",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "MoonshotAI",
+    "id": 129152888,
+    "link": "https://github.com/MoonshotAI",
+    "type": "Organization",
+    "name": "Moonshot AI",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "naptha",
+    "id": 7720173,
+    "link": "https://github.com/naptha",
+    "type": "Organization",
+    "name": "Project Naptha",
+    "description": "highlight, copy, search, edit and translate text in any image",
+    "category": "AI/ML"
+  },
+  {
+    "username": "ollama",
+    "id": 151674099,
+    "link": "https://github.com/ollama",
+    "type": "Organization",
+    "name": "Ollama",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "openai",
+    "id": 14957082,
+    "link": "https://github.com/openai",
+    "type": "Organization",
+    "name": "OpenAI",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "pytorch",
+    "id": 21003710,
+    "link": "https://github.com/pytorch",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "QwenLM",
+    "id": 141221163,
+    "link": "https://github.com/QwenLM",
+    "type": "Organization",
+    "name": "Qwen",
+    "description": "Alibaba Cloud's general-purpose AI models",
+    "category": "AI/ML"
+  },
+  {
+    "username": "scikit-learn",
+    "id": 365630,
+    "link": "https://github.com/scikit-learn",
+    "type": "Organization",
+    "name": "scikit-learn",
+    "description": "Repositories related to the scikit-learn Python machine learning library.",
+    "category": "AI/ML"
+  },
+  {
+    "username": "tensorflow",
+    "id": 15658638,
+    "link": "https://github.com/tensorflow",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "apollographql",
+    "id": 17189275,
+    "link": "https://github.com/apollographql",
+    "type": "Organization",
+    "name": "Apollo GraphQL",
+    "description": "A community building flexible open source tools for GraphQL.",
+    "category": "API"
+  },
+  {
+    "username": "graphql",
+    "id": 12972006,
+    "link": "https://github.com/graphql",
+    "type": "Organization",
+    "name": "GraphQL",
+    "description": "",
+    "category": "API"
+  },
+  {
+    "username": "graphql-go",
+    "id": 14210643,
+    "link": "https://github.com/graphql-go",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "API"
+  },
+  {
+    "username": "Redocly",
+    "id": 32099856,
+    "link": "https://github.com/Redocly",
+    "type": "Organization",
+    "name": "Redocly",
+    "description": "At last, API docs you can be proud of",
+    "category": "API"
+  },
+  {
+    "username": "trpc",
+    "id": 78011399,
+    "link": "https://github.com/trpc",
+    "type": "Organization",
+    "name": "tRPC",
+    "description": "Move Fast and Break Nothing",
+    "category": "API"
+  },
+  {
+    "username": "adonisjs",
+    "id": 13810373,
+    "link": "https://github.com/adonisjs",
+    "type": "Organization",
+    "name": "AdonisJS Framework",
+    "description": "The Node.js Framework that prefers developer joy and stability over anything else.",
+    "category": "Backend"
+  },
+  {
+    "username": "beego",
+    "id": 3884041,
+    "link": "https://github.com/beego",
+    "type": "Organization",
+    "name": "beego Framework",
+    "description": "",
+    "category": "Backend"
+  },
+  {
+    "username": "expressjs",
+    "id": 5658226,
+    "link": "https://github.com/expressjs",
+    "type": "Organization",
+    "name": "",
+    "description": "Express.js: the fast, unopinionated, minimalist web framework for node",
+    "category": "Backend"
+  },
+  {
+    "username": "gin-gonic",
+    "id": 7894478,
+    "link": "https://github.com/gin-gonic",
+    "type": "Organization",
+    "name": "Gin-Gonic",
+    "description": "",
+    "category": "Backend"
+  },
+  {
+    "username": "gorilla",
+    "id": 489566,
+    "link": "https://github.com/gorilla",
+    "type": "Organization",
+    "name": "Gorilla web toolkit",
+    "description": "Gorilla is a web toolkit for the Go programming language that provides useful, composable packages for writing HTTP-based applications.",
+    "category": "Backend"
+  },
+  {
+    "username": "hasura",
+    "id": 13966722,
+    "link": "https://github.com/hasura",
+    "type": "Organization",
+    "name": "Hasura",
+    "description": "Hasura is the universal data access layer for next-gen apps and AI",
+    "category": "Backend"
+  },
+  {
+    "username": "honojs",
+    "id": 98495527,
+    "link": "https://github.com/honojs",
+    "type": "Organization",
+    "name": "Hono",
+    "description": "Web Framework built on Web Standards",
+    "category": "Backend"
+  },
+  {
+    "username": "hypermodeinc",
+    "id": 145411033,
+    "link": "https://github.com/hypermodeinc",
+    "type": "Organization",
+    "name": "Hypermode",
+    "description": "everything you need to put AI into production",
+    "category": "Backend"
+  },
+  {
+    "username": "labstack",
+    "id": 2624634,
+    "link": "https://github.com/labstack",
+    "type": "Organization",
+    "name": "LabStack LLC",
+    "description": "",
+    "category": "Backend"
+  },
+  {
+    "username": "nestjs",
+    "id": 28507035,
+    "link": "https://github.com/nestjs",
+    "type": "Organization",
+    "name": "nestjs",
+    "description": "A progressive Node.js framework for building efficient and scalable server-side applications \ud83d\ude80",
+    "category": "Backend"
+  },
+  {
+    "username": "pocketbase",
+    "id": 101000011,
+    "link": "https://github.com/pocketbase",
+    "type": "Organization",
+    "name": "PocketBase",
+    "description": "\u26a0\ufe0f The project has moved to https://ganigeorgiev.com/pocketbase.",
+    "category": "Backend"
+  },
+  {
+    "username": "revel",
+    "id": 6631594,
+    "link": "https://github.com/revel",
+    "type": "Organization",
+    "name": "Revel Framework",
+    "description": "",
+    "category": "Backend"
+  },
+  {
+    "username": "spring-projects",
+    "id": 317776,
+    "link": "https://github.com/spring-projects",
+    "type": "Organization",
+    "name": "Spring",
+    "description": "Spring Projects",
+    "category": "Backend"
+  },
+  {
+    "username": "supabase",
+    "id": 54469796,
+    "link": "https://github.com/supabase",
+    "type": "Organization",
+    "name": "Supabase",
+    "description": "The Postgres Development Platform.",
+    "category": "Backend"
+  },
+  {
+    "username": "GoogleChrome",
+    "id": 1778935,
+    "link": "https://github.com/GoogleChrome",
+    "type": "Organization",
+    "name": "GoogleChrome",
+    "description": "",
+    "category": "Browser"
+  },
+  {
+    "username": "lynx-family",
+    "id": 200909301,
+    "link": "https://github.com/lynx-family",
+    "type": "Organization",
+    "name": "Lynx",
+    "description": "Empower the Web community and invite more to build across platforms.",
+    "category": "Browser"
+  },
+  {
+    "username": "mozilla-firefox",
+    "id": 148481591,
+    "link": "https://github.com/mozilla-firefox",
+    "type": "Organization",
+    "name": "Mozilla-Firefox",
+    "description": "",
+    "category": "Browser"
+  },
+  {
+    "username": "zen-browser",
+    "id": 165225155,
+    "link": "https://github.com/zen-browser",
+    "type": "Organization",
+    "name": "Zen",
+    "description": "Stay focused, browse faster",
+    "category": "Browser"
+  },
+  {
+    "username": "servo",
+    "id": 2566135,
+    "link": "https://github.com/servo",
+    "type": "Organization",
+    "name": "Servo",
+    "description": "Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.",
+    "category": "Browser Engine"
+  },
+  {
+    "username": "bazelbuild",
+    "id": 11684617,
+    "link": "https://github.com/bazelbuild",
+    "type": "Organization",
+    "name": "Bazel",
+    "description": "Bazel organization",
+    "category": "Build"
+  },
+  {
+    "username": "leela-zero",
+    "id": 46999504,
+    "link": "https://github.com/leela-zero",
+    "type": "Organization",
+    "name": "Leela Zero",
+    "description": "An open source reimplementation of Alpha Go Zero",
+    "category": "Chess"
+  },
+  {
+    "username": "LeelaChessZero",
+    "id": 39777295,
+    "link": "https://github.com/LeelaChessZero",
+    "type": "Organization",
+    "name": "LCZero",
+    "description": "",
+    "category": "Chess"
+  },
+  {
+    "username": "lichess-org",
+    "id": 16491637,
+    "link": "https://github.com/lichess-org",
+    "type": "Organization",
+    "name": "Lichess",
+    "description": "The free and open source chess server",
+    "category": "Chess"
+  },
+  {
+    "username": "official-stockfish",
+    "id": 7926882,
+    "link": "https://github.com/official-stockfish",
+    "type": "Organization",
+    "name": "Stockfish",
+    "description": "A free and strong UCI chess engine",
+    "category": "Chess"
+  },
+  {
+    "username": "aws",
+    "id": 2232217,
+    "link": "https://github.com/aws",
+    "type": "Organization",
+    "name": "Amazon Web Services",
+    "description": "",
+    "category": "Cloud"
+  },
+  {
+    "username": "aws-samples",
+    "id": 8931462,
+    "link": "https://github.com/aws-samples",
+    "type": "Organization",
+    "name": "AWS Samples",
+    "description": "",
+    "category": "Cloud"
+  },
+  {
+    "username": "awslabs",
+    "id": 3299148,
+    "link": "https://github.com/awslabs",
+    "type": "Organization",
+    "name": "Amazon Web Services - Labs",
+    "description": "AWS Labs",
+    "category": "Cloud"
+  },
+  {
+    "username": "firebase",
+    "id": 1335026,
+    "link": "https://github.com/firebase",
+    "type": "Organization",
+    "name": "Firebase",
+    "description": "",
+    "category": "Cloud"
+  },
+  {
+    "username": "GoogleCloudPlatform",
+    "id": 2810941,
+    "link": "https://github.com/GoogleCloudPlatform",
+    "type": "Organization",
+    "name": "Google Cloud Platform",
+    "description": "",
+    "category": "Cloud"
+  },
+  {
+    "username": "serverless",
+    "id": 13742415,
+    "link": "https://github.com/serverless",
+    "type": "Organization",
+    "name": "Serverless",
+    "description": "The official organization of the Serverless Framework maintained by Serverless.com",
+    "category": "Cloud"
+  },
+  {
+    "username": "superfly",
+    "id": 22525303,
+    "link": "https://github.com/superfly",
+    "type": "Organization",
+    "name": "fly.io",
+    "description": "",
+    "category": "Cloud"
+  },
+  {
+    "username": "vercel",
+    "id": 14985020,
+    "link": "https://github.com/vercel",
+    "type": "Organization",
+    "name": "Vercel",
+    "description": "Agentic infrastructure for every app and agent.",
+    "category": "Cloud"
+  },
+  {
+    "username": "vercel-labs",
+    "id": 108547162,
+    "link": "https://github.com/vercel-labs",
+    "type": "Organization",
+    "name": "Vercel Labs",
+    "description": "Develop. Preview. Ship. Creators of Next.js.",
+    "category": "Cloud"
+  },
+  {
+    "username": "bestofjs",
+    "id": 33561521,
+    "link": "https://github.com/bestofjs",
+    "type": "Organization",
+    "name": "Best of JavaScript",
+    "description": "The best of JavaScript and the web platform",
+    "category": "Community"
+  },
+  {
+    "username": "HackerNews",
+    "id": 4703068,
+    "link": "https://github.com/HackerNews",
+    "type": "Organization",
+    "name": "Y Combinator Hacker News",
+    "description": "Public resources related to Hacker News.",
+    "category": "Community"
+  },
+  {
+    "username": "pingdotgg",
+    "id": 89191727,
+    "link": "https://github.com/pingdotgg",
+    "type": "Organization",
+    "name": "Ping.gg",
+    "description": "We build tools for modern devs",
+    "category": "Community"
+  },
+  {
+    "username": "coinbase",
+    "id": 1885080,
+    "link": "https://github.com/coinbase",
+    "type": "Organization",
+    "name": "Coinbase",
+    "description": "",
+    "category": "Crypto"
+  },
+  {
+    "username": "ethereum",
+    "id": 6250754,
+    "link": "https://github.com/ethereum",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Crypto"
+  },
+  {
+    "username": "hashgraph",
+    "id": 31002956,
+    "link": "https://github.com/hashgraph",
+    "type": "Organization",
+    "name": "Hedera",
+    "description": "",
+    "category": "Crypto"
+  },
+  {
+    "username": "MetaMask",
+    "id": 11744586,
+    "link": "https://github.com/MetaMask",
+    "type": "Organization",
+    "name": "MetaMask",
+    "description": "MetaMask brings Ethereum to your web browser",
+    "category": "Crypto"
+  },
+  {
+    "username": "metaplex-foundation",
+    "id": 84874526,
+    "link": "https://github.com/metaplex-foundation",
+    "type": "Organization",
+    "name": "Metaplex Foundation",
+    "description": "",
+    "category": "Crypto"
+  },
+  {
+    "username": "phantom-labs",
+    "id": 78782331,
+    "link": "https://github.com/phantom-labs",
+    "type": "Organization",
+    "name": "Phantom",
+    "description": "",
+    "category": "Crypto"
+  },
+  {
+    "username": "solana-labs",
+    "id": 35608259,
+    "link": "https://github.com/solana-labs",
+    "type": "Organization",
+    "name": "Solana Labs",
+    "description": "",
+    "category": "Crypto"
+  },
+  {
+    "username": "PokeAPI",
+    "id": 19692032,
+    "link": "https://github.com/PokeAPI",
+    "type": "Organization",
+    "name": "Pok\u00e9API",
+    "description": "The Pok\u00e9API project",
+    "category": "Data"
+  },
+  {
+    "username": "grobidOrg",
+    "id": 252882185,
+    "link": "https://github.com/grobidOrg",
+    "type": "Organization",
+    "name": "Grobid",
+    "description": "Grobid (Generation of Biblipograhic data)",
+    "category": "Data Science"
+  },
+  {
+    "username": "jamovi",
+    "id": 22629336,
+    "link": "https://github.com/jamovi",
+    "type": "Organization",
+    "name": "jamovi",
+    "description": "",
+    "category": "Data Science"
+  },
+  {
+    "username": "jupyter",
+    "id": 7388996,
+    "link": "https://github.com/jupyter",
+    "type": "Organization",
+    "name": "Project Jupyter",
+    "description": "Interactive Computing",
+    "category": "Data Science"
+  },
+  {
+    "username": "pydata",
+    "id": 1284191,
+    "link": "https://github.com/pydata",
+    "type": "Organization",
+    "name": "Python for Data",
+    "description": "",
+    "category": "Data Science"
+  },
+  {
+    "username": "scipy",
+    "id": 288277,
+    "link": "https://github.com/scipy",
+    "type": "Organization",
+    "name": "SciPy",
+    "description": "",
+    "category": "Data Science"
+  },
+  {
+    "username": "drizzle-team",
+    "id": 108468352,
+    "link": "https://github.com/drizzle-team",
+    "type": "Organization",
+    "name": "Drizzle Team",
+    "description": "We do open-source",
+    "category": "Database"
+  },
+  {
+    "username": "elastic",
+    "id": 6764390,
+    "link": "https://github.com/elastic",
+    "type": "Organization",
+    "name": "elastic",
+    "description": "",
+    "category": "Database"
+  },
+  {
+    "username": "neo4j",
+    "id": 201120,
+    "link": "https://github.com/neo4j",
+    "type": "Organization",
+    "name": "Neo4j",
+    "description": "",
+    "category": "Database"
+  },
+  {
+    "username": "neondatabase",
+    "id": 77690634,
+    "link": "https://github.com/neondatabase",
+    "type": "Organization",
+    "name": "neondatabase",
+    "description": "",
+    "category": "Database"
+  },
+  {
+    "username": "prisma",
+    "id": 17219288,
+    "link": "https://github.com/prisma",
+    "type": "Organization",
+    "name": "Prisma",
+    "description": "Infrastructure your agent can drive",
+    "category": "Database"
+  },
+  {
+    "username": "redis",
+    "id": 1529926,
+    "link": "https://github.com/redis",
+    "type": "Organization",
+    "name": "Redis",
+    "description": "",
+    "category": "Database"
+  },
+  {
+    "username": "rethinkdb",
+    "id": 1229647,
+    "link": "https://github.com/rethinkdb",
+    "type": "Organization",
+    "name": "RethinkDB",
+    "description": "",
+    "category": "Database"
+  },
+  {
+    "username": "valkey-io",
+    "id": 164458127,
+    "link": "https://github.com/valkey-io",
+    "type": "Organization",
+    "name": "Valkey",
+    "description": "The home of the open-source high performance key value database",
+    "category": "Database"
+  },
+  {
+    "username": "ant-design",
+    "id": 12101536,
+    "link": "https://github.com/ant-design",
+    "type": "Organization",
+    "name": "Ant Design Team",
+    "description": "A UI Design Language",
+    "category": "Design System"
+  },
+  {
+    "username": "primer",
+    "id": 7143434,
+    "link": "https://github.com/primer",
+    "type": "Organization",
+    "name": "Primer",
+    "description": "Components, design guidelines, and tooling for GitHub's design system.",
+    "category": "Design System"
+  },
+  {
+    "username": "uswds",
+    "id": 35542662,
+    "link": "https://github.com/uswds",
+    "type": "Organization",
+    "name": "U.S. Web Design System",
+    "description": "The design system for the federal government",
+    "category": "Design System"
+  },
+  {
+    "username": "electron",
+    "id": 13409222,
+    "link": "https://github.com/electron",
+    "type": "Organization",
+    "name": "Electron",
+    "description": "Build cross platform desktop apps with JavaScript, HTML, and CSS",
+    "category": "Desktop"
+  },
+  {
+    "username": "wailsapp",
+    "id": 39746503,
+    "link": "https://github.com/wailsapp",
+    "type": "Organization",
+    "name": "Wails",
+    "description": "A Framework for building applications using Go and Web Technologies",
+    "category": "Desktop"
+  },
+  {
+    "username": "atlassian",
+    "id": 168166,
+    "link": "https://github.com/atlassian",
+    "type": "Organization",
+    "name": "Atlassian",
+    "description": "",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "biomejs",
+    "id": 140182603,
+    "link": "https://github.com/biomejs",
+    "type": "Organization",
+    "name": "Biome",
+    "description": "Toolchain of the web",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "ChromeDevTools",
+    "id": 11260967,
+    "link": "https://github.com/ChromeDevTools",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "dprint",
+    "id": 64226271,
+    "link": "https://github.com/dprint",
+    "type": "Organization",
+    "name": "",
+    "description": "Pluggable and configurable code formatting platform.",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "eslint",
+    "id": 6019716,
+    "link": "https://github.com/eslint",
+    "type": "Organization",
+    "name": "ESLint",
+    "description": "Find and fix problems in your JavaScript code.",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "eslint-community",
+    "id": 94557945,
+    "link": "https://github.com/eslint-community",
+    "type": "Organization",
+    "name": "ESLint Community",
+    "description": "Community repos for ESLint related projects",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "git",
+    "id": 18133,
+    "link": "https://github.com/git",
+    "type": "Organization",
+    "name": "Git",
+    "description": "",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "github",
+    "id": 9919,
+    "link": "https://github.com/github",
+    "type": "Organization",
+    "name": "GitHub",
+    "description": "How people build software.",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "grpc",
+    "id": 7802525,
+    "link": "https://github.com/grpc",
+    "type": "Organization",
+    "name": "grpc",
+    "description": "A high performance, open source, general-purpose RPC framework",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "grpc-ecosystem",
+    "id": 19352526,
+    "link": "https://github.com/grpc-ecosystem",
+    "type": "Organization",
+    "name": "gRPC Ecosystem",
+    "description": "gRPC Ecosystem that complements gRPC",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "hadolint",
+    "id": 34047791,
+    "link": "https://github.com/hadolint",
+    "type": "Organization",
+    "name": "Haskell Dockerfile Linter",
+    "description": "",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "material-extensions",
+    "id": 173595216,
+    "link": "https://github.com/material-extensions",
+    "type": "Organization",
+    "name": "Material Extensions",
+    "description": "Collection of Material Design projects",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "nrwl",
+    "id": 23692104,
+    "link": "https://github.com/nrwl",
+    "type": "Organization",
+    "name": "Nx",
+    "description": "The Monorepo Platform",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "postmanlabs",
+    "id": 10251060,
+    "link": "https://github.com/postmanlabs",
+    "type": "Organization",
+    "name": "Postman Inc.",
+    "description": "An API platform for building and using APIs",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "SonarSource",
+    "id": 545988,
+    "link": "https://github.com/SonarSource",
+    "type": "Organization",
+    "name": "Sonar",
+    "description": "The home of integrated code quality and code security",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "stackblitz",
+    "id": 28635252,
+    "link": "https://github.com/stackblitz",
+    "type": "Organization",
+    "name": "StackBlitz",
+    "description": "",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "t3-oss",
+    "id": 108266839,
+    "link": "https://github.com/t3-oss",
+    "type": "Organization",
+    "name": "T3 Open Source",
+    "description": "T3 Open Source community, we build random stuff and share how to use it",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "v8",
+    "id": 113781,
+    "link": "https://github.com/v8",
+    "type": "Organization",
+    "name": "V8",
+    "description": "The official V8 GitHub account",
+    "category": "Dev Tools"
+  },
+  {
+    "username": "actions",
+    "id": 44036562,
+    "link": "https://github.com/actions",
+    "type": "Organization",
+    "name": "GitHub Actions",
+    "description": "Automate your GitHub workflows",
+    "category": "DevOps"
+  },
+  {
+    "username": "docker",
+    "id": 5429470,
+    "link": "https://github.com/docker",
+    "type": "Organization",
+    "name": "Docker",
+    "description": "Docker helps developers bring their ideas to life by conquering the complexity of app development.",
+    "category": "DevOps"
+  },
+  {
+    "username": "hashicorp",
+    "id": 761456,
+    "link": "https://github.com/hashicorp",
+    "type": "Organization",
+    "name": "HashiCorp",
+    "description": "Consistent workflows to provision, secure, connect, and run any infrastructure for any application.",
+    "category": "DevOps"
+  },
+  {
+    "username": "jenkinsci",
+    "id": 107424,
+    "link": "https://github.com/jenkinsci",
+    "type": "Organization",
+    "name": "Jenkins",
+    "description": "Jenkins is an open source automation server with an unparalleled plugin ecosystem to support practically every tool as part of your delivery pipelines",
+    "category": "DevOps"
+  },
+  {
+    "username": "kubernetes",
+    "id": 13629408,
+    "link": "https://github.com/kubernetes",
+    "type": "Organization",
+    "name": "Kubernetes",
+    "description": "Production-Grade Container Scheduling and Management",
+    "category": "DevOps"
+  },
+  {
+    "username": "opentofu",
+    "id": 142061836,
+    "link": "https://github.com/opentofu",
+    "type": "Organization",
+    "name": "OpenTofu",
+    "description": "",
+    "category": "DevOps"
+  },
+  {
+    "username": "docsifyjs",
+    "id": 40133106,
+    "link": "https://github.com/docsifyjs",
+    "type": "Organization",
+    "name": "docsify",
+    "description": "\ud83c\udccf A magical documentation site generator.",
+    "category": "Docs"
+  },
+  {
+    "username": "etsy",
+    "id": 193389,
+    "link": "https://github.com/etsy",
+    "type": "Organization",
+    "name": "Etsy, Inc.",
+    "description": "",
+    "category": "E-commerce"
+  },
+  {
+    "username": "Shopify",
+    "id": 8085,
+    "link": "https://github.com/Shopify",
+    "type": "Organization",
+    "name": "Shopify",
+    "description": "",
+    "category": "E-commerce"
+  },
+  {
+    "username": "buildspace",
+    "id": 65048157,
+    "link": "https://github.com/buildspace",
+    "type": "Organization",
+    "name": "buildspace",
+    "description": "Hogwarts for builders and dreamers",
+    "category": "EdTech"
+  },
+  {
+    "username": "duolingo",
+    "id": 908687,
+    "link": "https://github.com/duolingo",
+    "type": "Organization",
+    "name": "Duolingo",
+    "description": "",
+    "category": "EdTech"
+  },
+  {
+    "username": "fireship-io",
+    "id": 46283609,
+    "link": "https://github.com/fireship-io",
+    "type": "Organization",
+    "name": "Fireship",
+    "description": "",
+    "category": "EdTech"
+  },
+  {
+    "username": "freeCodeCamp",
+    "id": 9892522,
+    "link": "https://github.com/freeCodeCamp",
+    "type": "Organization",
+    "name": "freeCodeCamp.org",
+    "description": "Learn to code for free with millions of other people around the world ",
+    "category": "EdTech"
+  },
+  {
+    "username": "instructure",
+    "id": 515326,
+    "link": "https://github.com/instructure",
+    "type": "Organization",
+    "name": "Instructure, Inc.",
+    "description": "",
+    "category": "EdTech"
+  },
+  {
+    "username": "ckeditor",
+    "id": 825710,
+    "link": "https://github.com/ckeditor",
+    "type": "Organization",
+    "name": "CKEditor Ecosystem",
+    "description": "",
+    "category": "Editor"
+  },
+  {
+    "username": "codemirror",
+    "id": 8876537,
+    "link": "https://github.com/codemirror",
+    "type": "Organization",
+    "name": "CodeMirror",
+    "description": "The in-browser code editor",
+    "category": "Editor"
+  },
+  {
+    "username": "quilljs",
+    "id": 7089101,
+    "link": "https://github.com/quilljs",
+    "type": "Organization",
+    "name": "Quill",
+    "description": "",
+    "category": "Editor"
+  },
+  {
+    "username": "apache",
+    "id": 47359,
+    "link": "https://github.com/apache",
+    "type": "Organization",
+    "name": "The Apache Software Foundation",
+    "description": "",
+    "category": "Foundation"
+  },
+  {
+    "username": "qt",
+    "id": 159455,
+    "link": "https://github.com/qt",
+    "type": "Organization",
+    "name": "Qt",
+    "description": "Official mirror of the qt-project.org Git repositories",
+    "category": "Framework"
+  },
+  {
+    "username": "ag-grid",
+    "id": 30720768,
+    "link": "https://github.com/ag-grid",
+    "type": "Organization",
+    "name": "AG Grid",
+    "description": "The Market Leading JavaScript Data Grid",
+    "category": "Frontend"
+  },
+  {
+    "username": "angular",
+    "id": 139426,
+    "link": "https://github.com/angular",
+    "type": "Organization",
+    "name": "Angular",
+    "description": "",
+    "category": "Frontend"
+  },
+  {
+    "username": "chakra-ui",
+    "id": 54212428,
+    "link": "https://github.com/chakra-ui",
+    "type": "Organization",
+    "name": "Chakra",
+    "description": "Building tools that help you ship accessible websites and apps with speed \u26a1\ufe0f",
+    "category": "Frontend"
+  },
+  {
+    "username": "heroui-inc",
+    "id": 86160567,
+    "link": "https://github.com/heroui-inc",
+    "type": "Organization",
+    "name": "HeroUI",
+    "description": "Building the future of UI for web & mobile. \ud83d\ude80  (YC S24)",
+    "category": "Frontend"
+  },
+  {
+    "username": "mui",
+    "id": 33663932,
+    "link": "https://github.com/mui",
+    "type": "Organization",
+    "name": "MUI",
+    "description": "MUI is the organization behind popular open-source projects like Material UI, Base UI, MUI X.",
+    "category": "Frontend"
+  },
+  {
+    "username": "reactjs",
+    "id": 6412038,
+    "link": "https://github.com/reactjs",
+    "type": "Organization",
+    "name": "React Community",
+    "description": "React website and its localizations",
+    "category": "Frontend"
+  },
+  {
+    "username": "recharts",
+    "id": 13690587,
+    "link": "https://github.com/recharts",
+    "type": "Organization",
+    "name": "recharts",
+    "description": "Redefined chart library built with React and D3",
+    "category": "Frontend"
+  },
+  {
+    "username": "shadcn-ui",
+    "id": 139895814,
+    "link": "https://github.com/shadcn-ui",
+    "type": "Organization",
+    "name": "",
+    "description": "The Foundation for your Design System",
+    "category": "Frontend"
+  },
+  {
+    "username": "solidjs",
+    "id": 79226042,
+    "link": "https://github.com/solidjs",
+    "type": "Organization",
+    "name": "SolidJS",
+    "description": "Simple and performant reactivity for building user interfaces.",
+    "category": "Frontend"
+  },
+  {
+    "username": "storybookjs",
+    "id": 22632046,
+    "link": "https://github.com/storybookjs",
+    "type": "Organization",
+    "name": "Storybook",
+    "description": "Build bulletproof user interfaces",
+    "category": "Frontend"
+  },
+  {
+    "username": "styled-components",
+    "id": 20658825,
+    "link": "https://github.com/styled-components",
+    "type": "Organization",
+    "name": "styled-components",
+    "description": "Fast, expressive styling for React. Server components, client components, streaming SSR, React Native\u2014one API.",
+    "category": "Frontend"
+  },
+  {
+    "username": "sveltejs",
+    "id": 23617963,
+    "link": "https://github.com/sveltejs",
+    "type": "Organization",
+    "name": "Svelte",
+    "description": "Web development for the rest of us",
+    "category": "Frontend"
+  },
+  {
+    "username": "tailwindlabs",
+    "id": 67109815,
+    "link": "https://github.com/tailwindlabs",
+    "type": "Organization",
+    "name": "Tailwind Labs",
+    "description": "Creators of Tailwind CSS and Headless UI, and authors of Refactoring UI.",
+    "category": "Frontend"
+  },
+  {
+    "username": "TanStack",
+    "id": 72518640,
+    "link": "https://github.com/TanStack",
+    "type": "Organization",
+    "name": "TanStack",
+    "description": "Open source software for web developers",
+    "category": "Frontend"
+  },
+  {
+    "username": "vuejs",
+    "id": 6128107,
+    "link": "https://github.com/vuejs",
+    "type": "Organization",
+    "name": "Vue",
+    "description": "Your friendly JavaScript framework",
+    "category": "Frontend"
+  },
+  {
+    "username": "godotengine",
+    "id": 6318500,
+    "link": "https://github.com/godotengine",
+    "type": "Organization",
+    "name": "Godot Engine",
+    "description": "Godot is a popular Free and Open Source game development engine and toolset.",
+    "category": "Game Engine"
+  },
+  {
+    "username": "ChessCom",
+    "id": 577023,
+    "link": "https://github.com/ChessCom",
+    "type": "Organization",
+    "name": "Chess.com",
+    "description": "",
+    "category": "Gaming"
+  },
+  {
+    "username": "BabylonJS",
+    "id": 4855800,
+    "link": "https://github.com/BabylonJS",
+    "type": "Organization",
+    "name": "Babylon.js",
+    "description": "",
+    "category": "Graphics"
+  },
+  {
+    "username": "pmndrs",
+    "id": 45790596,
+    "link": "https://github.com/pmndrs",
+    "type": "Organization",
+    "name": "Poimandres",
+    "description": "Open source developer collective",
+    "category": "Graphics"
+  },
+  {
+    "username": "FrameworkComputer",
+    "id": 58124942,
+    "link": "https://github.com/FrameworkComputer",
+    "type": "Organization",
+    "name": "Framework",
+    "description": "Remaking consumer electronics to respect people and the planet",
+    "category": "Hardware"
+  },
+  {
+    "username": "NVIDIA",
+    "id": 1728152,
+    "link": "https://github.com/NVIDIA",
+    "type": "Organization",
+    "name": "NVIDIA Corporation",
+    "description": "",
+    "category": "Hardware"
+  },
+  {
+    "username": "golang",
+    "id": 4314092,
+    "link": "https://github.com/golang",
+    "type": "Organization",
+    "name": "Go",
+    "description": "The Go Programming Language",
+    "category": "Language"
+  },
+  {
+    "username": "pinojs",
+    "id": 23048140,
+    "link": "https://github.com/pinojs",
+    "type": "Organization",
+    "name": "pino",
+    "description": "\ud83c\udf32 super fast, all natural json logger \ud83c\udf32",
+    "category": "Logging"
+  },
+  {
+    "username": "winstonjs",
+    "id": 9682013,
+    "link": "https://github.com/winstonjs",
+    "type": "Organization",
+    "name": "winstonjs",
+    "description": "A logger for just about everything",
+    "category": "Logging"
+  },
+  {
+    "username": "remarkjs",
+    "id": 16309564,
+    "link": "https://github.com/remarkjs",
+    "type": "Organization",
+    "name": "remark",
+    "description": "markdown processor powered by plugins part of the @unifiedjs collective",
+    "category": "Markdown"
+  },
+  {
+    "username": "bbc",
+    "id": 828722,
+    "link": "https://github.com/bbc",
+    "type": "Organization",
+    "name": "BBC",
+    "description": "Open source code used on public facing services, internal services and educational resources.",
+    "category": "Media"
+  },
+  {
+    "username": "Netflix",
+    "id": 913567,
+    "link": "https://github.com/Netflix",
+    "type": "Organization",
+    "name": "Netflix, Inc.",
+    "description": "Netflix Open Source Platform",
+    "category": "Media"
+  },
+  {
+    "username": "nytimes",
+    "id": 221409,
+    "link": "https://github.com/nytimes",
+    "type": "Organization",
+    "name": "The New York Times",
+    "description": "",
+    "category": "Media"
+  },
+  {
+    "username": "spotify",
+    "id": 251374,
+    "link": "https://github.com/spotify",
+    "type": "Organization",
+    "name": "Spotify",
+    "description": "",
+    "category": "Media"
+  },
+  {
+    "username": "android",
+    "id": 32689599,
+    "link": "https://github.com/android",
+    "type": "Organization",
+    "name": "Android",
+    "description": "",
+    "category": "Mobile"
+  },
+  {
+    "username": "expo",
+    "id": 12504344,
+    "link": "https://github.com/expo",
+    "type": "Organization",
+    "name": "Expo",
+    "description": "Expo is agentic mobile infrastructure for the autonomous app development lifecycle",
+    "category": "Mobile"
+  },
+  {
+    "username": "ionic-team",
+    "id": 3171503,
+    "link": "https://github.com/ionic-team",
+    "type": "Organization",
+    "name": "Ionic",
+    "description": "Powerful tools and services for building cross-platform mobile apps",
+    "category": "Mobile"
+  },
+  {
+    "username": "mozilla-mobile",
+    "id": 22351667,
+    "link": "https://github.com/mozilla-mobile",
+    "type": "Organization",
+    "name": "Mozilla Mobile",
+    "description": "Mozilla Mobile Applications",
+    "category": "Mobile"
+  },
+  {
+    "username": "ubports",
+    "id": 11358614,
+    "link": "https://github.com/ubports",
+    "type": "Organization",
+    "name": "UBports",
+    "description": "Ubuntu Touch - Linux on your phone! We are moving to gitlab! https://gitlab.com/ubports",
+    "category": "Mobile"
+  },
+  {
+    "username": "websockets",
+    "id": 10721323,
+    "link": "https://github.com/websockets",
+    "type": "Organization",
+    "name": "WebSockets",
+    "description": "",
+    "category": "Networking"
+  },
+  {
+    "username": "BlackrockNeurotech",
+    "id": 10643614,
+    "link": "https://github.com/BlackrockNeurotech",
+    "type": "Organization",
+    "name": "Blackrock Neurotech",
+    "description": "Empowering Ephys",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "brainflow-dev",
+    "id": 64225972,
+    "link": "https://github.com/brainflow-dev",
+    "type": "Organization",
+    "name": "brainflow-dev",
+    "description": "How Biosensors Work",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "Emotiv",
+    "id": 5606723,
+    "link": "https://github.com/Emotiv",
+    "type": "Organization",
+    "name": "EMOTIV",
+    "description": "EMOTIV is a bioinformatics company advancing understanding of the human brain using electroencephalography (EEG).",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "NeuromatchAcademy",
+    "id": 63739421,
+    "link": "https://github.com/NeuromatchAcademy",
+    "type": "Organization",
+    "name": "Neuromatch Academy",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "NeuroTechX",
+    "id": 13461990,
+    "link": "https://github.com/NeuroTechX",
+    "type": "Organization",
+    "name": "NeuroTechX",
+    "description": "a volunteer-led organization that represents the largest global community of neurotechnology innovators",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "OpenBCI",
+    "id": 6003329,
+    "link": "https://github.com/OpenBCI",
+    "type": "Organization",
+    "name": "OpenBCI",
+    "description": "Open Source Brain-Computer Interfacing",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "openbci-archive",
+    "id": 51222407,
+    "link": "https://github.com/openbci-archive",
+    "type": "Organization",
+    "name": "OpenBCI Archive",
+    "description": "Archive of OpenBCI repositories no longer in active development",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "OpenNeuroDatasets",
+    "id": 38055184,
+    "link": "https://github.com/OpenNeuroDatasets",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "predictive-clinical-neuroscience",
+    "id": 52449528,
+    "link": "https://github.com/predictive-clinical-neuroscience",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "grafana",
+    "id": 7195757,
+    "link": "https://github.com/grafana",
+    "type": "Organization",
+    "name": "Grafana Labs",
+    "description": "Grafana Labs is behind leading open source projects Grafana and Loki, and the creator of the first open & composable observability platform.",
+    "category": "Observability"
+  },
+  {
+    "username": "mozilla",
+    "id": 131524,
+    "link": "https://github.com/mozilla",
+    "type": "Organization",
+    "name": "Mozilla",
+    "description": "This technology could fall into the right hands.",
+    "category": "Open Source"
+  },
+  {
+    "username": "Mozilla-Ocho",
+    "id": 117940224,
+    "link": "https://github.com/Mozilla-Ocho",
+    "type": "Organization",
+    "name": "Mozilla Ocho",
+    "description": "Innovation and Experiments @ Mozilla",
+    "category": "Open Source"
+  },
+  {
+    "username": "anomalyco",
+    "id": 66570915,
+    "link": "https://github.com/anomalyco",
+    "type": "Organization",
+    "name": "Anomaly",
+    "description": "For whatever you build.",
+    "category": "Other"
+  },
+  {
+    "username": "cli",
+    "id": 59704711,
+    "link": "https://github.com/cli",
+    "type": "Organization",
+    "name": "GitHub CLI",
+    "description": "",
+    "category": "Other"
+  },
+  {
+    "username": "occupysaas",
+    "id": 342696355,
+    "link": "https://github.com/occupysaas",
+    "type": "Organization",
+    "name": "Occupy Saas",
+    "description": "A SaaS company for the 1,000,000 Laid Off Developers to create clean room reproductions of the companies that Laid them off.",
+    "category": "Other"
+  },
+  {
+    "username": "spm",
+    "id": 14014701,
+    "link": "https://github.com/spm",
+    "type": "Organization",
+    "name": "SPM",
+    "description": "Statistical Parametric Mapping",
+    "category": "Other"
+  },
+  {
+    "username": "swiss",
+    "id": 7151325,
+    "link": "https://github.com/swiss",
+    "type": "Organization",
+    "name": "Swiss Government",
+    "description": "Swiss Federal Chancellery",
+    "category": "Other"
+  },
+  {
+    "username": "toolbeam",
+    "id": 188248502,
+    "link": "https://github.com/toolbeam",
+    "type": "Organization",
+    "name": "toolbeam",
+    "description": "The tools you need, always opensource.",
+    "category": "Other"
+  },
+  {
+    "username": "Homebrew",
+    "id": 1503512,
+    "link": "https://github.com/Homebrew",
+    "type": "Organization",
+    "name": "Homebrew",
+    "description": "The Package Manager for Everywhere",
+    "category": "Package Manager"
+  },
+  {
+    "username": "pnpm",
+    "id": 21320719,
+    "link": "https://github.com/pnpm",
+    "type": "Organization",
+    "name": "pnpm",
+    "description": "Fast, disk space efficient package manager",
+    "category": "Package Manager"
+  },
+  {
+    "username": "yarnpkg",
+    "id": 22247014,
+    "link": "https://github.com/yarnpkg",
+    "type": "Organization",
+    "name": "Yarn",
+    "description": "Fast, reliable, and secure dependency management for JavaScript.",
+    "category": "Package Manager"
+  },
+  {
+    "username": "tree-sitter",
+    "id": 17203512,
+    "link": "https://github.com/tree-sitter",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Parser"
+  },
+  {
+    "username": "signalapp",
+    "id": 702459,
+    "link": "https://github.com/signalapp",
+    "type": "Organization",
+    "name": "Signal",
+    "description": "",
+    "category": "Privacy"
+  },
+  {
+    "username": "simplex-chat",
+    "id": 59927747,
+    "link": "https://github.com/simplex-chat",
+    "type": "Organization",
+    "name": "SimpleX Chat",
+    "description": "SimpleX - the first and the only messaging network without any user identifiers - private by design. Servers can't see who talks to whom",
+    "category": "Privacy"
+  },
+  {
+    "username": "bigskysoftware",
+    "id": 48798027,
+    "link": "https://github.com/bigskysoftware",
+    "type": "Organization",
+    "name": "Big Sky Software",
+    "description": "We find hot new trends in the industry & then build the opposite of that",
+    "category": "Productivity"
+  },
+  {
+    "username": "googleworkspace",
+    "id": 3708359,
+    "link": "https://github.com/googleworkspace",
+    "type": "Organization",
+    "name": "Google Workspace",
+    "description": "Developer samples for Google Workspace APIs ",
+    "category": "Productivity"
+  },
+  {
+    "username": "obsidianmd",
+    "id": 65011256,
+    "link": "https://github.com/obsidianmd",
+    "type": "Organization",
+    "name": "Obsidian",
+    "description": "The free and flexible app for your private thoughts.",
+    "category": "Productivity"
+  },
+  {
+    "username": "warpdotdev",
+    "id": 71840468,
+    "link": "https://github.com/warpdotdev",
+    "type": "Organization",
+    "name": "Warp",
+    "description": "",
+    "category": "Productivity"
+  },
+  {
+    "username": "astral-sh",
+    "id": 115962839,
+    "link": "https://github.com/astral-sh",
+    "type": "Organization",
+    "name": "Astral",
+    "description": "High-performance developer tools for the Python ecosystem, from @OpenAI.",
+    "category": "Python"
+  },
+  {
+    "username": "psf",
+    "id": 50630501,
+    "link": "https://github.com/psf",
+    "type": "Organization",
+    "name": "Python Software Foundation",
+    "description": "Official repositories for the Python Software Foundation, the nonprofit steward of Python\u2014supporting the language, community, infrastructure, grants, and PyCon ",
+    "category": "Python"
+  },
+  {
+    "username": "pydantic",
+    "id": 110818415,
+    "link": "https://github.com/pydantic",
+    "type": "Organization",
+    "name": "Pydantic",
+    "description": "Pydantic, Pydantic Logfire and Pydantic AI",
+    "category": "Python"
+  },
+  {
+    "username": "pypa",
+    "id": 647025,
+    "link": "https://github.com/pypa",
+    "type": "Organization",
+    "name": "Python Packaging Authority",
+    "description": "",
+    "category": "Python"
+  },
+  {
+    "username": "socketio",
+    "id": 10566080,
+    "link": "https://github.com/socketio",
+    "type": "Organization",
+    "name": "Socket.IO",
+    "description": "",
+    "category": "Realtime"
+  },
+  {
+    "username": "denoland",
+    "id": 42048915,
+    "link": "https://github.com/denoland",
+    "type": "Organization",
+    "name": "Deno",
+    "description": "Uncomplicate JavaScript",
+    "category": "Runtime"
+  },
+  {
+    "username": "nodejs",
+    "id": 9950313,
+    "link": "https://github.com/nodejs",
+    "type": "Organization",
+    "name": "Node.js",
+    "description": "",
+    "category": "Runtime"
+  },
+  {
+    "username": "oven-sh",
+    "id": 108928776,
+    "link": "https://github.com/oven-sh",
+    "type": "Organization",
+    "name": "Bun",
+    "description": "The company behind Bun, the incredibly fast JavaScript runtime, bundler, transpiler and package manager.",
+    "category": "Runtime"
+  },
+  {
+    "username": "auth0",
+    "id": 2824157,
+    "link": "https://github.com/auth0",
+    "type": "Organization",
+    "name": "Auth0",
+    "description": "",
+    "category": "Security"
+  },
+  {
+    "username": "keepassxreboot",
+    "id": 22534815,
+    "link": "https://github.com/keepassxreboot",
+    "type": "Organization",
+    "name": "KeePassXC",
+    "description": "Developing a community driven, offline password manager",
+    "category": "Security"
+  },
+  {
+    "username": "openbao",
+    "id": 152585220,
+    "link": "https://github.com/openbao",
+    "type": "Organization",
+    "name": "OpenBao",
+    "description": "",
+    "category": "Security"
+  },
+  {
+    "username": "workos",
+    "id": 47638084,
+    "link": "https://github.com/workos",
+    "type": "Organization",
+    "name": "WorkOS",
+    "description": "Your app, Enterprise Ready.",
+    "category": "Security"
+  },
+  {
+    "username": "Snapchat",
+    "id": 40505220,
+    "link": "https://github.com/Snapchat",
+    "type": "Organization",
+    "name": "Snap Inc.",
+    "description": "Snap Inc. is a camera company.",
+    "category": "Social"
+  },
+  {
+    "username": "twitter",
+    "id": 50278,
+    "link": "https://github.com/twitter",
+    "type": "Organization",
+    "name": "X (fka Twitter)",
+    "description": "X \ud83d\udc99 #opensource",
+    "category": "Social"
+  },
+  {
+    "username": "airbnb",
+    "id": 698437,
+    "link": "https://github.com/airbnb",
+    "type": "Organization",
+    "name": "Airbnb",
+    "description": "",
+    "category": "Tech"
+  },
+  {
+    "username": "alibaba",
+    "id": 1961952,
+    "link": "https://github.com/alibaba",
+    "type": "Organization",
+    "name": "Alibaba",
+    "description": "Alibaba Open Source",
+    "category": "Tech"
+  },
+  {
+    "username": "apple",
+    "id": 10639145,
+    "link": "https://github.com/apple",
+    "type": "Organization",
+    "name": "Apple",
+    "description": "",
+    "category": "Tech"
+  },
+  {
+    "username": "google",
+    "id": 1342004,
+    "link": "https://github.com/google",
+    "type": "Organization",
+    "name": "Google",
+    "description": "Google \u2764\ufe0f Open Source",
+    "category": "Tech"
+  },
+  {
+    "username": "meta",
+    "id": 69631,
+    "link": "https://github.com/meta",
+    "type": "Organization",
+    "name": "Meta",
+    "description": "We are working to build community through open source technology. NB: members must have two-factor auth.",
+    "category": "Tech"
+  },
+  {
+    "username": "microsoft",
+    "id": 6154722,
+    "link": "https://github.com/microsoft",
+    "type": "Organization",
+    "name": "Microsoft",
+    "description": "Open source projects and samples from Microsoft",
+    "category": "Tech"
+  },
+  {
+    "username": "cypress-io",
+    "id": 8908513,
+    "link": "https://github.com/cypress-io",
+    "type": "Organization",
+    "name": "Cypress.io",
+    "description": "Easily create tests for your modern web applications, debug them visually, and automatically run them in your continuous integration builds.",
+    "category": "Testing"
+  },
+  {
+    "username": "jest-community",
+    "id": 32196900,
+    "link": "https://github.com/jest-community",
+    "type": "Organization",
+    "name": "Jest Community",
+    "description": "Community repos for Jest related projects",
+    "category": "Testing"
+  },
+  {
+    "username": "TypeStrong",
+    "id": 6759814,
+    "link": "https://github.com/TypeStrong",
+    "type": "Organization",
+    "name": "TypeStrong",
+    "description": "TypeScript workflows",
+    "category": "TypeScript"
+  },
+  {
+    "username": "a-u-k",
+    "id": 222603703,
+    "link": "https://github.com/a-u-k",
+    "type": "User",
+    "name": "Anna Kowalczyk",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "andrewyng",
+    "id": 3710007,
+    "link": "https://github.com/andrewyng",
+    "type": "User",
+    "name": "Andrew Ng",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "bellard",
+    "id": 6490144,
+    "link": "https://github.com/bellard",
+    "type": "User",
+    "name": "",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "CharFraza",
+    "id": 61728977,
+    "link": "https://github.com/CharFraza",
+    "type": "User",
+    "name": "Charlotte Fraza",
+    "description": "Charlotte Fraza\r\n\r\nMaster Cognitive neuroscience (CNS)\r\n\r\nRadboud university",
+    "category": "Personal"
+  },
+  {
+    "username": "elebumm",
+    "id": 6053155,
+    "link": "https://github.com/elebumm",
+    "type": "User",
+    "name": "Lewis Menelaws",
+    "description": "Dad, Husband, Coder and Creator.",
+    "category": "Personal"
+  },
+  {
+    "username": "htx-studio",
+    "id": 208568155,
+    "link": "https://github.com/htx-studio",
+    "type": "User",
+    "name": "",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "marclou",
+    "id": 12645328,
+    "link": "https://github.com/marclou",
+    "type": "User",
+    "name": "Marc Lou",
+    "description": "making stuff",
+    "category": "Personal"
+  },
+  {
+    "username": "Nothing-Developer-Programme",
+    "id": 158436130,
+    "link": "https://github.com/Nothing-Developer-Programme",
+    "type": "User",
+    "name": "",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "nvd916",
+    "id": 9978161,
+    "link": "https://github.com/nvd916",
+    "type": "User",
+    "name": "\u7537",
+    "description": "\u697d\u89b3\u7684\u865a\u7121\u4e3b\u7fa9\u8005\u3002",
+    "category": "Personal"
+  },
+  {
+    "username": "olsonac",
+    "id": 62860600,
+    "link": "https://github.com/olsonac",
+    "type": "User",
+    "name": "Dr Andrew Olson",
+    "description": "Associate professor in Psychology, University of Birmingham\r\nneuropsychology, psychology of language, statistical modelling of cognition",
+    "category": "Personal"
+  },
+  {
+    "username": "pewdiepie-archdaemon",
+    "id": 229018391,
+    "link": "https://github.com/pewdiepie-archdaemon",
+    "type": "User",
+    "name": "PewDiePie",
+    "description": "Tinkering sminkering blinkering",
+    "category": "Personal"
+  },
+  {
+    "username": "QN-lab",
+    "id": 155636898,
+    "link": "https://github.com/QN-lab",
+    "type": "User",
+    "name": "Quantum Neurotechnology Laboratory",
+    "description": "Quantum Neurotechnology Lab at CHBH. Building novel quantum sensors, brain imaging technologies, and developing open-source analysis tools.",
+    "category": "Personal"
+  },
+  {
+    "username": "sabrina-aip",
+    "id": 93457861,
+    "link": "https://github.com/sabrina-aip",
+    "type": "User",
+    "name": "",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "smathot",
+    "id": 594936,
+    "link": "https://github.com/smathot",
+    "type": "User",
+    "name": "Sebastiaan Mathot",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "t3dotgg",
+    "id": 6751787,
+    "link": "https://github.com/t3dotgg",
+    "type": "User",
+    "name": "Theo Browne",
+    "description": "I'm just here for the vibes, man",
+    "category": "Personal"
+  },
+  {
+    "username": "tailwindtoolbox",
+    "id": 43570497,
+    "link": "https://github.com/tailwindtoolbox",
+    "type": "User",
+    "name": "Tailwind Toolbox",
+    "description": "Free HTML Starter Templates and Components for Tailwind CSS",
+    "category": "Personal"
+  },
+  {
+    "username": "tannerlinsley",
+    "id": 5580297,
+    "link": "https://github.com/tannerlinsley",
+    "type": "User",
+    "name": "Tanner Linsley",
+    "description": "Founder & maintainer of @TanStack. Building type-safe tools for the web. Open source full-time since 2024.",
+    "category": "Personal"
+  },
+  {
+    "username": "ThePrimeagen",
+    "id": 4458174,
+    "link": "https://github.com/ThePrimeagen",
+    "type": "User",
+    "name": "ThePrimeagen",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "torvalds",
+    "id": 1024025,
+    "link": "https://github.com/torvalds",
+    "type": "User",
+    "name": "Linus Torvalds",
+    "description": "",
+    "category": "Personal"
+  },
+  {
+    "username": "tungnguyenkstnk58",
+    "id": 68898772,
+    "link": "https://github.com/tungnguyenkstnk58",
+    "type": "User",
+    "name": "Tung Nguyen",
+    "description": "PhD student",
+    "category": "Personal"
+  }
+]

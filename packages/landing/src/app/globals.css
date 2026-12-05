@@ -1,7 +1,10 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @plugin 'daisyui' {
-  themes: githubcompanion-dark --default, githubcompanion-light;
+  themes:
+    githubcompanion-dark --default,
+    githubcompanion-light;
 }
 
 @plugin 'daisyui/theme' {
@@ -27,10 +30,10 @@
   --color-success-content: oklch(100% 0 0);
   --color-warning: oklch(54.2% 0.105 86.3);
   --color-warning-content: oklch(100% 0 0);
-  --color-error: oklch(55.2% 0.170 18.9);
+  --color-error: oklch(55.2% 0.17 18.9);
   --color-error-content: oklch(100% 0 0);
   /* Extended Palette */
-  --color-red: oklch(55.2% 0.170 18.9);
+  --color-red: oklch(55.2% 0.17 18.9);
   --color-orange: oklch(53.9% 0.137 45);
   --color-yellow: oklch(54.2% 0.105 86.3);
   --color-green: oklch(51.9% 0.104 157.1);
@@ -104,4 +107,32 @@
 .btn-outline:hover {
   border-color: color-mix(in oklab, currentColor 50%, transparent);
   background-color: color-mix(in oklab, currentColor 8%, transparent);
+}
+
+/* ---------- docs prose (Tailwind Typography, literal theme values) ---------- */
+
+.prose {
+  --tw-prose-body: var(--color-base-content);
+  --tw-prose-headings: var(--color-base-content);
+  --tw-prose-lead: #6b7280;
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-base-content);
+  --tw-prose-counters: #6b7280;
+  --tw-prose-bullets: var(--color-base-300);
+  --tw-prose-hr: var(--color-base-300);
+  --tw-prose-quotes: #6b7280;
+  --tw-prose-quote-borders: var(--color-primary);
+  --tw-prose-captions: #6b7280;
+  --tw-prose-code: var(--color-base-content);
+  --tw-prose-pre-code: #e8e8e8;
+  --tw-prose-pre-bg: #111827;
+  --tw-prose-th-borders: var(--color-base-300);
+  --tw-prose-td-borders: var(--color-base-300);
+}
+
+[data-theme='githubcompanion-dark'] .prose {
+  --tw-prose-lead: #9ca3af;
+  --tw-prose-counters: #9ca3af;
+  --tw-prose-quotes: #9ca3af;
+  --tw-prose-captions: #9ca3af;
 }

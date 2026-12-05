@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'GitHub Wrapped',
   description:
     'Your year on GitHub — contributions, streaks, top repos and languages, computed in your browser from the GitHub API.',
-  alternates: { canonical: '/wrapped/' },
+  alternates: { canonical: '/apps/wrapped/' },
 };
 
 const WrappedPage: FC = () => (

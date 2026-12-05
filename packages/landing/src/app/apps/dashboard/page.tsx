@@ -192,7 +192,11 @@ const DashboardPage: FC = () => {
                         className={`badge badge-xs ${
                           r.isPrivate ? 'badge-warning' : 'badge-success'
                         }`}
-                        title={r.isPrivate ? 'Private repository' : 'Public repository'}>
+                        title={
+                          r.isPrivate
+                            ? 'Private repository'
+                            : 'Public repository'
+                        }>
                         {r.isPrivate ? 'Private' : 'Public'}
                       </span>
                     </td>

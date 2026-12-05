@@ -15,10 +15,20 @@ const BASE = process.env.NODE_ENV === 'production' ? '/github.com' : '';
 const LOGO =
   process.env.NODE_ENV === 'production' ? '/github.com/logo.svg' : '/logo.svg';
 
+const NAV_GROUPS = [
+  {
+    label: 'Apps',
+    items: [
+      { label: 'Wrapped', href: '/apps/wrapped/' },
+      { label: 'Dashboard', href: '/apps/dashboard/' },
+      { label: 'My Following', href: '/apps/following/' },
+    ],
+  },
+];
+
 const NAV_LINKS = [
-  { label: 'Wrapped', href: '/wrapped/' },
-  { label: 'Dashboard', href: '/dashboard/' },
   { label: 'Downloads', href: '/downloads/' },
+  { label: 'Docs', href: '/docs/' },
 ];
 
 const DESCRIPTION =
@@ -100,6 +110,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         name="github.com"
         logoSrc={LOGO}
         links={NAV_LINKS}
+        groups={NAV_GROUPS}
         githubUrl={GITHUB}
       />
       {children}
