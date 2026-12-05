@@ -1,4 +1,4 @@
-# AGENTS.md — github.com
+# AGENTS.md — companion.github.com
 
 Guidance for AI agents working in this repository.
 
@@ -9,10 +9,10 @@ status badge next to the Public/Private badge.
 
 ## Structure
 
-- `packages/extensions/browsers` — `@github.com/browser`, dual MV2/MV3
+- `packages/extensions/browsers` — `@github-companion/browser`, dual MV2/MV3
   webpack build. See its `AGENTS.md`.
-- `packages/landing` — `@github.com/landing`, Next.js static export under
-  `basePath: /github.com`, deployed to GitHub Pages. See its `AGENTS.md`.
+- `packages/landing` — `@github-companion/landing`, Next.js static export under
+  `basePath: /companion.github.com`, deployed to GitHub Pages. See its `AGENTS.md`.
 - `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local build).
 - `assets/` — branding SVG sources; `svg-to-png.sh` regenerates PNGs,
   `sync-assets.sh` copies into consumers.
@@ -31,7 +31,7 @@ status badge next to the Public/Private badge.
 ```bash
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
-pnpm --filter @github.com/browser package   # dist + zip/xpi/crx artifacts
+pnpm --filter @github-companion/browser package   # dist + zip/xpi/crx artifacts
 cargo build --workspace && cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p github-cli -- dashboard             # TUI
 ```

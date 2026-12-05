@@ -49,9 +49,9 @@ and `dist/v2` (MV2, legacy browsers). Packaged as
 ## Landing site and apps
 
 `packages/landing` is a Next.js static export (`output: "export"`,
-`basePath: "/github.com"`). The apps under `src/app/apps/` are client components
-that call `api.github.com` directly; the docs engine in `src/lib/docs.ts`
-renders this `docs/` tree to static HTML at build time.
+`basePath: "/companion.github.com"`). The apps under `src/app/apps/` are client
+components that call `api.github.com` directly; the docs engine in
+`src/lib/docs.ts` renders this `docs/` tree to static HTML at build time.
 
 ## Data flow
 

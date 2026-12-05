@@ -7,14 +7,14 @@ order: 1
 
 ## Try Wrapped in the browser
 
-Open [Wrapped](https://hieudoanm.github.io/github.com/apps/wrapped/) and paste a
-GitHub token when prompted. Your year-in-review stats are computed client-side —
-nothing is uploaded.
+Open [Wrapped](https://hieudoanm.github.io/companion.github.com/apps/wrapped/)
+and paste a GitHub token when prompted. Your year-in-review stats are computed
+client-side — nothing is uploaded.
 
 ## Install the browser extension
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/github.com/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash
 ```
 
 Then load the unpacked extension as the script describes (`chrome://extensions`
@@ -25,8 +25,8 @@ Firefox and legacy browsers.
 ## Install the CLI
 
 Download `cli-github-<target-triple>` from the
-[latest release](https://github.com/hieudoanm/github.com/releases/latest) and
-put it on your `PATH`. See the per-platform guides under
+[latest release](https://github.com/hieudoanm/companion.github.com/releases/latest)
+and put it on your `PATH`. See the per-platform guides under
 [Guides](../guides/how-to-install-cli-linux.md).
 
 ## Run the dashboard

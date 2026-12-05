@@ -1,5 +1,5 @@
 {
-  "name": "@github.com/landing",
+  "name": "@github-companion/landing",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.26.0",
@@ -38,7 +38,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
-  "description": "github.com — static landing site for the GitHub Companion extension",
+  "description": "companion.github.com — static landing site for the GitHub Companion extension",
   "engines": {
     "node": "26.14.0"
   },

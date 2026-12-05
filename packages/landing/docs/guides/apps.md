@@ -11,15 +11,15 @@ fetched client-side from `api.github.com` and the token is stored only in
 
 ## Wrapped
 
-[/apps/wrapped/](https://hieudoanm.github.io/github.com/apps/wrapped/) — a
-year-in-review of your GitHub activity. Computed locally from the GitHub API;
-nothing is sent anywhere else.
+[/apps/wrapped/](https://hieudoanm.github.io/companion.github.com/apps/wrapped/)
+— a year-in-review of your GitHub activity. Computed locally from the GitHub
+API; nothing is sent anywhere else.
 
 ## Dashboard
 
-[/apps/dashboard/](https://hieudoanm.github.io/github.com/apps/dashboard/) —
-your repositories with stars, forks, issues, and CI status.
-[/apps/dashboard/pulls/](https://hieudoanm.github.io/github.com/apps/dashboard/pulls/)
+[/apps/dashboard/](https://hieudoanm.github.io/companion.github.com/apps/dashboard/)
+— your repositories with stars, forks, issues, and CI status.
+[/apps/dashboard/pulls/](https://hieudoanm.github.io/companion.github.com/apps/dashboard/pulls/)
 lists open pull requests across your repos.
 
 Both are behind a token gate: the first visit asks for a GitHub personal access
@@ -28,9 +28,9 @@ token, validates it against the API, and stores it in `localStorage`. Use
 
 ## My Following
 
-[/apps/following/](https://hieudoanm.github.io/github.com/apps/following/) — the
-accounts and organizations you follow, grouped into searchable sections. Orgs
-are categorized at build time via `scripts/get-following.py` +
+[/apps/following/](https://hieudoanm.github.io/companion.github.com/apps/following/)
+— the accounts and organizations you follow, grouped into searchable sections.
+Orgs are categorized at build time via `scripts/get-following.py` +
 `src/data/following-categories.json`; users are labeled **Personal**
 automatically.
 

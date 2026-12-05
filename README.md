@@ -1,5 +1,6 @@
 # GitHub Companion
-[![CI](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/github.com/actions/workflows/ci.yaml?query=branch%3Amaster) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[![CI](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci.yaml?query=branch%3Amaster) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Browser extensions that make [github.com](https://github.com) nicer to use.
 
@@ -15,11 +16,11 @@ Browser extensions that make [github.com](https://github.com) nicer to use.
 ## Repository layout
 
 ```text
-github.com/
+companion.github.com/
 ├── packages/
 │   ├── extensions/
-│   │   └── browsers/   # @github.com/browser — the extension (MV2 + MV3)
-│   └── landing/        # @github.com/landing — Next.js static site (Pages)
+│   │   └── browsers/   # @github-companion/browser — the extension (MV2 + MV3)
+│   └── landing/        # @github-companion/landing — Next.js static site (Pages)
 ├── crates/
 │   ├── github-core/     # GitHub API client, models and generators
 │   └── github-cli/      # `github` binary — dashboard TUI and repo generators
@@ -32,8 +33,8 @@ github.com/
 
 ```bash
 pnpm install
-pnpm --filter @github.com/browser build     # extension → dist/v2 + dist/v3
-pnpm --filter @github.com/browser package   # + download/*.zip + *.xpi + *.crx
+pnpm --filter @github-companion/browser build     # extension → dist/v2 + dist/v3
+pnpm --filter @github-companion/browser package   # + download/*.zip + *.xpi + *.crx
 ```
 
 Install from a release instead:
@@ -45,7 +46,7 @@ Install from a release instead:
 ./scripts/install-local.sh --all  # build from this checkout instead
 ```
 
-Site: <https://hieudoanm.github.io/github.com/> — product page +
+Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 `/downloads/` for the extension artifacts.
 
 ## Validation

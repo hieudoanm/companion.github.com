@@ -10,8 +10,8 @@ For Apple Silicon Macs (M1 and later).
 ## Option 1: manual download
 
 1. Open the
-   [latest release](https://github.com/hieudoanm/github.com/releases/latest) and
-   download `cli-github-aarch64-apple-darwin`.
+   [latest release](https://github.com/hieudoanm/companion.github.com/releases/latest)
+   and download `cli-github-aarch64-apple-darwin`.
 2. Make it executable and move it onto your `PATH`:
 
    ```sh
@@ -35,7 +35,7 @@ For Apple Silicon Macs (M1 and later).
 ## Option 2: build from source
 
 ```sh
-git clone https://github.com/hieudoanm/github.com
+git clone https://github.com/hieudoanm/companion.github.com
 cd github.com
 cargo build --release -p github-cli
 cp target/release/github /usr/local/bin/

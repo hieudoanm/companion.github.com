@@ -1,4 +1,4 @@
-# github.com — Product Specification
+# companion.github.com — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -10,21 +10,21 @@ Delivery roadmap
 
 ## Normative documents
 
-| #   | Document                                                 | Governs                                                      |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                                     |
-| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                       |
-| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                       |
-| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Extension structure, interception pipeline                   |
-| 05  | [`05-data-model.md`](05-data-model.md)                   | Settings, URL classification, artifacts                      |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | WebExtension APIs, message/settings contract                 |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Popup UX, branding                                           |
-| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                   |
-| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                   |
-| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                         |
-| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, install scripts                                |
-| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback                   |
+| #   | Document                                                 | Governs                                      |
+| --- | -------------------------------------------------------- | -------------------------------------------- |
+| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                     |
+| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements       |
+| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                       |
+| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios          |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Extension structure, interception pipeline   |
+| 05  | [`05-data-model.md`](05-data-model.md)                   | Settings, URL classification, artifacts      |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | WebExtension APIs, message/settings contract |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Popup UX, branding                           |
+| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy   |
+| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria   |
+| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                         |
+| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, install scripts                |
+| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback   |
 
 ---
 
@@ -35,10 +35,10 @@ currently one feature: always open GitHub links in a new tab.
 
 ## 2. Target users
 
-| Persona        | Primary need                        | Desired outcome                  |
-| -------------- | ----------------------------------- | -------------------------------- |
-| GitHub user    | GitHub links open in new tabs       | Automatic new-tab navigation     |
-| Visitor        | Install the extension               | `scripts/install*.sh`            |
+| Persona     | Primary need                  | Desired outcome              |
+| ----------- | ----------------------------- | ---------------------------- |
+| GitHub user | GitHub links open in new tabs | Automatic new-tab navigation |
+| Visitor     | Install the extension         | `scripts/install*.sh`        |
 
 ## 3. Scope and priorities
 
@@ -63,12 +63,12 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                     | Purpose                                   |
-| --------------------------- | ----------------------------------------- |
-| `packages/extensions/browsers` | `@github.com/browser` — MV2+MV3 webpack extension |
-| `assets/`                   | Branding SVG sources + sync scripts       |
-| `scripts/`                  | `install.sh` / `install-local.sh`         |
-| `.github/workflows/ci.yaml` | Extension checks + `latest` release       |
+| Surface                        | Purpose                                                 |
+| ------------------------------ | ------------------------------------------------------- |
+| `packages/extensions/browsers` | `@github-companion/browser` — MV2+MV3 webpack extension |
+| `assets/`                      | Branding SVG sources + sync scripts                     |
+| `scripts/`                     | `install.sh` / `install-local.sh`                       |
+| `.github/workflows/ci.yaml`    | Extension checks + `latest` release                     |
 
 ## 7. Technical architecture
 

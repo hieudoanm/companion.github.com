@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/downloads/' },
 };
 
-const REPO = 'https://github.com/hieudoanm/github.com';
+const REPO = 'https://github.com/hieudoanm/companion.github.com';
 const RELEASES = `${REPO}/releases/latest/download`;
 const RELEASE_PAGE = `${REPO}/releases/latest`;
 const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;

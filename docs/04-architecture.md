@@ -1,6 +1,5 @@
 # 04 — Architecture
 
-
 - **`src/content.ts`** — capture-phase click interceptor on
   `<all_urls>`; routes GitHub-link clicks to new tabs.
 - **`src/lib/links.ts`** — pure URL classification
@@ -21,21 +20,21 @@
 
 ## Package
 
-`packages/extensions/browsers` — `@github.com/browser`, dual
+`packages/extensions/browsers` — `@github-companion/browser`, dual
 MV2/MV3 webpack build.
 
 ## Modules
 
-| File                  | Role                                        |
-| --------------------- | ------------------------------------------- |
-| `src/content.ts`      | Capture-phase click interceptor (`<all_urls>`)|
-| `src/lib/links.ts`    | Pure URL classification (unit-tested)       |
-| `src/lib/settings.ts` | `enabled` over `storage.sync`               |
-| `src/popup.ts`        | Popup wiring (toggle + status)              |
-| `src/utils/log.ts`    | Debug logging (stripped in production)      |
-| `public/manifest/v2|v3` | Per-variant manifests                 |
-| `webpack.config.ts`   | Dual build → `dist/v2` + `dist/v3`          |
-| `Makefile`            | build/package/zip/xpi/crx/lint              |
+| File                  | Role                                           |
+| --------------------- | ---------------------------------------------- |
+| `src/content.ts`      | Capture-phase click interceptor (`<all_urls>`) |
+| `src/lib/links.ts`    | Pure URL classification (unit-tested)          |
+| `src/lib/settings.ts` | `enabled` over `storage.sync`                  |
+| `src/popup.ts`        | Popup wiring (toggle + status)                 |
+| `src/utils/log.ts`    | Debug logging (stripped in production)         |
+| `public/manifest/v2   | v3`                                            | Per-variant manifests |
+| `webpack.config.ts`   | Dual build → `dist/v2` + `dist/v3`             |
+| `Makefile`            | build/package/zip/xpi/crx/lint                 |
 
 ## Data flow
 

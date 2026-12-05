@@ -8,7 +8,7 @@
   <text x="640" y="47" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#8a8a8a">github.com — zsh</text>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="1.15s" dur="0.25s" fill="freeze"/>
-<text x="44" y="126"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">curl -fsSL https://raw.githubusercontent.com/hieudoanm/github.com/master/scripts/install.sh | bash</tspan></text>
+<text x="44" y="126"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash</tspan></text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="1.70s" dur="0.25s" fill="freeze"/>
@@ -16,7 +16,7 @@
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="2.25s" dur="0.25s" fill="freeze"/>
-  <text x="44" y="190" fill="#7dd3a8">[ OK  ] unpacked to ~/.local/share/github.com/chrome-extension</text>
+  <text x="44" y="190" fill="#7dd3a8">[ OK  ] unpacked to ~/.local/share/companion.github.com/chrome-extension</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="2.80s" dur="0.25s" fill="freeze"/>
@@ -28,7 +28,7 @@
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="3.90s" dur="0.25s" fill="freeze"/>
-  <text x="44" y="286" fill="#58a6ff">github.com/hieudoanm/github.com</text>
+  <text x="44" y="286" fill="#58a6ff">github.com/hieudoanm/companion.github.com</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="4.45s" dur="0.25s" fill="freeze"/>

@@ -1,10 +1,11 @@
 # @github.com/landing
 
-Static landing site for [github.com](https://hieudoanm.github.io/github.com/) —
-promotes the GitHub Companion browser extension and hosts the downloads page.
+Static landing site for
+[github.com](https://hieudoanm.github.io/companion.github.com/) — promotes the
+GitHub Companion browser extension and hosts the downloads page.
 
 Next.js 16 App Router, static export (`output: "export"`), Tailwind CSS v4 +
-DaisyUI 5, deployed to GitHub Pages under `/github.com/`.
+DaisyUI 5, deployed to GitHub Pages under `/companion.github.com/`.
 
 ## Commands
 

@@ -1,5 +1,5 @@
 {
-  "name": "@github.com/workspace",
+  "name": "@github-companion/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "GitHub Companion: browser extensions that improve github.com",
@@ -18,8 +18,8 @@
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
     "format:check": "turbo run format:check",
-    "extension:build": "pnpm --filter @github.com/browser build",
-    "extension:package": "pnpm --filter @github.com/browser package",
+    "extension:build": "pnpm --filter @github-companion/browser build",
+    "extension:package": "pnpm --filter @github-companion/browser package",
     "prepare": "husky || true"
   },
   "devDependencies": {

@@ -12,15 +12,15 @@
 
 ### Downloads
 
-| Browser            | File                        |
-| ------------------ | --------------------------- |
-| Chrome / Edge      | `github-companion-v3.zip`   |
-| Firefox ≥ 109      | `github-companion-v3.xpi`   |
-| Legacy (MV2)       | `github-companion-v2.zip`   |
-| Chrome Web Store   | `github-companion-v3.crx`   |
+| Browser          | File                      |
+| ---------------- | ------------------------- |
+| Chrome / Edge    | `github-companion-v3.zip` |
+| Firefox ≥ 109    | `github-companion-v3.xpi` |
+| Legacy (MV2)     | `github-companion-v2.zip` |
+| Chrome Web Store | `github-companion-v3.crx` |
 
 Or install straight from the repo:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/github.com/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash
 ```

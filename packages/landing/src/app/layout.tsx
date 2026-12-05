@@ -9,11 +9,14 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('githubcom
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/github.com';
-const BASE = process.env.NODE_ENV === 'production' ? '/github.com' : '';
+const GITHUB = 'https://github.com/hieudoanm/companion.github.com';
+const BASE =
+  process.env.NODE_ENV === 'production' ? '/companion.github.com' : '';
 // next/image with unoptimized does not apply basePath — mirror next.config.ts.
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/github.com/logo.svg' : '/logo.svg';
+  process.env.NODE_ENV === 'production'
+    ? '/companion.github.com/logo.svg'
+    : '/logo.svg';
 
 const NAV_GROUPS = [
   {
@@ -35,10 +38,10 @@ const DESCRIPTION =
   'GitHub Companion — a free, open-source browser extension that opens github.com links in a new tab on any site. Manifest V2 (Firefox) and V3 (Chromium) builds.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/github.com/'),
+  metadataBase: new URL('https://hieudoanm.github.io/companion.github.com/'),
   title: {
-    default: 'github.com — GitHub Companion',
-    template: '%s — github.com',
+    default: 'companion.github.com — GitHub Companion',
+    template: '%s — companion.github.com',
   },
   description: DESCRIPTION,
   keywords: [
@@ -52,11 +55,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
   category: 'personal',
   openGraph: {
-    siteName: 'github.com',
+    siteName: 'companion.github.com',
     type: 'website',
-    title: 'github.com — GitHub Companion',
+    title: 'companion.github.com — GitHub Companion',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/github.com/',
+    url: 'https://hieudoanm.github.io/companion.github.com/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -73,8 +76,8 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'github.com',
-      url: 'https://hieudoanm.github.io/github.com/',
+      name: 'companion.github.com',
+      url: 'https://hieudoanm.github.io/companion.github.com/',
       description: DESCRIPTION,
     },
     {
@@ -84,7 +87,7 @@ const JSON_LD = {
       operatingSystem: 'Chrome, Edge, Firefox',
       description:
         'Open-source browser extension that opens github.com links in a new tab on any site.',
-      codeRepository: 'https://github.com/hieudoanm/github.com',
+      codeRepository: 'https://github.com/hieudoanm/companion.github.com',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -107,7 +110,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="github.com"
+        name="companion.github.com"
         logoSrc={LOGO}
         links={NAV_LINKS}
         groups={NAV_GROUPS}
@@ -115,7 +118,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
       />
       {children}
       <Footer
-        name="github.com"
+        name="companion.github.com"
         tagline="GitHub Companion · MIT licensed"
         githubUrl={GITHUB}
       />

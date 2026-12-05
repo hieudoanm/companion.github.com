@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install-local.sh — Build (if needed) and install the github.com browser
+# install-local.sh — Build (if needed) and install the companion.github.com browser
 # extension from this checkout.
 #
 # Unlike install.sh (which downloads a prebuilt release), this script always
@@ -79,7 +79,7 @@ build_extension() {
 install_chrome() {
   build_extension
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/github.com/chrome-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/companion.github.com/chrome-extension"
   mkdir -p "$dir"
   unzip -q -o "$BROWSER_DIR/download/v3/github-companion.zip" -d "$dir"
   log "Unpacked extension to $dir"
@@ -117,7 +117,7 @@ EOF
 install_legacy() {
   build_extension
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/github.com/legacy-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/companion.github.com/legacy-extension"
   mkdir -p "$dir"
   unzip -q -o "$BROWSER_DIR/download/v2/github-companion.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/github.com';
+const GITHUB = 'https://github.com/hieudoanm/companion.github.com';
 const EXTENSION = `${GITHUB}/tree/master/packages/extensions/browsers`;
 
 const FEATURES = [

@@ -15,11 +15,9 @@
       "id": "github-companion@hieudoanm.github.io"
     }
   },
-  "homepage_url": "https://github.com/hieudoanm/github.com",
+  "homepage_url": "https://github.com/hieudoanm/companion.github.com",
   "offline_enabled": true,
-  "permissions": [
-    "storage"
-  ],
+  "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "GitHub Companion",
@@ -32,12 +30,8 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
       "run_at": "document_idle"
     }
   ],

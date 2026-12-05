@@ -1,16 +1,16 @@
 {
-  "name": "@github.com/browser",
+  "name": "@github-companion/browser",
   "version": "0.0.1",
   "private": true,
   "description": "GitHub Companion browser extension - always open github.com links in a new tab.",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/hieudoanm/github.com.git"
+    "url": "git+ssh://git@github-companion/hieudoanm/companion.github.com.git"
   },
   "bugs": {
-    "url": "https://github.com/hieudoanm/github.com/issues"
+    "url": "https://github.com/hieudoanm/companion.github.com/issues"
   },
-  "homepage": "https://github.com/hieudoanm/github.com",
+  "homepage": "https://github.com/hieudoanm/companion.github.com",
   "author": {
     "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",

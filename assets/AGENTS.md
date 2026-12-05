@@ -24,7 +24,7 @@ Rules for working in `assets/`.
   run `svg-to-png.sh`, and `sync-assets.sh` too if it feeds the landing page.
 - Terminal/demo text must match real repo behaviour: `install.sh` fetches
   `github-companion-v{2,3}.{zip,xpi,crx}` from the `latest` release; the extension
-  builds via `pnpm --filter @github.com/browser build`.
+  builds via `pnpm --filter @github-companion/browser build`.
 - Keep the demo dark-terminal aesthetic: `#0b0b0b` background, `#141414`
   window, `#ff8a5c` prompt, `#7dd3a8` success, `#e8834a`/`#b06a45` accent
   bars, mono font stack.
@@ -35,6 +35,7 @@ Rules for working in `assets/`.
 
 Regenerated PNGs committed alongside the SVG change; landing page assets in
 sync after `sync-assets.sh`.
+
 ## Brand mark
 
 - The logo/favicon glyph must come from a **`react-icons/pi` (Phosphor) icon

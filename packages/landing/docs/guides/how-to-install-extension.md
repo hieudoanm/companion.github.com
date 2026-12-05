@@ -12,7 +12,7 @@ support.
 ## Option 1: install script (recommended)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/github.com/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash
 ```
 
 Flags:
@@ -43,7 +43,7 @@ For a permanent install, drag the `.xpi` onto `about:addons` instead.
 ## Option 2: manual download
 
 Grab the packages from the
-[downloads](https://hieudoanm.github.io/github.com/downloads/) page:
+[downloads](https://hieudoanm.github.io/companion.github.com/downloads/) page:
 
 - `github-companion-v3.zip` — unpack and **Load unpacked** (Chrome/Edge)
 - `github-companion-v3.xpi` — open in Firefox
@@ -52,7 +52,7 @@ Grab the packages from the
 ## Option 3: build from source
 
 ```sh
-git clone https://github.com/hieudoanm/github.com
+git clone https://github.com/hieudoanm/companion.github.com
 cd github.com
 pnpm install
 ./scripts/install-local.sh --all

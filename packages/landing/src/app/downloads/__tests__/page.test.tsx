@@ -14,7 +14,7 @@ describe('downloads page', () => {
       'cli-github-x86_64-pc-windows-msvc.exe',
     ]) {
       expect(html).toContain(
-        `https://github.com/hieudoanm/github.com/releases/latest/download/${asset}`
+        `https://github.com/hieudoanm/companion.github.com/releases/latest/download/${asset}`
       );
     }
   });
@@ -31,10 +31,10 @@ describe('downloads page', () => {
 
   it('links the extension source and latest release', () => {
     expect(html).toContain(
-      'https://github.com/hieudoanm/github.com/tree/master/packages/extensions/browsers'
+      'https://github.com/hieudoanm/companion.github.com/tree/master/packages/extensions/browsers'
     );
     expect(html).toContain(
-      'https://github.com/hieudoanm/github.com/releases/latest'
+      'https://github.com/hieudoanm/companion.github.com/releases/latest'
     );
   });
 

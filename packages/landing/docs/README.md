@@ -20,14 +20,14 @@ your following list.
 
 ## Apps
 
-- [Wrapped](https://hieudoanm.github.io/github.com/apps/wrapped/) — your year on
-  GitHub, computed in the browser
-- [Dashboard](https://hieudoanm.github.io/github.com/apps/dashboard/) —
-  repositories and pull requests
-- [My Following](https://hieudoanm.github.io/github.com/apps/following/) —
-  accounts and organizations you follow
+- [Wrapped](https://hieudoanm.github.io/companion.github.com/apps/wrapped/) —
+  your year on GitHub, computed in the browser
+- [Dashboard](https://hieudoanm.github.io/companion.github.com/apps/dashboard/)
+  — repositories and pull requests
+- [My Following](https://hieudoanm.github.io/companion.github.com/apps/following/)
+  — accounts and organizations you follow
 
 ## Downloads
 
 Prebuilt extension packages and CLI binaries are on the
-[downloads](https://hieudoanm.github.io/github.com/downloads/) page.
+[downloads](https://hieudoanm.github.io/companion.github.com/downloads/) page.

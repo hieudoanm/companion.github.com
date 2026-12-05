@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
 
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under /github.com/
-  basePath: NODE_ENV === 'production' ? '/github.com' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/github.com' : '',
+  // GitHub Pages project site lives under /companion.github.com/
+  basePath: NODE_ENV === 'production' ? '/companion.github.com' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/companion.github.com' : '',
   images: { unoptimized: true },
 };
 

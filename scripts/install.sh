@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="https://github.com/hieudoanm/github.com/releases/latest/download"
+BASE_URL="https://github.com/hieudoanm/companion.github.com/releases/latest/download"
 
 # Release asset names (produced by CI from the Makefile output):
 #   github-companion-v{2,3}.{zip,xpi,crx}
@@ -61,7 +61,7 @@ download() { # url dest
 # --- Chrome/Edge/Chromium (MV3 .zip, unpacked) ------------------------------
 install_chrome() {
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/github.com/chrome-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/companion.github.com/chrome-extension"
   mkdir -p "$dir"
   local tmp
   tmp="$(mktemp -d)"
@@ -99,7 +99,7 @@ EOF
 # --- Legacy browsers (MV2 .zip, unpacked) ------------------------------------
 install_legacy() {
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/github.com/legacy-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/companion.github.com/legacy-extension"
   mkdir -p "$dir"
   local tmp
   tmp="$(mktemp -d)"

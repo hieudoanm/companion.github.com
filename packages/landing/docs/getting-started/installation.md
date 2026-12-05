@@ -20,9 +20,9 @@ on profile repository lists.
 | Older browsers (no MV3)  | MV2     | [Extension install](../guides/how-to-install-extension.md) |
 
 Prebuilt artifacts:
-[downloads](https://hieudoanm.github.io/github.com/downloads/). Scripted
-install: `scripts/install.sh` (release) or `scripts/install-local.sh` (local
-build).
+[downloads](https://hieudoanm.github.io/companion.github.com/downloads/).
+Scripted install: `scripts/install.sh` (release) or `scripts/install-local.sh`
+(local build).
 
 ## CLI — `github`
 
@@ -39,8 +39,9 @@ renderer.
 
 ## Browser apps
 
-[Wrapped](https://hieudoanm.github.io/github.com/apps/wrapped/),
-[Dashboard](https://hieudoanm.github.io/github.com/apps/dashboard/), and
-[My Following](https://hieudoanm.github.io/github.com/apps/following/) need no
-install — they run on this site. Each asks for a GitHub token once and stores it
-in `localStorage`.
+[Wrapped](https://hieudoanm.github.io/companion.github.com/apps/wrapped/),
+[Dashboard](https://hieudoanm.github.io/companion.github.com/apps/dashboard/),
+and
+[My Following](https://hieudoanm.github.io/companion.github.com/apps/following/)
+need no install — they run on this site. Each asks for a GitHub token once and
+stores it in `localStorage`.
