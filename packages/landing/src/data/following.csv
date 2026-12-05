@@ -1,22 +1,25 @@
 username,id,name,description,link,type,category
-bitwarden,15990069,Bitwarden,"Open source security solutions for individuals, teams, and business organizations. Explore Password Manager, Secrets Manager, and passkey innovations.",https://github.com/bitwarden,Organization,Security
-open-cogsci,67461602,Cogsci.nl,Open-source scientific software,https://github.com/open-cogsci,Organization,Open Source
+home-assistant,13844975,Home Assistant,Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.,https://github.com/home-assistant,Organization,Hardware
+substackinc,53023767,Substack,,https://github.com/substackinc,Organization,Media
+syncthing,7628018,The Syncthing Project,,https://github.com/syncthing,Organization,Productivity
+anthropics,76263028,Anthropic,,https://github.com/anthropics,Organization,AI Models
+deepseek-ai,148330874,DeepSeek,,https://github.com/deepseek-ai,Organization,AI Models
+google-gemini,161781182,google-gemini,Get started building with the Gemini API,https://github.com/google-gemini,Organization,AI Models
+meta-llama,153379578,Meta Llama,,https://github.com/meta-llama,Organization,AI Models
+MoonshotAI,129152888,Moonshot AI,,https://github.com/MoonshotAI,Organization,AI Models
+openai,14957082,OpenAI,,https://github.com/openai,Organization,AI Models
+QwenLM,141221163,Qwen,Alibaba Cloud's general-purpose AI models,https://github.com/QwenLM,Organization,AI Models
+facebookresearch,16943930,Meta Research,,https://github.com/facebookresearch,Organization,AI Research
+google-deepmind,8596759,Google DeepMind,,https://github.com/google-deepmind,Organization,AI Research
 stanfordmlgroup,19228750,Stanford Machine Learning Group,Our mission is to significantly improve people's lives through our work in AI,https://github.com/stanfordmlgroup,Organization,AI Research
 VinAIResearch,53032212,VinAI Research,,https://github.com/VinAIResearch,Organization,AI Research
-anthropics,76263028,Anthropic,,https://github.com/anthropics,Organization,AI/ML
 BrainJS,23732838,brain.js,Some cool AI tools. Now the community carries the torch.,https://github.com/BrainJS,Organization,AI/ML
-deepseek-ai,148330874,DeepSeek,,https://github.com/deepseek-ai,Organization,AI/ML
-google-gemini,161781182,google-gemini,Get started building with the Gemini API,https://github.com/google-gemini,Organization,AI/ML
 huggingface,25720743,Hugging Face,The AI community building the future.,https://github.com/huggingface,Organization,AI/ML
 langchain-ai,126733545,LangChain,,https://github.com/langchain-ai,Organization,AI/ML
 manaflow-ai,171392238,,,https://github.com/manaflow-ai,Organization,AI/ML
-meta-llama,153379578,Meta Llama,,https://github.com/meta-llama,Organization,AI/ML
-MoonshotAI,129152888,Moonshot AI,,https://github.com/MoonshotAI,Organization,AI/ML
 naptha,7720173,Project Naptha,"highlight, copy, search, edit and translate text in any image",https://github.com/naptha,Organization,AI/ML
 ollama,151674099,Ollama,,https://github.com/ollama,Organization,AI/ML
-openai,14957082,OpenAI,,https://github.com/openai,Organization,AI/ML
 pytorch,21003710,,,https://github.com/pytorch,Organization,AI/ML
-QwenLM,141221163,Qwen,Alibaba Cloud's general-purpose AI models,https://github.com/QwenLM,Organization,AI/ML
 scikit-learn,365630,scikit-learn,Repositories related to the scikit-learn Python machine learning library.,https://github.com/scikit-learn,Organization,AI/ML
 tensorflow,15658638,,,https://github.com/tensorflow,Organization,AI/ML
 apollographql,17189275,Apollo GraphQL,A community building flexible open source tools for GraphQL.,https://github.com/apollographql,Organization,API
@@ -29,21 +32,26 @@ beego,3884041,beego Framework,,https://github.com/beego,Organization,Backend
 expressjs,5658226,,"Express.js: the fast, unopinionated, minimalist web framework for node",https://github.com/expressjs,Organization,Backend
 gin-gonic,7894478,Gin-Gonic,,https://github.com/gin-gonic,Organization,Backend
 gorilla,489566,Gorilla web toolkit,"Gorilla is a web toolkit for the Go programming language that provides useful, composable packages for writing HTTP-based applications.",https://github.com/gorilla,Organization,Backend
-hasura,13966722,Hasura,Hasura is the universal data access layer for next-gen apps and AI,https://github.com/hasura,Organization,Backend
 honojs,98495527,Hono,Web Framework built on Web Standards,https://github.com/honojs,Organization,Backend
-hypermodeinc,145411033,Hypermode,everything you need to put AI into production,https://github.com/hypermodeinc,Organization,Backend
 labstack,2624634,LabStack LLC,,https://github.com/labstack,Organization,Backend
 nestjs,28507035,nestjs,A progressive Node.js framework for building efficient and scalable server-side applications 🚀,https://github.com/nestjs,Organization,Backend
-pocketbase,101000011,PocketBase,⚠️ The project has moved to https://ganigeorgiev.com/pocketbase.,https://github.com/pocketbase,Organization,Backend
 revel,6631594,Revel Framework,,https://github.com/revel,Organization,Backend
-spring-projects,317776,Spring,Spring Projects,https://github.com/spring-projects,Organization,Backend
-supabase,54469796,Supabase,The Postgres Development Platform.,https://github.com/supabase,Organization,Backend
+hasura,13966722,Hasura,Hasura is the universal data access layer for next-gen apps and AI,https://github.com/hasura,Organization,Backend Infra
+hypermodeinc,145411033,Hypermode,everything you need to put AI into production,https://github.com/hypermodeinc,Organization,Backend Infra
+meilisearch,43250847,Meilisearch,"Powerful, fast, and an easy to use search engine ",https://github.com/meilisearch,Organization,Backend Infra
+pocketbase,101000011,PocketBase,⚠️ The project has moved to https://ganigeorgiev.com/pocketbase.,https://github.com/pocketbase,Organization,Backend Infra
+supabase,54469796,Supabase,The Postgres Development Platform.,https://github.com/supabase,Organization,Backend Infra
+typesense,19822348,Typesense,"Open Source alternative to Algolia + Pinecone and an Easier-to-Use alternative to ElasticSearch ⚡ 🔍 ✨ Fast, typo tolerant, in-memory fuzzy search engine",https://github.com/typesense,Organization,Backend Infra
+brave,12301619,Brave Software,"We're reinventing the browser as a user-first platform for speed, privacy, better ads, and beyond",https://github.com/brave,Organization,Browser
 GoogleChrome,1778935,GoogleChrome,,https://github.com/GoogleChrome,Organization,Browser
+LadybirdBrowser,134672918,Ladybird,Truly independent web browser,https://github.com/LadybirdBrowser,Organization,Browser
 lynx-family,200909301,Lynx,Empower the Web community and invite more to build across platforms.,https://github.com/lynx-family,Organization,Browser
 mozilla-firefox,148481591,Mozilla-Firefox,,https://github.com/mozilla-firefox,Organization,Browser
 zen-browser,165225155,Zen,"Stay focused, browse faster",https://github.com/zen-browser,Organization,Browser
 servo,2566135,Servo,"Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.",https://github.com/servo,Organization,Browser Engine
 bazelbuild,11684617,Bazel,Bazel organization,https://github.com/bazelbuild,Organization,Build
+nrwl,23692104,Nx,The Monorepo Platform,https://github.com/nrwl,Organization,Build
+vitejs,65625612,Vite,A fast build tool for JavaScript apps,https://github.com/vitejs,Organization,Build
 leela-zero,46999504,Leela Zero,An open source reimplementation of Alpha Go Zero,https://github.com/leela-zero,Organization,Chess
 LeelaChessZero,39777295,LCZero,,https://github.com/LeelaChessZero,Organization,Chess
 lichess-org,16491637,Lichess,The free and open source chess server,https://github.com/lichess-org,Organization,Chess
@@ -68,9 +76,12 @@ metaplex-foundation,84874526,Metaplex Foundation,,https://github.com/metaplex-fo
 phantom-labs,78782331,Phantom,,https://github.com/phantom-labs,Organization,Crypto
 solana-labs,35608259,Solana Labs,,https://github.com/solana-labs,Organization,Crypto
 PokeAPI,19692032,PokéAPI,The PokéAPI project,https://github.com/PokeAPI,Organization,Data
+databricks,4998052,Databricks,Helping data teams solve the world’s toughest problems using data and AI,https://github.com/databricks,Organization,Data Science
 grobidOrg,252882185,Grobid,Grobid (Generation of Biblipograhic data),https://github.com/grobidOrg,Organization,Data Science
 jamovi,22629336,jamovi,,https://github.com/jamovi,Organization,Data Science
 jupyter,7388996,Project Jupyter,Interactive Computing,https://github.com/jupyter,Organization,Data Science
+numpy,288276,NumPy,,https://github.com/numpy,Organization,Data Science
+pandas-dev,21206976,pandas,Powerful data manipulation tools for Python,https://github.com/pandas-dev,Organization,Data Science
 pydata,1284191,Python for Data,,https://github.com/pydata,Organization,Data Science
 scipy,288277,SciPy,,https://github.com/scipy,Organization,Data Science
 drizzle-team,108468352,Drizzle Team,We do open-source,https://github.com/drizzle-team,Organization,Database
@@ -78,31 +89,29 @@ elastic,6764390,elastic,,https://github.com/elastic,Organization,Database
 neo4j,201120,Neo4j,,https://github.com/neo4j,Organization,Database
 neondatabase,77690634,neondatabase,,https://github.com/neondatabase,Organization,Database
 prisma,17219288,Prisma,Infrastructure your agent can drive,https://github.com/prisma,Organization,Database
+qdrant,73504361,Qdrant,Creating advanced vector search technology,https://github.com/qdrant,Organization,Database
 redis,1529926,Redis,,https://github.com/redis,Organization,Database
 rethinkdb,1229647,RethinkDB,,https://github.com/rethinkdb,Organization,Database
 valkey-io,164458127,Valkey,The home of the open-source high performance key value database,https://github.com/valkey-io,Organization,Database
 ant-design,12101536,Ant Design Team,A UI Design Language,https://github.com/ant-design,Organization,Design System
+carbon-design-system,25179978,Carbon Design System,An open-source design system built by IBM.,https://github.com/carbon-design-system,Organization,Design System
+figma,5155369,Figma,The full-stack creative canvas,https://github.com/figma,Organization,Design System
+material-extensions,173595216,Material Extensions,Collection of Material Design projects,https://github.com/material-extensions,Organization,Design System
 primer,7143434,Primer,"Components, design guidelines, and tooling for GitHub's design system.",https://github.com/primer,Organization,Design System
+tailwindlabs,67109815,Tailwind Labs,"Creators of Tailwind CSS and Headless UI, and authors of Refactoring UI.",https://github.com/tailwindlabs,Organization,Design System
+twbs,2918581,Bootstrap,Source code and more for the most popular front-end framework in the world.,https://github.com/twbs,Organization,Design System
 uswds,35542662,U.S. Web Design System,The design system for the federal government,https://github.com/uswds,Organization,Design System
 electron,13409222,Electron,"Build cross platform desktop apps with JavaScript, HTML, and CSS",https://github.com/electron,Organization,Desktop
+tauri-apps,54536011,Tauri,"Build smaller, faster, and more secure desktop applications with a web frontend",https://github.com/tauri-apps,Organization,Desktop
 wailsapp,39746503,Wails,A Framework for building applications using Go and Web Technologies,https://github.com/wailsapp,Organization,Desktop
 atlassian,168166,Atlassian,,https://github.com/atlassian,Organization,Dev Tools
-biomejs,140182603,Biome,Toolchain of the web,https://github.com/biomejs,Organization,Dev Tools
 ChromeDevTools,11260967,,,https://github.com/ChromeDevTools,Organization,Dev Tools
-dprint,64226271,,Pluggable and configurable code formatting platform.,https://github.com/dprint,Organization,Dev Tools
-eslint,6019716,ESLint,Find and fix problems in your JavaScript code.,https://github.com/eslint,Organization,Dev Tools
-eslint-community,94557945,ESLint Community,Community repos for ESLint related projects,https://github.com/eslint-community,Organization,Dev Tools
 git,18133,Git,,https://github.com/git,Organization,Dev Tools
 github,9919,GitHub,How people build software.,https://github.com/github,Organization,Dev Tools
 grpc,7802525,grpc,"A high performance, open source, general-purpose RPC framework",https://github.com/grpc,Organization,Dev Tools
 grpc-ecosystem,19352526,gRPC Ecosystem,gRPC Ecosystem that complements gRPC,https://github.com/grpc-ecosystem,Organization,Dev Tools
-hadolint,34047791,Haskell Dockerfile Linter,,https://github.com/hadolint,Organization,Dev Tools
-material-extensions,173595216,Material Extensions,Collection of Material Design projects,https://github.com/material-extensions,Organization,Dev Tools
-nrwl,23692104,Nx,The Monorepo Platform,https://github.com/nrwl,Organization,Dev Tools
 postmanlabs,10251060,Postman Inc.,An API platform for building and using APIs,https://github.com/postmanlabs,Organization,Dev Tools
-SonarSource,545988,Sonar,The home of integrated code quality and code security,https://github.com/SonarSource,Organization,Dev Tools
 stackblitz,28635252,StackBlitz,,https://github.com/stackblitz,Organization,Dev Tools
-t3-oss,108266839,T3 Open Source,"T3 Open Source community, we build random stuff and share how to use it",https://github.com/t3-oss,Organization,Dev Tools
 v8,113781,V8,The official V8 GitHub account,https://github.com/v8,Organization,Dev Tools
 actions,44036562,GitHub Actions,Automate your GitHub workflows,https://github.com/actions,Organization,DevOps
 docker,5429470,Docker,Docker helps developers bring their ideas to life by conquering the complexity of app development.,https://github.com/docker,Organization,DevOps
@@ -111,6 +120,7 @@ jenkinsci,107424,Jenkins,Jenkins is an open source automation server with an unp
 kubernetes,13629408,Kubernetes,Production-Grade Container Scheduling and Management,https://github.com/kubernetes,Organization,DevOps
 opentofu,142061836,OpenTofu,,https://github.com/opentofu,Organization,DevOps
 docsifyjs,40133106,docsify,🃏 A magical documentation site generator.,https://github.com/docsifyjs,Organization,Docs
+GitbookIO,7111340,GitBook,The docs platform for technical teams and AI agents,https://github.com/GitbookIO,Organization,Docs
 etsy,193389,"Etsy, Inc.",,https://github.com/etsy,Organization,E-commerce
 Shopify,8085,Shopify,,https://github.com/Shopify,Organization,E-commerce
 buildspace,65048157,buildspace,Hogwarts for builders and dreamers,https://github.com/buildspace,Organization,EdTech
@@ -118,45 +128,68 @@ duolingo,908687,Duolingo,,https://github.com/duolingo,Organization,EdTech
 fireship-io,46283609,Fireship,,https://github.com/fireship-io,Organization,EdTech
 freeCodeCamp,9892522,freeCodeCamp.org,Learn to code for free with millions of other people around the world ,https://github.com/freeCodeCamp,Organization,EdTech
 instructure,515326,"Instructure, Inc.",,https://github.com/instructure,Organization,EdTech
+Khan,15455,Khan Academy,"Working to make a free, world-class education available for anyone, anywhere.",https://github.com/Khan,Organization,EdTech
+moodle,168672,Moodle Development,,https://github.com/moodle,Organization,EdTech
+wikimedia,56668,Wikimedia,Wikimedia is a global movement whose mission is to bring free educational content to the world.,https://github.com/wikimedia,Organization,EdTech
 ckeditor,825710,CKEditor Ecosystem,,https://github.com/ckeditor,Organization,Editor
 codemirror,8876537,CodeMirror,The in-browser code editor,https://github.com/codemirror,Organization,Editor
 quilljs,7089101,Quill,,https://github.com/quilljs,Organization,Editor
+zed-industries,79345384,Zed Industries,The fast and social code editor.,https://github.com/zed-industries,Organization,Editor
 apache,47359,The Apache Software Foundation,,https://github.com/apache,Organization,Foundation
+linuxfoundation,1040002,The Linux Foundation,The Linux Foundation is a non-profit consortium dedicated to fostering the growth of Linux.,https://github.com/linuxfoundation,Organization,Foundation
 qt,159455,Qt,Official mirror of the qt-project.org Git repositories,https://github.com/qt,Organization,Framework
-ag-grid,30720768,AG Grid,The Market Leading JavaScript Data Grid,https://github.com/ag-grid,Organization,Frontend
 angular,139426,Angular,,https://github.com/angular,Organization,Frontend
-chakra-ui,54212428,Chakra,Building tools that help you ship accessible websites and apps with speed ⚡️,https://github.com/chakra-ui,Organization,Frontend
-heroui-inc,86160567,HeroUI,Building the future of UI for web & mobile. 🚀  (YC S24),https://github.com/heroui-inc,Organization,Frontend
-mui,33663932,MUI,"MUI is the organization behind popular open-source projects like Material UI, Base UI, MUI X.",https://github.com/mui,Organization,Frontend
 reactjs,6412038,React Community,React website and its localizations,https://github.com/reactjs,Organization,Frontend
 recharts,13690587,recharts,Redefined chart library built with React and D3,https://github.com/recharts,Organization,Frontend
-shadcn-ui,139895814,,The Foundation for your Design System,https://github.com/shadcn-ui,Organization,Frontend
 solidjs,79226042,SolidJS,Simple and performant reactivity for building user interfaces.,https://github.com/solidjs,Organization,Frontend
 storybookjs,22632046,Storybook,Build bulletproof user interfaces,https://github.com/storybookjs,Organization,Frontend
-styled-components,20658825,styled-components,"Fast, expressive styling for React. Server components, client components, streaming SSR, React Native—one API.",https://github.com/styled-components,Organization,Frontend
 sveltejs,23617963,Svelte,Web development for the rest of us,https://github.com/sveltejs,Organization,Frontend
-tailwindlabs,67109815,Tailwind Labs,"Creators of Tailwind CSS and Headless UI, and authors of Refactoring UI.",https://github.com/tailwindlabs,Organization,Frontend
-TanStack,72518640,TanStack,Open source software for web developers,https://github.com/TanStack,Organization,Frontend
 vuejs,6128107,Vue,Your friendly JavaScript framework,https://github.com/vuejs,Organization,Frontend
+cocos,6937061,COCOS,"Cocos simplifies game creation and distribution with Cocos Creator, a free, open-source, cross-platform 2D / 3D game engine.",https://github.com/cocos,Organization,Game Engine
+EpicGames,6615685,Epic Games,,https://github.com/EpicGames,Organization,Game Engine
 godotengine,6318500,Godot Engine,Godot is a popular Free and Open Source game development engine and toolset.,https://github.com/godotengine,Organization,Game Engine
 ChessCom,577023,Chess.com,,https://github.com/ChessCom,Organization,Gaming
 BabylonJS,4855800,Babylon.js,,https://github.com/BabylonJS,Organization,Graphics
+blender,52924476,Blender,The Freedom to Create,https://github.com/blender,Organization,Graphics
 pmndrs,45790596,Poimandres,Open source developer collective,https://github.com/pmndrs,Organization,Graphics
+storytold,76897702,ArtCraft,"Open Source Tools and Models for Makers, Builders, and Creatives",https://github.com/storytold,Organization,Graphics
+arduino,379109,Arduino,"This org contains the official Arduino tools (IDE, CLI...), documentation and cores. See @arduino-libraries for the official libraries.",https://github.com/arduino,Organization,Hardware
 FrameworkComputer,58124942,Framework,Remaking consumer electronics to respect people and the planet,https://github.com/FrameworkComputer,Organization,Hardware
 NVIDIA,1728152,NVIDIA Corporation,,https://github.com/NVIDIA,Organization,Hardware
+raspberrypi,1294177,Raspberry Pi,,https://github.com/raspberrypi,Organization,Hardware
+spring-projects,317776,Spring,Spring Projects,https://github.com/spring-projects,Organization,Java
+dart-lang,1609975,Dart,"Dart is an open-source, scalable programming language, with robust libraries and runtimes, for building web, server, and mobile apps.",https://github.com/dart-lang,Organization,Language
 golang,4314092,Go,The Go Programming Language,https://github.com/golang,Organization,Language
+rust-lang,5430905,The Rust Programming Language,,https://github.com/rust-lang,Organization,Language
+swiftlang,42816656,The Swift Programming Language,,https://github.com/swiftlang,Organization,Language
+ziglang,27973237,Zig Programming Language,"Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software.",https://github.com/ziglang,Organization,Language
+biomejs,140182603,Biome,Toolchain of the web,https://github.com/biomejs,Organization,Lint & Format
+dprint,64226271,,Pluggable and configurable code formatting platform.,https://github.com/dprint,Organization,Lint & Format
+eslint,6019716,ESLint,Find and fix problems in your JavaScript code.,https://github.com/eslint,Organization,Lint & Format
+eslint-community,94557945,ESLint Community,Community repos for ESLint related projects,https://github.com/eslint-community,Organization,Lint & Format
+hadolint,34047791,Haskell Dockerfile Linter,,https://github.com/hadolint,Organization,Lint & Format
+prettier,25822731,Prettier, Prettier is an opinionated code formatter,https://github.com/prettier,Organization,Lint & Format
+SonarSource,545988,Sonar,The home of integrated code quality and code security,https://github.com/SonarSource,Organization,Lint & Format
 pinojs,23048140,pino,"🌲 super fast, all natural json logger 🌲",https://github.com/pinojs,Organization,Logging
 winstonjs,9682013,winstonjs,A logger for just about everything,https://github.com/winstonjs,Organization,Logging
+commonmark,8661225,CommonMark,"A strongly specified, highly compatible implementation of Markdown",https://github.com/commonmark,Organization,Markdown
 remarkjs,16309564,remark,markdown processor powered by plugins part of the @unifiedjs collective,https://github.com/remarkjs,Organization,Markdown
 bbc,828722,BBC,"Open source code used on public facing services, internal services and educational resources.",https://github.com/bbc,Organization,Media
+FFmpeg,729418,,,https://github.com/FFmpeg,Organization,Media
 Netflix,913567,"Netflix, Inc.",Netflix Open Source Platform,https://github.com/Netflix,Organization,Media
 nytimes,221409,The New York Times,,https://github.com/nytimes,Organization,Media
 spotify,251374,Spotify,,https://github.com/spotify,Organization,Media
+yt-dlp,79589310,yt-dlp,,https://github.com/yt-dlp,Organization,Media
 android,32689599,Android,,https://github.com/android,Organization,Mobile
 expo,12504344,Expo,Expo is agentic mobile infrastructure for the autonomous app development lifecycle,https://github.com/expo,Organization,Mobile
+flutter,14101776,Flutter,"Flutter is Google's UI toolkit for building beautiful, natively compiled applications for mobile, web, desktop, and embedded devices from a single codebase.",https://github.com/flutter,Organization,Mobile
 ionic-team,3171503,Ionic,Powerful tools and services for building cross-platform mobile apps,https://github.com/ionic-team,Organization,Mobile
 mozilla-mobile,22351667,Mozilla Mobile,Mozilla Mobile Applications,https://github.com/mozilla-mobile,Organization,Mobile
 ubports,11358614,UBports,Ubuntu Touch - Linux on your phone! We are moving to gitlab! https://gitlab.com/ubports,https://github.com/ubports,Organization,Mobile
+cloudflare,314135,Cloudflare,,https://github.com/cloudflare,Organization,Networking
+curl,16928085,curl,groks those URLs,https://github.com/curl,Organization,Networking
+nginx,1412239,nginx,Home of NGINX and related open source projects,https://github.com/nginx,Organization,Networking
+tailscale,48932923,Tailscale,"Tailscale is a WireGuard-based app that makes secure, private networks easy for teams of any scale.",https://github.com/tailscale,Organization,Networking
 websockets,10721323,WebSockets,,https://github.com/websockets,Organization,Networking
 BlackrockNeurotech,10643614,Blackrock Neurotech,Empowering Ephys,https://github.com/BlackrockNeurotech,Organization,Neuroscience
 brainflow-dev,64225972,brainflow-dev,How Biosensors Work,https://github.com/brainflow-dev,Organization,Neuroscience
@@ -168,8 +201,14 @@ openbci-archive,51222407,OpenBCI Archive,Archive of OpenBCI repositories no long
 OpenNeuroDatasets,38055184,,,https://github.com/OpenNeuroDatasets,Organization,Neuroscience
 predictive-clinical-neuroscience,52449528,,,https://github.com/predictive-clinical-neuroscience,Organization,Neuroscience
 grafana,7195757,Grafana Labs,"Grafana Labs is behind leading open source projects Grafana and Loki, and the creator of the first open & composable observability platform.",https://github.com/grafana,Organization,Observability
+prometheus,3380462,Prometheus,,https://github.com/prometheus,Organization,Observability
+canonical,53057619,Canonical,,https://github.com/canonical,Organization,Open Source
+Debian,1854028,The Universal OS,See https://github.com/Debian/README.Debian for details,https://github.com/Debian,Organization,Open Source
+GNOME,1801039,GNOME Github Mirror,Contributions sent to this organization will be forwarded automatically to https://gitlab.gnome.org,https://github.com/GNOME,Organization,Open Source
+KDE,14312869,KDE GitHub Mirror,Official read-only mirror of the KDE project. Please don't send pull requests; to contribute code see https://community.kde.org/Infrastructure/Github_Mirror,https://github.com/KDE,Organization,Open Source
 mozilla,131524,Mozilla,This technology could fall into the right hands.,https://github.com/mozilla,Organization,Open Source
 Mozilla-Ocho,117940224,Mozilla Ocho,Innovation and Experiments @ Mozilla,https://github.com/Mozilla-Ocho,Organization,Open Source
+open-cogsci,67461602,Cogsci.nl,Open-source scientific software,https://github.com/open-cogsci,Organization,Open Source
 anomalyco,66570915,Anomaly,For whatever you build.,https://github.com/anomalyco,Organization,Other
 cli,59704711,GitHub CLI,,https://github.com/cli,Organization,Other
 occupysaas,342696355,Occupy Saas,"A SaaS company for the 1,000,000 Laid Off Developers to create clean room reproductions of the companies that Laid them off.",https://github.com/occupysaas,Organization,Other
@@ -180,8 +219,11 @@ Homebrew,1503512,Homebrew,The Package Manager for Everywhere,https://github.com/
 pnpm,21320719,pnpm,"Fast, disk space efficient package manager",https://github.com/pnpm,Organization,Package Manager
 yarnpkg,22247014,Yarn,"Fast, reliable, and secure dependency management for JavaScript.",https://github.com/yarnpkg,Organization,Package Manager
 tree-sitter,17203512,,,https://github.com/tree-sitter,Organization,Parser
+duckduckgo,342708,DuckDuckGo,"Independent online protection company. Get our mobile & desktop browser with protections built-in, including our search engine that doesn't track you.",https://github.com/duckduckgo,Organization,Privacy
+pi-hole,16827203,Pi-hole,A black hole for Internet advertisements,https://github.com/pi-hole,Organization,Privacy
 signalapp,702459,Signal,,https://github.com/signalapp,Organization,Privacy
 simplex-chat,59927747,SimpleX Chat,SimpleX - the first and the only messaging network without any user identifiers - private by design. Servers can't see who talks to whom,https://github.com/simplex-chat,Organization,Privacy
+torproject,4099049,Tor Project — Unofficial repositories,Anonymity Online | Circumvent Censorship,https://github.com/torproject,Organization,Privacy
 bigskysoftware,48798027,Big Sky Software,We find hot new trends in the industry & then build the opposite of that,https://github.com/bigskysoftware,Organization,Productivity
 googleworkspace,3708359,Google Workspace,Developer samples for Google Workspace APIs ,https://github.com/googleworkspace,Organization,Productivity
 obsidianmd,65011256,Obsidian,The free and flexible app for your private thoughts.,https://github.com/obsidianmd,Organization,Productivity
@@ -190,47 +232,75 @@ astral-sh,115962839,Astral,"High-performance developer tools for the Python ecos
 psf,50630501,Python Software Foundation,"Official repositories for the Python Software Foundation, the nonprofit steward of Python—supporting the language, community, infrastructure, grants, and PyCon ",https://github.com/psf,Organization,Python
 pydantic,110818415,Pydantic,"Pydantic, Pydantic Logfire and Pydantic AI",https://github.com/pydantic,Organization,Python
 pypa,647025,Python Packaging Authority,,https://github.com/pypa,Organization,Python
+rabbitmq,96669,RabbitMQ,,https://github.com/rabbitmq,Organization,Realtime
 socketio,10566080,Socket.IO,,https://github.com/socketio,Organization,Realtime
 denoland,42048915,Deno,Uncomplicate JavaScript,https://github.com/denoland,Organization,Runtime
 nodejs,9950313,Node.js,,https://github.com/nodejs,Organization,Runtime
 oven-sh,108928776,Bun,"The company behind Bun, the incredibly fast JavaScript runtime, bundler, transpiler and package manager.",https://github.com/oven-sh,Organization,Runtime
+rustwasm,37272798,Rust and WebAssembly,🦀 + 🕸️ = 💖,https://github.com/rustwasm,Organization,Runtime
+tokio-rs,20248544,Tokio,Rust's asynchronous runtime.,https://github.com/tokio-rs,Organization,Runtime
+WebAssembly,11578470,WebAssembly,Development of WebAssembly and associated infrastructure,https://github.com/WebAssembly,Organization,Runtime
+cockroachdb,6748139,CockroachDB,"the scalable, survivable, SQL database",https://github.com/cockroachdb,Organization,SQL
+planetscale,35612527,PlanetScale,The fastest and most reliable MySQL and Postgres database platform.,https://github.com/planetscale,Organization,SQL
+tursodatabase,139391156,Turso Database,The next evolution of SQLite.,https://github.com/tursodatabase,Organization,SQL
 auth0,2824157,Auth0,,https://github.com/auth0,Organization,Security
+bitwarden,15990069,Bitwarden,"Open source security solutions for individuals, teams, and business organizations. Explore Password Manager, Secrets Manager, and passkey innovations.",https://github.com/bitwarden,Organization,Security
 keepassxreboot,22534815,KeePassXC,"Developing a community driven, offline password manager",https://github.com/keepassxreboot,Organization,Security
+letsencrypt,9289019,Let's Encrypt (ISRG),"A free, automated, and open certificate authority.",https://github.com/letsencrypt,Organization,Security
 openbao,152585220,OpenBao,,https://github.com/openbao,Organization,Security
 workos,47638084,WorkOS,"Your app, Enterprise Ready.",https://github.com/workos,Organization,Security
+bluesky-social,94650532,,,https://github.com/bluesky-social,Organization,Social
+mastodon,24979032,Mastodon,Mastodon GmbH is a German non-profit developing a decentralized social network,https://github.com/mastodon,Organization,Social
 Snapchat,40505220,Snap Inc.,Snap Inc. is a camera company.,https://github.com/Snapchat,Organization,Social
 twitter,50278,X (fka Twitter),X 💙 #opensource,https://github.com/twitter,Organization,Social
 airbnb,698437,Airbnb,,https://github.com/airbnb,Organization,Tech
 alibaba,1961952,Alibaba,Alibaba Open Source,https://github.com/alibaba,Organization,Tech
+amd,430818,AMD,,https://github.com/amd,Organization,Tech
 apple,10639145,Apple,,https://github.com/apple,Organization,Tech
 google,1342004,Google,Google ❤️ Open Source,https://github.com/google,Organization,Tech
+IBM,1459110,International Business Machines,Open Source @ IBM,https://github.com/IBM,Organization,Tech
 meta,69631,Meta,We are working to build community through open source technology. NB: members must have two-factor auth.,https://github.com/meta,Organization,Tech
 microsoft,6154722,Microsoft,Open source projects and samples from Microsoft,https://github.com/microsoft,Organization,Tech
+stripe,856813,Stripe,,https://github.com/stripe,Organization,Tech
 cypress-io,8908513,Cypress.io,"Easily create tests for your modern web applications, debug them visually, and automatically run them in your continuous integration builds.",https://github.com/cypress-io,Organization,Testing
 jest-community,32196900,Jest Community,Community repos for Jest related projects,https://github.com/jest-community,Organization,Testing
+pytest-dev,8897583,pytest-dev,,https://github.com/pytest-dev,Organization,Testing
+testing-library,49996085,Testing Library,The home for all testing-library projects,https://github.com/testing-library,Organization,Testing
+vitest-dev,95747107,Vitest,A blazing fast unit test framework powered by Vite,https://github.com/vitest-dev,Organization,Testing
+t3-oss,108266839,T3 Open Source,"T3 Open Source community, we build random stuff and share how to use it",https://github.com/t3-oss,Organization,TypeScript
+TanStack,72518640,TanStack,Open source software for web developers,https://github.com/TanStack,Organization,TypeScript
+typescript-eslint,46634674,typescript-eslint,Tooling that enables ESLint and Prettier to support TypeScript,https://github.com/typescript-eslint,Organization,TypeScript
 TypeStrong,6759814,TypeStrong,TypeScript workflows,https://github.com/TypeStrong,Organization,TypeScript
-a-u-k,222603703,Anna Kowalczyk,,https://github.com/a-u-k,User,Other
+ag-grid,30720768,AG Grid,The Market Leading JavaScript Data Grid,https://github.com/ag-grid,Organization,UI Components
+chakra-ui,54212428,Chakra,Building tools that help you ship accessible websites and apps with speed ⚡️,https://github.com/chakra-ui,Organization,UI Components
+heroui-inc,86160567,HeroUI,Building the future of UI for web & mobile. 🚀  (YC S24),https://github.com/heroui-inc,Organization,UI Components
+mui,33663932,MUI,"MUI is the organization behind popular open-source projects like Material UI, Base UI, MUI X.",https://github.com/mui,Organization,UI Components
+shadcn-ui,139895814,,The Foundation for your Design System,https://github.com/shadcn-ui,Organization,UI Components
+styled-components,20658825,styled-components,"Fast, expressive styling for React. Server components, client components, streaming SSR, React Native—one API.",https://github.com/styled-components,Organization,UI Components
 andrewyng,3710007,Andrew Ng,,https://github.com/andrewyng,User,AI/ML
 bellard,6490144,,,https://github.com/bellard,User,Dev Tools
+ThePrimeagen,4458174,ThePrimeagen,,https://github.com/ThePrimeagen,User,Dev Tools
+tailwindtoolbox,43570497,Tailwind Toolbox,Free HTML Starter Templates and Components for Tailwind CSS,https://github.com/tailwindtoolbox,User,Frontend
+pewdiepie-archdaemon,229018391,PewDiePie,Tinkering sminkering blinkering,https://github.com/pewdiepie-archdaemon,User,Gaming
+Nothing-Developer-Programme,158436130,,,https://github.com/Nothing-Developer-Programme,User,Mobile
 CharFraza,61728977,Charlotte Fraza,"Charlotte Fraza
 
 Master Cognitive neuroscience (CNS)
 
 Radboud university",https://github.com/CharFraza,User,Neuroscience
+QN-lab,155636898,Quantum Neurotechnology Laboratory,"Quantum Neurotechnology Lab at CHBH. Building novel quantum sensors, brain imaging technologies, and developing open-source analysis tools.",https://github.com/QN-lab,User,Neuroscience
+a-u-k,222603703,Anna Kowalczyk,,https://github.com/a-u-k,User,Other
 elebumm,6053155,Lewis Menelaws,"Dad, Husband, Coder and Creator.",https://github.com/elebumm,User,Other
 htx-studio,208568155,,,https://github.com/htx-studio,User,Other
 marclou,12645328,Marc Lou,making stuff,https://github.com/marclou,User,Other
-Nothing-Developer-Programme,158436130,,,https://github.com/Nothing-Developer-Programme,User,Mobile
 nvd916,9978161,男,楽観的虚無主義者。,https://github.com/nvd916,User,Other
 olsonac,62860600,Dr Andrew Olson,"Associate professor in Psychology, University of Birmingham
 neuropsychology, psychology of language, statistical modelling of cognition",https://github.com/olsonac,User,Other
-pewdiepie-archdaemon,229018391,PewDiePie,Tinkering sminkering blinkering,https://github.com/pewdiepie-archdaemon,User,Gaming
-QN-lab,155636898,Quantum Neurotechnology Laboratory,"Quantum Neurotechnology Lab at CHBH. Building novel quantum sensors, brain imaging technologies, and developing open-source analysis tools.",https://github.com/QN-lab,User,Neuroscience
 sabrina-aip,93457861,,,https://github.com/sabrina-aip,User,Other
-smathot,594936,Sebastiaan Mathot,,https://github.com/smathot,User,Python
-t3dotgg,6751787,Theo Browne,"I'm just here for the vibes, man",https://github.com/t3dotgg,User,TypeScript
-tailwindtoolbox,43570497,Tailwind Toolbox,Free HTML Starter Templates and Components for Tailwind CSS,https://github.com/tailwindtoolbox,User,Frontend
-tannerlinsley,5580297,Tanner Linsley,Founder & maintainer of @TanStack. Building type-safe tools for the web. Open source full-time since 2024.,https://github.com/tannerlinsley,User,TypeScript
-ThePrimeagen,4458174,ThePrimeagen,,https://github.com/ThePrimeagen,User,Dev Tools
-torvalds,1024025,Linus Torvalds,,https://github.com/torvalds,User,Tech
 tungnguyenkstnk58,68898772,Tung Nguyen,PhD student,https://github.com/tungnguyenkstnk58,User,Other
+karpathy,241138,Andrej,I like to train Deep Neural Nets on large datasets.,https://github.com/karpathy,User,AI/ML
+mrdoob,97088,,,https://github.com/mrdoob,User,Graphics
+smathot,594936,Sebastiaan Mathot,,https://github.com/smathot,User,Python
+torvalds,1024025,Linus Torvalds,,https://github.com/torvalds,User,Tech
+t3dotgg,6751787,Theo Browne,"I'm just here for the vibes, man",https://github.com/t3dotgg,User,TypeScript
+tannerlinsley,5580297,Tanner Linsley,Founder & maintainer of @TanStack. Building type-safe tools for the web. Open source full-time since 2024.,https://github.com/tannerlinsley,User,TypeScript
