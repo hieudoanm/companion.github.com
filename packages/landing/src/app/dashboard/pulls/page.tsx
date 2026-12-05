@@ -198,7 +198,10 @@ const PullsPage: FC = () => {
               const key = prKey(pr);
               const res = results[key];
               const repoBusy = merging?.repo === pr.repository.nameWithOwner;
-              const canMerge = pr.mergeable === 'MERGEABLE' && !pr.isDraft;
+              const ciState = checkStateOf(pr);
+              const ciFailed = ciState === 'FAILURE' || ciState === 'ERROR';
+              const canMerge =
+                pr.mergeable === 'MERGEABLE' && !pr.isDraft && !ciFailed;
               return (
                 <div
                   key={key}
@@ -207,7 +210,7 @@ const PullsPage: FC = () => {
                       ? 'pointer-events-none translate-x-8 opacity-0'
                       : ''
                   }`}>
-                  <CiBadge state={checkStateOf(pr)} />
+                  <CiBadge state={ciState} />
                   <a
                     href={pr.url}
                     target="_blank"
@@ -238,9 +241,11 @@ const PullsPage: FC = () => {
                     title={
                       pr.isDraft
                         ? 'Draft PR'
-                        : pr.mergeable !== 'MERGEABLE'
-                          ? `Not mergeable (${pr.mergeable.toLowerCase()})`
-                          : 'Squash and merge'
+                        : ciFailed
+                          ? 'CI failed'
+                          : pr.mergeable !== 'MERGEABLE'
+                            ? `Not mergeable (${pr.mergeable.toLowerCase()})`
+                            : 'Squash and merge'
                     }
                     onClick={() => squashMerge(pr)}>
                     {merging?.repo === pr.repository.nameWithOwner &&

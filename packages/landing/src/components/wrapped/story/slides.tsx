@@ -91,7 +91,6 @@ const StoryHeatmap: FC<{ stats: WrappedStats }> = ({ stats }) => {
 export const buildSlides = (stats: WrappedStats): ReactNode[] => {
   const count = 7;
   const slides: ReactNode[] = [];
-  const topRepo = stats.topRepos[0];
   const topLang = stats.languages[0];
   const repoMax = Math.max(...stats.topRepos.map((r) => r.total), 1);
   const langMax = Math.max(...stats.languages.map((l) => l.bytes), 1);
