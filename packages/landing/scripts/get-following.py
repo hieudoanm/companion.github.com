@@ -205,7 +205,9 @@ def fetch_all(username: str, refresh: bool = False) -> list[dict]:
             for r in conn.execute("SELECT username FROM profiles")
             if r["username"].lower() not in current
         ]
-        conn.executemany("DELETE FROM profiles WHERE username = ?", stale)
+        conn.executemany(
+            "DELETE FROM profiles WHERE username = ?", [(u,) for u in stale]
+        )
         if stale:
             log.info("removed %d unfollowed profiles from cache", len(stale))
         conn.commit()

@@ -1,32 +1,5 @@
 [
   {
-    "username": "home-assistant",
-    "id": 13844975,
-    "link": "https://github.com/home-assistant",
-    "type": "Organization",
-    "name": "Home Assistant",
-    "description": "Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.",
-    "category": "Hardware"
-  },
-  {
-    "username": "substackinc",
-    "id": 53023767,
-    "link": "https://github.com/substackinc",
-    "type": "Organization",
-    "name": "Substack",
-    "description": "",
-    "category": "Media"
-  },
-  {
-    "username": "syncthing",
-    "id": 7628018,
-    "link": "https://github.com/syncthing",
-    "type": "Organization",
-    "name": "The Syncthing Project",
-    "description": "",
-    "category": "Productivity"
-  },
-  {
     "username": "anthropics",
     "id": 76263028,
     "link": "https://github.com/anthropics",
@@ -176,6 +149,15 @@
     "link": "https://github.com/ollama",
     "type": "Organization",
     "name": "Ollama",
+    "description": "",
+    "category": "AI/ML"
+  },
+  {
+    "username": "opencv",
+    "id": 5009934,
+    "link": "https://github.com/opencv",
+    "type": "Organization",
+    "name": "OpenCV",
     "description": "",
     "category": "AI/ML"
   },
@@ -1404,6 +1386,15 @@
     "category": "Hardware"
   },
   {
+    "username": "home-assistant",
+    "id": 13844975,
+    "link": "https://github.com/home-assistant",
+    "type": "Organization",
+    "name": "Home Assistant",
+    "description": "Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.",
+    "category": "Hardware"
+  },
+  {
     "username": "NVIDIA",
     "id": 1728152,
     "link": "https://github.com/NVIDIA",
@@ -1620,6 +1611,15 @@
     "category": "Media"
   },
   {
+    "username": "substackinc",
+    "id": 53023767,
+    "link": "https://github.com/substackinc",
+    "type": "Organization",
+    "name": "Substack",
+    "description": "",
+    "category": "Media"
+  },
+  {
     "username": "yt-dlp",
     "id": 79589310,
     "link": "https://github.com/yt-dlp",
@@ -1728,12 +1728,57 @@
     "category": "Networking"
   },
   {
+    "username": "AllenInstitute",
+    "id": 1848392,
+    "link": "https://github.com/AllenInstitute",
+    "type": "Organization",
+    "name": "Allen Institute",
+    "description": "Please visit http://alleninstitute.github.io/ for more information.",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "ANTsX",
+    "id": 31454717,
+    "link": "https://github.com/ANTsX",
+    "type": "Organization",
+    "name": "Advanced Normalization Tools Ecosystem",
+    "description": "Ecosystem supporting multi-modality biomedical image analysis across programming languages.",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "bids-standard",
+    "id": 43044189,
+    "link": "https://github.com/bids-standard",
+    "type": "Organization",
+    "name": "Brain Imaging Data Structure",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
     "username": "BlackrockNeurotech",
     "id": 10643614,
     "link": "https://github.com/BlackrockNeurotech",
     "type": "Organization",
     "name": "Blackrock Neurotech",
     "description": "Empowering Ephys",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "BlueBrain",
+    "id": 1479142,
+    "link": "https://github.com/BlueBrain",
+    "type": "Organization",
+    "name": "The Blue Brain Project",
+    "description": "Open Source Software produced and used by the Blue Brain Project",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "brain-score",
+    "id": 46542927,
+    "link": "https://github.com/brain-score",
+    "type": "Organization",
+    "name": "",
+    "description": "",
     "category": "Neuroscience"
   },
   {
@@ -1746,12 +1791,237 @@
     "category": "Neuroscience"
   },
   {
+    "username": "brainhackorg",
+    "id": 14871497,
+    "link": "https://github.com/brainhackorg",
+    "type": "Organization",
+    "name": "Brainhack",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "brainstorm-tools",
+    "id": 23038683,
+    "link": "https://github.com/brainstorm-tools",
+    "type": "Organization",
+    "name": "Brainstorm",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "brian-team",
+    "id": 2292949,
+    "link": "https://github.com/brian-team",
+    "type": "Organization",
+    "name": "Brian simulator",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "compcogneuro",
+    "id": 39280861,
+    "link": "https://github.com/compcogneuro",
+    "type": "Organization",
+    "name": "Computational Cognitive Neuroscience",
+    "description": "A complete introduction to Computational Cognitive Neuroscience, where computer models of the brain are used to understand cognitive functions",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "computational-neuroscience",
+    "id": 30141179,
+    "link": "https://github.com/computational-neuroscience",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "cortex-lab",
+    "id": 15247073,
+    "link": "https://github.com/cortex-lab",
+    "type": "Organization",
+    "name": "The Cortical Processing Laboratory at UCL",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "dandi",
+    "id": 53260526,
+    "link": "https://github.com/dandi",
+    "type": "Organization",
+    "name": "DANDI: Distributed Archives for Neurophysiology Data Integration",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "DeepLabCut",
+    "id": 59848143,
+    "link": "https://github.com/DeepLabCut",
+    "type": "Organization",
+    "name": "DeepLabCut",
+    "description": "DeepLabCut, a software package for animal pose estimation. Created by the A. and M.W. Mathis Labs",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "dipy",
+    "id": 54646300,
+    "link": "https://github.com/dipy",
+    "type": "Organization",
+    "name": "DIPY",
+    "description": "Scientific computing software and community-driven medical imaging organization",
+    "category": "Neuroscience"
+  },
+  {
     "username": "Emotiv",
     "id": 5606723,
     "link": "https://github.com/Emotiv",
     "type": "Organization",
     "name": "EMOTIV",
     "description": "EMOTIV is a bioinformatics company advancing understanding of the human brain using electroencephalography (EEG).",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "expyriment",
+    "id": 4905168,
+    "link": "https://github.com/expyriment",
+    "type": "Organization",
+    "name": "Expyriment",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "fieldtrip",
+    "id": 3338500,
+    "link": "https://github.com/fieldtrip",
+    "type": "Organization",
+    "name": "FieldTrip toolbox",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "flatironinstitute",
+    "id": 32853892,
+    "link": "https://github.com/flatironinstitute",
+    "type": "Organization",
+    "name": "Flatiron Institute",
+    "description": "@SimonsFoundation",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "freesurfer",
+    "id": 6330653,
+    "link": "https://github.com/freesurfer",
+    "type": "Organization",
+    "name": "FreeSurfer",
+    "description": "Massachusetts General Hospital  /  Harvard Medical School",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "LINCellularNeuroscience",
+    "id": 63448708,
+    "link": "https://github.com/LINCellularNeuroscience",
+    "type": "Organization",
+    "name": "Department of Cellular Neuroscience @ LIN Magdeburg",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "LorenFrankLab",
+    "id": 40640751,
+    "link": "https://github.com/LorenFrankLab",
+    "type": "Organization",
+    "name": "Loren Frank Lab at UCSF",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "MIC-DKFZ",
+    "id": 31731892,
+    "link": "https://github.com/MIC-DKFZ",
+    "type": "Organization",
+    "name": "MIC-DKFZ",
+    "description": "Division of Medical Image Computing, German Cancer Research Center (DKFZ)",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "mne-tools",
+    "id": 583875,
+    "link": "https://github.com/mne-tools",
+    "type": "Organization",
+    "name": "MNE tools for MEG and EEG data analysis",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "nengo",
+    "id": 9197486,
+    "link": "https://github.com/nengo",
+    "type": "Organization",
+    "name": "Nengo",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "nest",
+    "id": 2377019,
+    "link": "https://github.com/nest",
+    "type": "Organization",
+    "name": "Neural Simulation Technology Initiative",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "NeuralEnsemble",
+    "id": 1540309,
+    "link": "https://github.com/NeuralEnsemble",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "neuro-galaxy",
+    "id": 138614078,
+    "link": "https://github.com/neuro-galaxy",
+    "type": "Organization",
+    "name": "Neuro Galaxy",
+    "description": "Foundation models for neural data",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "NeurodataWithoutBorders",
+    "id": 12140348,
+    "link": "https://github.com/NeurodataWithoutBorders",
+    "type": "Organization",
+    "name": "Neurodata Without Borders",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "neurogym",
+    "id": 68933631,
+    "link": "https://github.com/neurogym",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "neurohackademy",
+    "id": 35846014,
+    "link": "https://github.com/neurohackademy",
+    "type": "Organization",
+    "name": "NeuroHackademy",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "neurolib-dev",
+    "id": 59960138,
+    "link": "https://github.com/neurolib-dev",
+    "type": "Organization",
+    "name": "neurolib",
+    "description": "A Python simulation framework for whole-brain neural mass modeling",
     "category": "Neuroscience"
   },
   {
@@ -1764,12 +2034,66 @@
     "category": "Neuroscience"
   },
   {
+    "username": "neuronsimulator",
+    "id": 38567601,
+    "link": "https://github.com/neuronsimulator",
+    "type": "Organization",
+    "name": "The NEURON Simulator",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "neurostuff",
+    "id": 26907030,
+    "link": "https://github.com/neurostuff",
+    "type": "Organization",
+    "name": "The NeuroStore Ecosystem",
+    "description": "Tools for neuroimaging meta-analysis",
+    "category": "Neuroscience"
+  },
+  {
     "username": "NeuroTechX",
     "id": 13461990,
     "link": "https://github.com/NeuroTechX",
     "type": "Organization",
     "name": "NeuroTechX",
     "description": "a volunteer-led organization that represents the largest global community of neurotechnology innovators",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "nilearn",
+    "id": 4646912,
+    "link": "https://github.com/nilearn",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "nipreps",
+    "id": 48300745,
+    "link": "https://github.com/nipreps",
+    "type": "Organization",
+    "name": "NeuroImaging PREProcessing toolS",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "nipy",
+    "id": 233707,
+    "link": "https://github.com/nipy",
+    "type": "Organization",
+    "name": "NIPY developers",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "open-ephys",
+    "id": 1407038,
+    "link": "https://github.com/open-ephys",
+    "type": "Organization",
+    "name": "Open Ephys",
+    "description": "We develop and distribute open-source tools for neuroscience research",
     "category": "Neuroscience"
   },
   {
@@ -1800,11 +2124,92 @@
     "category": "Neuroscience"
   },
   {
+    "username": "OpenNeuroOrg",
+    "id": 30672233,
+    "link": "https://github.com/OpenNeuroOrg",
+    "type": "Organization",
+    "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
     "username": "predictive-clinical-neuroscience",
     "id": 52449528,
     "link": "https://github.com/predictive-clinical-neuroscience",
     "type": "Organization",
     "name": "",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "psychopy",
+    "id": 381042,
+    "link": "https://github.com/psychopy",
+    "type": "Organization",
+    "name": "PsychoPy",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "Psychtoolbox-3",
+    "id": 1783322,
+    "link": "https://github.com/Psychtoolbox-3",
+    "type": "Organization",
+    "name": "Psychtoolbox",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "PyMVPA",
+    "id": 341117,
+    "link": "https://github.com/PyMVPA",
+    "type": "Organization",
+    "name": "PyMVPA",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "rordenlab",
+    "id": 22748159,
+    "link": "https://github.com/rordenlab",
+    "type": "Organization",
+    "name": "Chris Rorden's Lab",
+    "description": "Tools for Medical Imaging",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "sccn",
+    "id": 3052323,
+    "link": "https://github.com/sccn",
+    "type": "Organization",
+    "name": "Swartz Center for Computational Neuroscience",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "SpiNNakerManchester",
+    "id": 7584947,
+    "link": "https://github.com/SpiNNakerManchester",
+    "type": "Organization",
+    "name": "SpiNNaker - University of Manchester",
+    "description": "Software for the SpiNNaker Million Core Neuromorphic Machine.  Part of the Human Brain Project and EBRAINS",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "ucdavis",
+    "id": 573450,
+    "link": "https://github.com/ucdavis",
+    "type": "Organization",
+    "name": "UC Davis",
+    "description": "",
+    "category": "Neuroscience"
+  },
+  {
+    "username": "Washington-University",
+    "id": 1493901,
+    "link": "https://github.com/Washington-University",
+    "type": "Organization",
+    "name": "WUSM Human Connectome Project",
     "description": "",
     "category": "Neuroscience"
   },
@@ -2049,6 +2454,15 @@
     "type": "Organization",
     "name": "Obsidian",
     "description": "The free and flexible app for your private thoughts.",
+    "category": "Productivity"
+  },
+  {
+    "username": "syncthing",
+    "id": 7628018,
+    "link": "https://github.com/syncthing",
+    "type": "Organization",
+    "name": "The Syncthing Project",
+    "description": "",
     "category": "Productivity"
   },
   {
@@ -2511,6 +2925,15 @@
     "category": "AI/ML"
   },
   {
+    "username": "karpathy",
+    "id": 241138,
+    "link": "https://github.com/karpathy",
+    "type": "User",
+    "name": "Andrej",
+    "description": "I like to train Deep Neural Nets on large datasets.",
+    "category": "AI/ML"
+  },
+  {
     "username": "bellard",
     "id": 6490144,
     "link": "https://github.com/bellard",
@@ -2529,15 +2952,6 @@
     "category": "Dev Tools"
   },
   {
-    "username": "tailwindtoolbox",
-    "id": 43570497,
-    "link": "https://github.com/tailwindtoolbox",
-    "type": "User",
-    "name": "Tailwind Toolbox",
-    "description": "Free HTML Starter Templates and Components for Tailwind CSS",
-    "category": "Frontend"
-  },
-  {
     "username": "pewdiepie-archdaemon",
     "id": 229018391,
     "link": "https://github.com/pewdiepie-archdaemon",
@@ -2545,6 +2959,15 @@
     "name": "PewDiePie",
     "description": "Tinkering sminkering blinkering",
     "category": "Gaming"
+  },
+  {
+    "username": "mrdoob",
+    "id": 97088,
+    "link": "https://github.com/mrdoob",
+    "type": "User",
+    "name": "",
+    "description": "",
+    "category": "Graphics"
   },
   {
     "username": "Nothing-Developer-Programme",
@@ -2644,24 +3067,6 @@
     "name": "Tung Nguyen",
     "description": "PhD student",
     "category": "Other"
-  },
-  {
-    "username": "karpathy",
-    "id": 241138,
-    "link": "https://github.com/karpathy",
-    "type": "User",
-    "name": "Andrej",
-    "description": "I like to train Deep Neural Nets on large datasets.",
-    "category": "AI/ML"
-  },
-  {
-    "username": "mrdoob",
-    "id": 97088,
-    "link": "https://github.com/mrdoob",
-    "type": "User",
-    "name": "",
-    "description": "",
-    "category": "Graphics"
   },
   {
     "username": "smathot",

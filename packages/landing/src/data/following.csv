@@ -1,7 +1,4 @@
 username,id,name,description,link,type,category
-home-assistant,13844975,Home Assistant,Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.,https://github.com/home-assistant,Organization,Hardware
-substackinc,53023767,Substack,,https://github.com/substackinc,Organization,Media
-syncthing,7628018,The Syncthing Project,,https://github.com/syncthing,Organization,Productivity
 anthropics,76263028,Anthropic,,https://github.com/anthropics,Organization,AI Models
 deepseek-ai,148330874,DeepSeek,,https://github.com/deepseek-ai,Organization,AI Models
 google-gemini,161781182,google-gemini,Get started building with the Gemini API,https://github.com/google-gemini,Organization,AI Models
@@ -19,6 +16,7 @@ langchain-ai,126733545,LangChain,,https://github.com/langchain-ai,Organization,A
 manaflow-ai,171392238,,,https://github.com/manaflow-ai,Organization,AI/ML
 naptha,7720173,Project Naptha,"highlight, copy, search, edit and translate text in any image",https://github.com/naptha,Organization,AI/ML
 ollama,151674099,Ollama,,https://github.com/ollama,Organization,AI/ML
+opencv,5009934,OpenCV,,https://github.com/opencv,Organization,AI/ML
 pytorch,21003710,,,https://github.com/pytorch,Organization,AI/ML
 scikit-learn,365630,scikit-learn,Repositories related to the scikit-learn Python machine learning library.,https://github.com/scikit-learn,Organization,AI/ML
 tensorflow,15658638,,,https://github.com/tensorflow,Organization,AI/ML
@@ -155,6 +153,7 @@ pmndrs,45790596,Poimandres,Open source developer collective,https://github.com/p
 storytold,76897702,ArtCraft,"Open Source Tools and Models for Makers, Builders, and Creatives",https://github.com/storytold,Organization,Graphics
 arduino,379109,Arduino,"This org contains the official Arduino tools (IDE, CLI...), documentation and cores. See @arduino-libraries for the official libraries.",https://github.com/arduino,Organization,Hardware
 FrameworkComputer,58124942,Framework,Remaking consumer electronics to respect people and the planet,https://github.com/FrameworkComputer,Organization,Hardware
+home-assistant,13844975,Home Assistant,Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.,https://github.com/home-assistant,Organization,Hardware
 NVIDIA,1728152,NVIDIA Corporation,,https://github.com/NVIDIA,Organization,Hardware
 raspberrypi,1294177,Raspberry Pi,,https://github.com/raspberrypi,Organization,Hardware
 spring-projects,317776,Spring,Spring Projects,https://github.com/spring-projects,Organization,Java
@@ -179,6 +178,7 @@ FFmpeg,729418,,,https://github.com/FFmpeg,Organization,Media
 Netflix,913567,"Netflix, Inc.",Netflix Open Source Platform,https://github.com/Netflix,Organization,Media
 nytimes,221409,The New York Times,,https://github.com/nytimes,Organization,Media
 spotify,251374,Spotify,,https://github.com/spotify,Organization,Media
+substackinc,53023767,Substack,,https://github.com/substackinc,Organization,Media
 yt-dlp,79589310,yt-dlp,,https://github.com/yt-dlp,Organization,Media
 android,32689599,Android,,https://github.com/android,Organization,Mobile
 expo,12504344,Expo,Expo is agentic mobile infrastructure for the autonomous app development lifecycle,https://github.com/expo,Organization,Mobile
@@ -191,15 +191,60 @@ curl,16928085,curl,groks those URLs,https://github.com/curl,Organization,Network
 nginx,1412239,nginx,Home of NGINX and related open source projects,https://github.com/nginx,Organization,Networking
 tailscale,48932923,Tailscale,"Tailscale is a WireGuard-based app that makes secure, private networks easy for teams of any scale.",https://github.com/tailscale,Organization,Networking
 websockets,10721323,WebSockets,,https://github.com/websockets,Organization,Networking
+AllenInstitute,1848392,Allen Institute,Please visit http://alleninstitute.github.io/ for more information.,https://github.com/AllenInstitute,Organization,Neuroscience
+ANTsX,31454717,Advanced Normalization Tools Ecosystem,Ecosystem supporting multi-modality biomedical image analysis across programming languages.,https://github.com/ANTsX,Organization,Neuroscience
+bids-standard,43044189,Brain Imaging Data Structure,,https://github.com/bids-standard,Organization,Neuroscience
 BlackrockNeurotech,10643614,Blackrock Neurotech,Empowering Ephys,https://github.com/BlackrockNeurotech,Organization,Neuroscience
+BlueBrain,1479142,The Blue Brain Project,Open Source Software produced and used by the Blue Brain Project,https://github.com/BlueBrain,Organization,Neuroscience
+brain-score,46542927,,,https://github.com/brain-score,Organization,Neuroscience
 brainflow-dev,64225972,brainflow-dev,How Biosensors Work,https://github.com/brainflow-dev,Organization,Neuroscience
+brainhackorg,14871497,Brainhack,,https://github.com/brainhackorg,Organization,Neuroscience
+brainstorm-tools,23038683,Brainstorm,,https://github.com/brainstorm-tools,Organization,Neuroscience
+brian-team,2292949,Brian simulator,,https://github.com/brian-team,Organization,Neuroscience
+compcogneuro,39280861,Computational Cognitive Neuroscience,"A complete introduction to Computational Cognitive Neuroscience, where computer models of the brain are used to understand cognitive functions",https://github.com/compcogneuro,Organization,Neuroscience
+computational-neuroscience,30141179,,,https://github.com/computational-neuroscience,Organization,Neuroscience
+cortex-lab,15247073,The Cortical Processing Laboratory at UCL,,https://github.com/cortex-lab,Organization,Neuroscience
+dandi,53260526,DANDI: Distributed Archives for Neurophysiology Data Integration,,https://github.com/dandi,Organization,Neuroscience
+DeepLabCut,59848143,DeepLabCut,"DeepLabCut, a software package for animal pose estimation. Created by the A. and M.W. Mathis Labs",https://github.com/DeepLabCut,Organization,Neuroscience
+dipy,54646300,DIPY,Scientific computing software and community-driven medical imaging organization,https://github.com/dipy,Organization,Neuroscience
 Emotiv,5606723,EMOTIV,EMOTIV is a bioinformatics company advancing understanding of the human brain using electroencephalography (EEG).,https://github.com/Emotiv,Organization,Neuroscience
+expyriment,4905168,Expyriment,,https://github.com/expyriment,Organization,Neuroscience
+fieldtrip,3338500,FieldTrip toolbox,,https://github.com/fieldtrip,Organization,Neuroscience
+flatironinstitute,32853892,Flatiron Institute,@SimonsFoundation,https://github.com/flatironinstitute,Organization,Neuroscience
+freesurfer,6330653,FreeSurfer,Massachusetts General Hospital  /  Harvard Medical School,https://github.com/freesurfer,Organization,Neuroscience
+LINCellularNeuroscience,63448708,Department of Cellular Neuroscience @ LIN Magdeburg,,https://github.com/LINCellularNeuroscience,Organization,Neuroscience
+LorenFrankLab,40640751,Loren Frank Lab at UCSF,,https://github.com/LorenFrankLab,Organization,Neuroscience
+MIC-DKFZ,31731892,MIC-DKFZ,"Division of Medical Image Computing, German Cancer Research Center (DKFZ)",https://github.com/MIC-DKFZ,Organization,Neuroscience
+mne-tools,583875,MNE tools for MEG and EEG data analysis,,https://github.com/mne-tools,Organization,Neuroscience
+nengo,9197486,Nengo,,https://github.com/nengo,Organization,Neuroscience
+nest,2377019,Neural Simulation Technology Initiative,,https://github.com/nest,Organization,Neuroscience
+NeuralEnsemble,1540309,,,https://github.com/NeuralEnsemble,Organization,Neuroscience
+neuro-galaxy,138614078,Neuro Galaxy,Foundation models for neural data,https://github.com/neuro-galaxy,Organization,Neuroscience
+NeurodataWithoutBorders,12140348,Neurodata Without Borders,,https://github.com/NeurodataWithoutBorders,Organization,Neuroscience
+neurogym,68933631,,,https://github.com/neurogym,Organization,Neuroscience
+neurohackademy,35846014,NeuroHackademy,,https://github.com/neurohackademy,Organization,Neuroscience
+neurolib-dev,59960138,neurolib,A Python simulation framework for whole-brain neural mass modeling,https://github.com/neurolib-dev,Organization,Neuroscience
 NeuromatchAcademy,63739421,Neuromatch Academy,,https://github.com/NeuromatchAcademy,Organization,Neuroscience
+neuronsimulator,38567601,The NEURON Simulator,,https://github.com/neuronsimulator,Organization,Neuroscience
+neurostuff,26907030,The NeuroStore Ecosystem,Tools for neuroimaging meta-analysis,https://github.com/neurostuff,Organization,Neuroscience
 NeuroTechX,13461990,NeuroTechX,a volunteer-led organization that represents the largest global community of neurotechnology innovators,https://github.com/NeuroTechX,Organization,Neuroscience
+nilearn,4646912,,,https://github.com/nilearn,Organization,Neuroscience
+nipreps,48300745,NeuroImaging PREProcessing toolS,,https://github.com/nipreps,Organization,Neuroscience
+nipy,233707,NIPY developers,,https://github.com/nipy,Organization,Neuroscience
+open-ephys,1407038,Open Ephys,We develop and distribute open-source tools for neuroscience research,https://github.com/open-ephys,Organization,Neuroscience
 OpenBCI,6003329,OpenBCI,Open Source Brain-Computer Interfacing,https://github.com/OpenBCI,Organization,Neuroscience
 openbci-archive,51222407,OpenBCI Archive,Archive of OpenBCI repositories no longer in active development,https://github.com/openbci-archive,Organization,Neuroscience
 OpenNeuroDatasets,38055184,,,https://github.com/OpenNeuroDatasets,Organization,Neuroscience
+OpenNeuroOrg,30672233,,,https://github.com/OpenNeuroOrg,Organization,Neuroscience
 predictive-clinical-neuroscience,52449528,,,https://github.com/predictive-clinical-neuroscience,Organization,Neuroscience
+psychopy,381042,PsychoPy,,https://github.com/psychopy,Organization,Neuroscience
+Psychtoolbox-3,1783322,Psychtoolbox,,https://github.com/Psychtoolbox-3,Organization,Neuroscience
+PyMVPA,341117,PyMVPA,,https://github.com/PyMVPA,Organization,Neuroscience
+rordenlab,22748159,Chris Rorden's Lab,Tools for Medical Imaging,https://github.com/rordenlab,Organization,Neuroscience
+sccn,3052323,Swartz Center for Computational Neuroscience,,https://github.com/sccn,Organization,Neuroscience
+SpiNNakerManchester,7584947,SpiNNaker - University of Manchester,Software for the SpiNNaker Million Core Neuromorphic Machine.  Part of the Human Brain Project and EBRAINS,https://github.com/SpiNNakerManchester,Organization,Neuroscience
+ucdavis,573450,UC Davis,,https://github.com/ucdavis,Organization,Neuroscience
+Washington-University,1493901,WUSM Human Connectome Project,,https://github.com/Washington-University,Organization,Neuroscience
 grafana,7195757,Grafana Labs,"Grafana Labs is behind leading open source projects Grafana and Loki, and the creator of the first open & composable observability platform.",https://github.com/grafana,Organization,Observability
 prometheus,3380462,Prometheus,,https://github.com/prometheus,Organization,Observability
 canonical,53057619,Canonical,,https://github.com/canonical,Organization,Open Source
@@ -227,6 +272,7 @@ torproject,4099049,Tor Project — Unofficial repositories,Anonymity Online | Ci
 bigskysoftware,48798027,Big Sky Software,We find hot new trends in the industry & then build the opposite of that,https://github.com/bigskysoftware,Organization,Productivity
 googleworkspace,3708359,Google Workspace,Developer samples for Google Workspace APIs ,https://github.com/googleworkspace,Organization,Productivity
 obsidianmd,65011256,Obsidian,The free and flexible app for your private thoughts.,https://github.com/obsidianmd,Organization,Productivity
+syncthing,7628018,The Syncthing Project,,https://github.com/syncthing,Organization,Productivity
 warpdotdev,71840468,Warp,,https://github.com/warpdotdev,Organization,Productivity
 astral-sh,115962839,Astral,"High-performance developer tools for the Python ecosystem, from @OpenAI.",https://github.com/astral-sh,Organization,Python
 psf,50630501,Python Software Foundation,"Official repositories for the Python Software Foundation, the nonprofit steward of Python—supporting the language, community, infrastructure, grants, and PyCon ",https://github.com/psf,Organization,Python
@@ -278,10 +324,11 @@ mui,33663932,MUI,"MUI is the organization behind popular open-source projects li
 shadcn-ui,139895814,,The Foundation for your Design System,https://github.com/shadcn-ui,Organization,UI Components
 styled-components,20658825,styled-components,"Fast, expressive styling for React. Server components, client components, streaming SSR, React Native—one API.",https://github.com/styled-components,Organization,UI Components
 andrewyng,3710007,Andrew Ng,,https://github.com/andrewyng,User,AI/ML
+karpathy,241138,Andrej,I like to train Deep Neural Nets on large datasets.,https://github.com/karpathy,User,AI/ML
 bellard,6490144,,,https://github.com/bellard,User,Dev Tools
 ThePrimeagen,4458174,ThePrimeagen,,https://github.com/ThePrimeagen,User,Dev Tools
-tailwindtoolbox,43570497,Tailwind Toolbox,Free HTML Starter Templates and Components for Tailwind CSS,https://github.com/tailwindtoolbox,User,Frontend
 pewdiepie-archdaemon,229018391,PewDiePie,Tinkering sminkering blinkering,https://github.com/pewdiepie-archdaemon,User,Gaming
+mrdoob,97088,,,https://github.com/mrdoob,User,Graphics
 Nothing-Developer-Programme,158436130,,,https://github.com/Nothing-Developer-Programme,User,Mobile
 CharFraza,61728977,Charlotte Fraza,"Charlotte Fraza
 
@@ -298,8 +345,6 @@ olsonac,62860600,Dr Andrew Olson,"Associate professor in Psychology, University 
 neuropsychology, psychology of language, statistical modelling of cognition",https://github.com/olsonac,User,Other
 sabrina-aip,93457861,,,https://github.com/sabrina-aip,User,Other
 tungnguyenkstnk58,68898772,Tung Nguyen,PhD student,https://github.com/tungnguyenkstnk58,User,Other
-karpathy,241138,Andrej,I like to train Deep Neural Nets on large datasets.,https://github.com/karpathy,User,AI/ML
-mrdoob,97088,,,https://github.com/mrdoob,User,Graphics
 smathot,594936,Sebastiaan Mathot,,https://github.com/smathot,User,Python
 torvalds,1024025,Linus Torvalds,,https://github.com/torvalds,User,Tech
 t3dotgg,6751787,Theo Browne,"I'm just here for the vibes, man",https://github.com/t3dotgg,User,TypeScript
