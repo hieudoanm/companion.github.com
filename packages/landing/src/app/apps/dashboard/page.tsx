@@ -1,10 +1,12 @@
 'use client';
 
 import { type FC, useEffect, useState } from 'react';
+import { LuRefreshCw } from 'react-icons/lu';
 import CiBadge from '@/components/CiBadge';
 import DashboardTabs from '@/components/DashboardTabs';
 import GitHubGate from '@/components/GitHubGate';
 import {
+  clearGithubCache,
   clearToken,
   checkStateOf,
   ghGraphqlCached,
@@ -42,12 +44,12 @@ const ReposSkeleton: FC = () => (
       <thead>
         <tr>
           <th>Repository</th>
-          <th>Visibility</th>
           <th>Site</th>
           <th className="text-right">★</th>
           <th className="text-right">Forks</th>
           <th className="text-right">Issues</th>
           <th className="text-right">PRs</th>
+          <th>Visibility</th>
           <th>CI</th>
         </tr>
       </thead>
@@ -88,6 +90,8 @@ const ReposSkeleton: FC = () => (
 const DashboardPage: FC = () => {
   const [repos, setRepos] = useState<RepoNode[] | null>(null);
   const [error, setError] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -105,15 +109,27 @@ const DashboardPage: FC = () => {
               a.nameWithOwner.localeCompare(b.nameWithOwner)
           );
           setRepos(nodes);
+          setRefreshing(false);
         }
       })
       .catch((e) => {
-        if (!cancelled) setError(String(e instanceof Error ? e.message : e));
+        if (!cancelled) {
+          setError(String(e instanceof Error ? e.message : e));
+          setRefreshing(false);
+        }
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshKey]);
+
+  const refresh = () => {
+    clearGithubCache();
+    setRepos(null);
+    setError('');
+    setRefreshing(true);
+    setRefreshKey((k) => k + 1);
+  };
 
   return (
     <GitHubGate>
@@ -122,6 +138,15 @@ const DashboardPage: FC = () => {
           <h1 className="text-xl font-semibold">Dashboard</h1>
           <div className="flex items-center gap-2">
             <DashboardTabs />
+            <button
+              className="btn btn-ghost btn-square btn-xs"
+              onClick={refresh}
+              title="Refresh"
+              aria-label="Refresh">
+              <LuRefreshCw
+                className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`}
+              />
+            </button>
             <button
               className="btn btn-ghost btn-xs"
               onClick={() => {
@@ -143,12 +168,12 @@ const DashboardPage: FC = () => {
               <thead>
                 <tr>
                   <th>Repository</th>
-                  <th>Visibility</th>
                   <th>Site</th>
                   <th className="text-right">★</th>
                   <th className="text-right">Forks</th>
                   <th className="text-right">Issues</th>
                   <th className="text-right">PRs</th>
+                  <th>Visibility</th>
                   <th>CI</th>
                 </tr>
               </thead>
@@ -187,6 +212,16 @@ const DashboardPage: FC = () => {
                         <span className="text-base-content/30">—</span>
                       )}
                     </td>
+                    <td className="text-right tabular-nums">
+                      {r.stargazerCount}
+                    </td>
+                    <td className="text-right tabular-nums">{r.forkCount}</td>
+                    <td className="text-right tabular-nums">
+                      {r.issues.totalCount}
+                    </td>
+                    <td className="text-right tabular-nums">
+                      {r.pullRequests.totalCount}
+                    </td>
                     <td>
                       <span
                         className={`badge badge-xs ${
@@ -199,16 +234,6 @@ const DashboardPage: FC = () => {
                         }>
                         {r.isPrivate ? 'Private' : 'Public'}
                       </span>
-                    </td>
-                    <td className="text-right tabular-nums">
-                      {r.stargazerCount}
-                    </td>
-                    <td className="text-right tabular-nums">{r.forkCount}</td>
-                    <td className="text-right tabular-nums">
-                      {r.issues.totalCount}
-                    </td>
-                    <td className="text-right tabular-nums">
-                      {r.pullRequests.totalCount}
                     </td>
                     <td>
                       <CiBadge state={checkStateOf(r)} />

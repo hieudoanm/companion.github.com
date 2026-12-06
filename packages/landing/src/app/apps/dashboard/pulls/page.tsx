@@ -72,6 +72,7 @@ const PullsPage: FC = () => {
   const [totalCount, setTotalCount] = useState(0);
   const [endCursor, setEndCursor] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const cursor = cursors[page] ?? null;
 
   useEffect(() => {
@@ -92,6 +93,7 @@ const PullsPage: FC = () => {
           );
           setHasNext(res.data?.search.pageInfo.hasNextPage ?? false);
           setEndCursor(res.data?.search.pageInfo.endCursor ?? null);
+          setRefreshing(false);
           const login = res.data?.viewer.login;
           if (login) {
             ghRest<{ total_count: number }>(
@@ -105,7 +107,10 @@ const PullsPage: FC = () => {
         }
       })
       .catch((e) => {
-        if (!cancelled) setError(String(e instanceof Error ? e.message : e));
+        if (!cancelled) {
+          setError(String(e instanceof Error ? e.message : e));
+          setRefreshing(false);
+        }
       });
     return () => {
       cancelled = true;
@@ -116,6 +121,8 @@ const PullsPage: FC = () => {
     clearGithubCache();
     setCursors([null]);
     setPage(0);
+    setError('');
+    setRefreshing(true);
     setRefreshKey((k) => k + 1);
   };
 
@@ -169,7 +176,9 @@ const PullsPage: FC = () => {
               onClick={refresh}
               title="Refresh"
               aria-label="Refresh">
-              <LuRefreshCw className="h-4 w-4" />
+              <LuRefreshCw
+                className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`}
+              />
             </button>
             <button
               className="btn btn-ghost btn-xs"

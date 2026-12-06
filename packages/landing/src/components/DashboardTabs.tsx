@@ -7,6 +7,7 @@ import type { FC } from 'react';
 const TABS = [
   { href: '/apps/dashboard', label: 'Repositories' },
   { href: '/apps/dashboard/pulls', label: 'Pull requests' },
+  { href: '/apps/dashboard/actions', label: 'Actions' },
 ];
 
 const DashboardTabs: FC = () => {
