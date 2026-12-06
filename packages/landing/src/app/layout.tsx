@@ -40,8 +40,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/companion.github.com/'),
   title: {
-    default: 'companion.github.com — GitHub Companion',
-    template: '%s — companion.github.com',
+    default: 'GitHub Companion',
+    template: '%s — GitHub Companion',
   },
   description: DESCRIPTION,
   keywords: [
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
   category: 'personal',
   openGraph: {
-    siteName: 'companion.github.com',
+    siteName: 'GitHub Companion',
     type: 'website',
-    title: 'companion.github.com — GitHub Companion',
+    title: 'GitHub Companion',
     description: DESCRIPTION,
     url: 'https://hieudoanm.github.io/companion.github.com/',
     images: ['/og.png'],
@@ -76,7 +76,7 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'companion.github.com',
+      name: 'GitHub Companion',
       url: 'https://hieudoanm.github.io/companion.github.com/',
       description: DESCRIPTION,
     },
@@ -110,7 +110,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="companion.github.com"
+        name="GitHub Companion"
         logoSrc={LOGO}
         links={NAV_LINKS}
         groups={NAV_GROUPS}
@@ -118,7 +118,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
       />
       {children}
       <Footer
-        name="companion.github.com"
+        name="GitHub Companion"
         tagline="GitHub Companion · MIT licensed"
         githubUrl={GITHUB}
       />

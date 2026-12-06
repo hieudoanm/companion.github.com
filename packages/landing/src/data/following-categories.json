@@ -1,347 +1,1382 @@
 {
-  "Shopify": "E-commerce",
-  "github": "Dev Tools",
-  "git": "Dev Tools",
-  "apache": "Foundation",
-  "twitter": "Social",
-  "meta": "Tech",
-  "jenkinsci": "DevOps",
-  "v8": "Dev Tools",
-  "mozilla": "Open Source",
-  "angular": "Frontend",
-  "qt": "Framework",
-  "atlassian": "Dev Tools",
-  "etsy": "E-commerce",
-  "neo4j": "Database",
-  "nytimes": "Media",
-  "spotify": "Media",
-  "scipy": "Data Science",
-  "spring-projects": "Java",
-  "scikit-learn": "AI/ML",
-  "gorilla": "Backend",
-  "instructure": "EdTech",
-  "SonarSource": "Lint & Format",
-  "ChessCom": "Gaming",
-  "pypa": "Python",
-  "airbnb": "Tech",
-  "signalapp": "Privacy",
-  "hashicorp": "DevOps",
-  "ckeditor": "Editor",
-  "bbc": "Media",
-  "duolingo": "EdTech",
-  "Netflix": "Media",
-  "rethinkdb": "Database",
-  "pydata": "Data Science",
-  "firebase": "Cloud",
-  "google": "Tech",
-  "Homebrew": "Package Manager",
-  "redis": "Database",
-  "NVIDIA": "Hardware",
-  "GoogleChrome": "Browser",
-  "coinbase": "Crypto",
-  "alibaba": "Tech",
-  "aws": "Cloud",
-  "servo": "Browser Engine",
-  "labstack": "Backend",
-  "GoogleCloudPlatform": "Cloud",
-  "auth0": "Security",
-  "ionic-team": "Mobile",
-  "awslabs": "Cloud",
-  "googleworkspace": "Productivity",
-  "beego": "Backend",
-  "golang": "Language",
-  "HackerNews": "Community",
-  "BabylonJS": "Graphics",
-  "docker": "DevOps",
-  "Emotiv": "Neuroscience",
-  "expressjs": "Backend",
-  "OpenBCI": "Neuroscience",
-  "eslint": "Lint & Format",
-  "vuejs": "Frontend",
-  "microsoft": "Tech",
-  "ethereum": "Crypto",
-  "godotengine": "Game Engine",
-  "reactjs": "Frontend",
-  "revel": "Backend",
-  "TypeStrong": "TypeScript",
-  "elastic": "Database",
-  "quilljs": "Editor",
-  "primer": "Design System",
-  "swiss": "Other",
-  "grafana": "Observability",
-  "jupyter": "Data Science",
-  "naptha": "AI/ML",
-  "grpc": "Dev Tools",
-  "gin-gonic": "Backend",
-  "official-stockfish": "Chess",
-  "codemirror": "Editor",
-  "cypress-io": "Testing",
-  "aws-samples": "Cloud",
-  "winstonjs": "Logging",
-  "freeCodeCamp": "EdTech",
-  "nodejs": "Runtime",
-  "postmanlabs": "Dev Tools",
-  "socketio": "Realtime",
-  "apple": "Tech",
-  "BlackrockNeurotech": "Neuroscience",
-  "websockets": "Networking",
-  "ChromeDevTools": "Dev Tools",
-  "ubports": "Mobile",
-  "bazelbuild": "Build",
-  "MetaMask": "Crypto",
-  "ant-design": "Design System",
-  "expo": "Mobile",
-  "graphql": "API",
-  "electron": "Desktop",
-  "NeuroTechX": "Neuroscience",
-  "kubernetes": "DevOps",
-  "recharts": "Frontend",
-  "serverless": "Cloud",
-  "adonisjs": "Backend",
-  "hasura": "Backend Infra",
-  "spm": "Other",
-  "graphql-go": "API",
-  "openai": "AI Models",
-  "vercel": "Cloud",
-  "tensorflow": "AI/ML",
-  "remarkjs": "Markdown",
-  "lichess-org": "Chess",
-  "apollographql": "API",
-  "tree-sitter": "Parser",
-  "prisma": "Database",
-  "stanfordmlgroup": "AI Research",
-  "grpc-ecosystem": "Dev Tools",
-  "PokeAPI": "Data",
-  "styled-components": "UI Components",
-  "pytorch": "AI/ML",
-  "pnpm": "Package Manager",
-  "yarnpkg": "Package Manager",
-  "mozilla-mobile": "Mobile",
-  "superfly": "Cloud",
-  "keepassxreboot": "Security",
-  "jamovi": "Data Science",
-  "storybookjs": "Frontend",
-  "pinojs": "Logging",
-  "sveltejs": "Frontend",
-  "nrwl": "Build",
-  "BrainJS": "AI/ML",
-  "huggingface": "AI/ML",
-  "nestjs": "Backend",
-  "stackblitz": "Dev Tools",
-  "ag-grid": "UI Components",
-  "hashgraph": "Crypto",
-  "Redocly": "API",
-  "jest-community": "Testing",
-  "android": "Mobile",
-  "bestofjs": "Community",
-  "mui": "UI Components",
-  "hadolint": "Lint & Format",
-  "uswds": "Design System",
-  "solana-labs": "Crypto",
-  "OpenNeuroDatasets": "Neuroscience",
-  "wailsapp": "Desktop",
-  "LeelaChessZero": "Chess",
-  "docsifyjs": "Docs",
-  "Snapchat": "Social",
-  "denoland": "Runtime",
-  "actions": "DevOps",
-  "pmndrs": "Graphics",
-  "fireship-io": "EdTech",
-  "leela-zero": "Chess",
-  "workos": "Security",
-  "bigskysoftware": "Productivity",
-  "psf": "Python",
-  "openbci-archive": "Neuroscience",
-  "predictive-clinical-neuroscience": "Neuroscience",
-  "VinAIResearch": "AI Research",
-  "chakra-ui": "UI Components",
-  "supabase": "Backend Infra",
-  "FrameworkComputer": "Hardware",
-  "cli": "Other",
-  "simplex-chat": "Privacy",
-  "NeuromatchAcademy": "Neuroscience",
-  "brainflow-dev": "Neuroscience",
-  "dprint": "Lint & Format",
-  "obsidianmd": "Productivity",
-  "buildspace": "EdTech",
-  "anomalyco": "Other",
-  "tailwindlabs": "Design System",
-  "warpdotdev": "Productivity",
-  "TanStack": "TypeScript",
-  "anthropics": "AI Models",
-  "neondatabase": "Database",
-  "trpc": "API",
-  "phantom-labs": "Crypto",
-  "solidjs": "Frontend",
-  "metaplex-foundation": "Crypto",
-  "heroui-inc": "UI Components",
-  "pingdotgg": "Community",
-  "eslint-community": "Lint & Format",
-  "honojs": "Backend",
-  "pocketbase": "Backend Infra",
-  "t3-oss": "TypeScript",
-  "drizzle-team": "Database",
-  "vercel-labs": "Cloud",
-  "oven-sh": "Runtime",
-  "pydantic": "Python",
-  "astral-sh": "Python",
-  "Mozilla-Ocho": "Open Source",
-  "langchain-ai": "AI/ML",
-  "MoonshotAI": "AI Models",
-  "shadcn-ui": "UI Components",
-  "biomejs": "Lint & Format",
-  "QwenLM": "AI Models",
-  "opentofu": "DevOps",
-  "hypermodeinc": "Backend Infra",
-  "deepseek-ai": "AI Models",
-  "mozilla-firefox": "Browser",
-  "ollama": "AI/ML",
-  "openbao": "Security",
-  "meta-llama": "AI Models",
-  "google-gemini": "AI Models",
-  "valkey-io": "Database",
-  "zen-browser": "Browser",
-  "manaflow-ai": "AI/ML",
-  "material-extensions": "Design System",
-  "toolbeam": "Other",
-  "lynx-family": "Browser",
-  "grobidOrg": "Data Science",
-  "occupysaas": "Other",
-  "bitwarden": "Security",
-  "open-cogsci": "Open Source",
-  "a-u-k": "Other",
-  "andrewyng": "AI/ML",
-  "bellard": "Dev Tools",
-  "CharFraza": "Neuroscience",
-  "elebumm": "Other",
-  "htx-studio": "Other",
-  "marclou": "Other",
-  "Nothing-Developer-Programme": "Mobile",
-  "nvd916": "Other",
-  "olsonac": "Other",
-  "pewdiepie-archdaemon": "Gaming",
-  "QN-lab": "Neuroscience",
-  "sabrina-aip": "Other",
-  "smathot": "Python",
-  "t3dotgg": "TypeScript",
-  "tannerlinsley": "TypeScript",
-  "ThePrimeagen": "Dev Tools",
-  "torvalds": "Tech",
-  "tungnguyenkstnk58": "Other",
-  "brave": "Browser",
-  "facebookresearch": "AI Research",
-  "google-deepmind": "AI Research",
-  "LadybirdBrowser": "Browser",
-  "tailscale": "Networking",
-  "tauri-apps": "Desktop",
-  "vitejs": "Build",
-  "rust-lang": "Language",
-  "ziglang": "Language",
-  "swiftlang": "Language",
-  "dart-lang": "Language",
-  "zed-industries": "Editor",
-  "commonmark": "Markdown",
-  "GitbookIO": "Docs",
-  "prettier": "Lint & Format",
-  "pytest-dev": "Testing",
-  "testing-library": "Testing",
-  "vitest-dev": "Testing",
-  "twbs": "Design System",
-  "carbon-design-system": "Design System",
-  "figma": "Design System",
-  "WebAssembly": "Runtime",
-  "rabbitmq": "Realtime",
-  "curl": "Networking",
-  "nginx": "Networking",
-  "cloudflare": "Networking",
-  "torproject": "Privacy",
-  "duckduckgo": "Privacy",
-  "pi-hole": "Privacy",
-  "letsencrypt": "Security",
-  "cockroachdb": "SQL",
-  "planetscale": "SQL",
-  "tursodatabase": "SQL",
-  "flutter": "Mobile",
-  "EpicGames": "Game Engine",
-  "blender": "Graphics",
-  "FFmpeg": "Media",
-  "yt-dlp": "Media",
-  "bluesky-social": "Social",
-  "mastodon": "Social",
-  "numpy": "Data Science",
-  "pandas-dev": "Data Science",
-  "databricks": "Data Science",
-  "canonical": "Open Source",
-  "Debian": "Open Source",
-  "GNOME": "Open Source",
-  "KDE": "Open Source",
-  "linuxfoundation": "Foundation",
-  "Khan": "EdTech",
-  "moodle": "EdTech",
-  "wikimedia": "EdTech",
-  "arduino": "Hardware",
-  "raspberrypi": "Hardware",
-  "amd": "Tech",
-  "IBM": "Tech",
-  "stripe": "Tech",
-  "cocos": "Game Engine",
-  "meilisearch": "Backend Infra",
-  "prometheus": "Observability",
-  "qdrant": "Database",
-  "rustwasm": "Runtime",
-  "storytold": "Graphics",
-  "tokio-rs": "Runtime",
-  "typescript-eslint": "TypeScript",
-  "typesense": "Backend Infra",
-  "home-assistant": "Hardware",
-  "substackinc": "Media",
-  "syncthing": "Productivity",
-  "karpathy": "AI/ML",
-  "mrdoob": "Graphics",
-  "opencv": "AI/ML",
-  "BlueBrain": "Neuroscience",
-  "AllenInstitute": "Neuroscience",
-  "brain-score": "Neuroscience",
-  "neurogym": "Neuroscience",
-  "nipy": "Neuroscience",
-  "neurostuff": "Neuroscience",
-  "computational-neuroscience": "Neuroscience",
-  "Psychtoolbox-3": "Neuroscience",
-  "OpenNeuroOrg": "Neuroscience",
-  "neuronsimulator": "Neuroscience",
-  "fieldtrip": "Neuroscience",
-  "brainstorm-tools": "Neuroscience",
-  "DeepLabCut": "Neuroscience",
-  "sccn": "Neuroscience",
-  "PyMVPA": "Neuroscience",
-  "neurohackademy": "Neuroscience",
-  "ANTsX": "Neuroscience",
-  "LorenFrankLab": "Neuroscience",
-  "flatironinstitute": "Neuroscience",
-  "mne-tools": "Neuroscience",
-  "compcogneuro": "Neuroscience",
-  "psychopy": "Neuroscience",
-  "open-ephys": "Neuroscience",
-  "brian-team": "Neuroscience",
-  "MIC-DKFZ": "Neuroscience",
-  "rordenlab": "Neuroscience",
-  "nipreps": "Neuroscience",
-  "cortex-lab": "Neuroscience",
-  "nilearn": "Neuroscience",
-  "ucdavis": "Neuroscience",
-  "dipy": "Neuroscience",
-  "Washington-University": "Neuroscience",
-  "nest": "Neuroscience",
-  "bids-standard": "Neuroscience",
-  "NeurodataWithoutBorders": "Neuroscience",
-  "LINCellularNeuroscience": "Neuroscience",
-  "neuro-galaxy": "Neuroscience",
-  "expyriment": "Neuroscience",
-  "SpiNNakerManchester": "Neuroscience",
-  "dandi": "Neuroscience",
-  "nengo": "Neuroscience",
-  "freesurfer": "Neuroscience",
-  "brainhackorg": "Neuroscience",
-  "NeuralEnsemble": "Neuroscience",
-  "neurolib-dev": "Neuroscience"
+  "twbs": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "nengo": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "vitest-dev": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Testing"
+  },
+  "cli": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "atlassian": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "FFmpeg": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "astral-sh": {
+    "category": "Backend & Data",
+    "subcategory": "Python"
+  },
+  "spring-projects": {
+    "category": "Web & Frontend",
+    "subcategory": "Java"
+  },
+  "planetscale": {
+    "category": "Backend & Data",
+    "subcategory": "SQL"
+  },
+  "ionic-team": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "heroui-inc": {
+    "category": "Web & Frontend",
+    "subcategory": "UI Components"
+  },
+  "mozilla-mobile": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "googleworkspace": {
+    "category": "Media & Creative",
+    "subcategory": "Productivity"
+  },
+  "cypress-io": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Testing"
+  },
+  "ChromeDevTools": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "Washington-University": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "flutter": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "typescript-eslint": {
+    "category": "Web & Frontend",
+    "subcategory": "TypeScript"
+  },
+  "godotengine": {
+    "category": "Media & Creative",
+    "subcategory": "Game Engine"
+  },
+  "mui": {
+    "category": "Web & Frontend",
+    "subcategory": "UI Components"
+  },
+  "honojs": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "open-cogsci": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "t3-oss": {
+    "category": "Web & Frontend",
+    "subcategory": "TypeScript"
+  },
+  "anthropics": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "manaflow-ai": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "ucdavis": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "vercel": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "yt-dlp": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "hasura": {
+    "category": "Backend & Data",
+    "subcategory": "Backend Infra"
+  },
+  "blender": {
+    "category": "Media & Creative",
+    "subcategory": "Graphics"
+  },
+  "cortex-lab": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "mozilla-firefox": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser"
+  },
+  "pingdotgg": {
+    "category": "Education & Community",
+    "subcategory": "Community"
+  },
+  "pandas-dev": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "google-deepmind": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Research"
+  },
+  "tungnguyenkstnk58": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "metaplex-foundation": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "auth0": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Security"
+  },
+  "LorenFrankLab": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "KDE": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "Psychtoolbox-3": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "oven-sh": {
+    "category": "Backend & Data",
+    "subcategory": "Runtime"
+  },
+  "pytorch": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "hashgraph": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "bazelbuild": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Build"
+  },
+  "ethereum": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "facebookresearch": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Research"
+  },
+  "cocos": {
+    "category": "Media & Creative",
+    "subcategory": "Game Engine"
+  },
+  "NeurodataWithoutBorders": {
+    "category": "Neuroscience",
+    "subcategory": "Neurodata"
+  },
+  "hashicorp": {
+    "category": "Infrastructure & Security",
+    "subcategory": "DevOps"
+  },
+  "Shopify": {
+    "category": "Media & Creative",
+    "subcategory": "E-commerce"
+  },
+  "tensorflow": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "cloudflare": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Networking"
+  },
+  "shadcn-ui": {
+    "category": "Web & Frontend",
+    "subcategory": "UI Components"
+  },
+  "t3dotgg": {
+    "category": "Web & Frontend",
+    "subcategory": "TypeScript"
+  },
+  "electron": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Desktop"
+  },
+  "workos": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Security"
+  },
+  "ChessCom": {
+    "category": "Media & Creative",
+    "subcategory": "Gaming"
+  },
+  "solana-labs": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "home-assistant": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Hardware"
+  },
+  "MIC-DKFZ": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "docker": {
+    "category": "Infrastructure & Security",
+    "subcategory": "DevOps"
+  },
+  "awslabs": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "tree-sitter": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Parser"
+  },
+  "socketio": {
+    "category": "Backend & Data",
+    "subcategory": "Realtime"
+  },
+  "bbc": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "compcogneuro": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroeducation"
+  },
+  "sveltejs": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "labstack": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "pewdiepie-archdaemon": {
+    "category": "Media & Creative",
+    "subcategory": "Gaming"
+  },
+  "ThePrimeagen": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "obsidianmd": {
+    "category": "Media & Creative",
+    "subcategory": "Productivity"
+  },
+  "gin-gonic": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "coinbase": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "commonmark": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Markdown"
+  },
+  "neurogym": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "drizzle-team": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "eslint": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "lichess-org": {
+    "category": "Media & Creative",
+    "subcategory": "Chess"
+  },
+  "android": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "GoogleChrome": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser"
+  },
+  "occupysaas": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "kubernetes": {
+    "category": "Infrastructure & Security",
+    "subcategory": "DevOps"
+  },
+  "git": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "firebase": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "storytold": {
+    "category": "Media & Creative",
+    "subcategory": "Graphics"
+  },
+  "DeepLabCut": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "flatironinstitute": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "psf": {
+    "category": "Backend & Data",
+    "subcategory": "Python"
+  },
+  "jamovi": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "Homebrew": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Package Manager"
+  },
+  "AllenInstitute": {
+    "category": "Neuroscience",
+    "subcategory": "Neurodata"
+  },
+  "torvalds": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "swiftlang": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Language"
+  },
+  "uswds": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "opentofu": {
+    "category": "Infrastructure & Security",
+    "subcategory": "DevOps"
+  },
+  "NVIDIA": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Hardware"
+  },
+  "mastodon": {
+    "category": "Media & Creative",
+    "subcategory": "Social"
+  },
+  "styled-components": {
+    "category": "Web & Frontend",
+    "subcategory": "UI Components"
+  },
+  "dart-lang": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Language"
+  },
+  "neurolib-dev": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "bigskysoftware": {
+    "category": "Media & Creative",
+    "subcategory": "Productivity"
+  },
+  "HackerNews": {
+    "category": "Education & Community",
+    "subcategory": "Community"
+  },
+  "NeuromatchAcademy": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroeducation"
+  },
+  "linuxfoundation": {
+    "category": "Open Source & Companies",
+    "subcategory": "Foundation"
+  },
+  "golang": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Language"
+  },
+  "signalapp": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Privacy"
+  },
+  "meta-llama": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "NeuroTechX": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "mne-tools": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "grobidOrg": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "simplex-chat": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Privacy"
+  },
+  "google-gemini": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "stackblitz": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "airbnb": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "rabbitmq": {
+    "category": "Backend & Data",
+    "subcategory": "Realtime"
+  },
+  "tokio-rs": {
+    "category": "Backend & Data",
+    "subcategory": "Runtime"
+  },
+  "rordenlab": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "revel": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "pmndrs": {
+    "category": "Media & Creative",
+    "subcategory": "Graphics"
+  },
+  "brainhackorg": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroeducation"
+  },
+  "huggingface": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "ollama": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "quilljs": {
+    "category": "Web & Frontend",
+    "subcategory": "Editor"
+  },
+  "deepseek-ai": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "meta": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "numpy": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "computational-neuroscience": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroeducation"
+  },
+  "twitter": {
+    "category": "Media & Creative",
+    "subcategory": "Social"
+  },
+  "fieldtrip": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "prometheus": {
+    "category": "Backend & Data",
+    "subcategory": "Observability"
+  },
+  "redis": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "recharts": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "vercel-labs": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "v8": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "sccn": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "OpenBCI": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "htx-studio": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "instructure": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "neo4j": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "apache": {
+    "category": "Open Source & Companies",
+    "subcategory": "Foundation"
+  },
+  "expyriment": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "nipy": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "ant-design": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "duolingo": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "QN-lab": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "canonical": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "substackinc": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "trpc": {
+    "category": "Backend & Data",
+    "subcategory": "API"
+  },
+  "yarnpkg": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Package Manager"
+  },
+  "superfly": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "mozilla": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "servo": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser Engine"
+  },
+  "vitejs": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Build"
+  },
+  "bluesky-social": {
+    "category": "Media & Creative",
+    "subcategory": "Social"
+  },
+  "reactjs": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "predictive-clinical-neuroscience": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "openai": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "vuejs": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "nodejs": {
+    "category": "Backend & Data",
+    "subcategory": "Runtime"
+  },
+  "nytimes": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "nginx": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Networking"
+  },
+  "OpenNeuroDatasets": {
+    "category": "Neuroscience",
+    "subcategory": "Neurodata"
+  },
+  "bids-standard": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "SonarSource": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "TypeStrong": {
+    "category": "Web & Frontend",
+    "subcategory": "TypeScript"
+  },
+  "bitwarden": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Security"
+  },
+  "freeCodeCamp": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "serverless": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "dprint": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "syncthing": {
+    "category": "Media & Creative",
+    "subcategory": "Productivity"
+  },
+  "NeuralEnsemble": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "figma": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "toolbeam": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "PyMVPA": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "postmanlabs": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "psychopy": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "bestofjs": {
+    "category": "Education & Community",
+    "subcategory": "Community"
+  },
+  "nest": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "Mozilla-Ocho": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "apple": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "qdrant": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "Khan": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "buildspace": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "stripe": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "openbao": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Security"
+  },
+  "testing-library": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Testing"
+  },
+  "dandi": {
+    "category": "Neuroscience",
+    "subcategory": "Neurodata"
+  },
+  "pypa": {
+    "category": "Backend & Data",
+    "subcategory": "Python"
+  },
+  "websockets": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Networking"
+  },
+  "rethinkdb": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "GoogleCloudPlatform": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "winstonjs": {
+    "category": "Backend & Data",
+    "subcategory": "Logging"
+  },
+  "QwenLM": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "tauri-apps": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Desktop"
+  },
+  "spotify": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "grpc-ecosystem": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "BlackrockNeurotech": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "rustwasm": {
+    "category": "Backend & Data",
+    "subcategory": "Runtime"
+  },
+  "official-stockfish": {
+    "category": "Media & Creative",
+    "subcategory": "Chess"
+  },
+  "angular": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "SpiNNakerManchester": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "marclou": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "brainstorm-tools": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "langchain-ai": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "ckeditor": {
+    "category": "Web & Frontend",
+    "subcategory": "Editor"
+  },
+  "etsy": {
+    "category": "Media & Creative",
+    "subcategory": "E-commerce"
+  },
+  "codemirror": {
+    "category": "Web & Frontend",
+    "subcategory": "Editor"
+  },
+  "fireship-io": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "typesense": {
+    "category": "Backend & Data",
+    "subcategory": "Backend Infra"
+  },
+  "pydata": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "pydantic": {
+    "category": "Backend & Data",
+    "subcategory": "Python"
+  },
+  "qt": {
+    "category": "Web & Frontend",
+    "subcategory": "Framework"
+  },
+  "leela-zero": {
+    "category": "Media & Creative",
+    "subcategory": "Chess"
+  },
+  "eslint-community": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "expo": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "keepassxreboot": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Security"
+  },
+  "Nothing-Developer-Programme": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "karpathy": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "neurohackademy": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroeducation"
+  },
+  "Netflix": {
+    "category": "Media & Creative",
+    "subcategory": "Media"
+  },
+  "cockroachdb": {
+    "category": "Backend & Data",
+    "subcategory": "SQL"
+  },
+  "material-extensions": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "Debian": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "primer": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "docsifyjs": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Docs"
+  },
+  "google": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "apollographql": {
+    "category": "Backend & Data",
+    "subcategory": "API"
+  },
+  "wikimedia": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "openbci-archive": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "aws-samples": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "elastic": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "duckduckgo": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Privacy"
+  },
+  "nilearn": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "nvd916": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "alibaba": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "a-u-k": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "rust-lang": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Language"
+  },
+  "anomalyco": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "neurostuff": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "IBM": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "zen-browser": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser"
+  },
+  "ag-grid": {
+    "category": "Web & Frontend",
+    "subcategory": "UI Components"
+  },
+  "brave": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser"
+  },
+  "brainflow-dev": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "prettier": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "ubports": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Mobile"
+  },
+  "LadybirdBrowser": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser"
+  },
+  "graphql": {
+    "category": "Backend & Data",
+    "subcategory": "API"
+  },
+  "curl": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Networking"
+  },
+  "smathot": {
+    "category": "Backend & Data",
+    "subcategory": "Python"
+  },
+  "expressjs": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "brain-score": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "BabylonJS": {
+    "category": "Media & Creative",
+    "subcategory": "Graphics"
+  },
+  "amd": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "naptha": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "neuronsimulator": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "supabase": {
+    "category": "Backend & Data",
+    "subcategory": "Backend Infra"
+  },
+  "beego": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "EpicGames": {
+    "category": "Media & Creative",
+    "subcategory": "Game Engine"
+  },
+  "zed-industries": {
+    "category": "Web & Frontend",
+    "subcategory": "Editor"
+  },
+  "andrewyng": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "microsoft": {
+    "category": "Open Source & Companies",
+    "subcategory": "Tech"
+  },
+  "scipy": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "meilisearch": {
+    "category": "Backend & Data",
+    "subcategory": "Backend Infra"
+  },
+  "Emotiv": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "gorilla": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "LINCellularNeuroscience": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "nipreps": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "TanStack": {
+    "category": "Web & Frontend",
+    "subcategory": "TypeScript"
+  },
+  "nestjs": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "moodle": {
+    "category": "Education & Community",
+    "subcategory": "EdTech"
+  },
+  "freesurfer": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "pnpm": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Package Manager"
+  },
+  "nrwl": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Build"
+  },
+  "BlueBrain": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "GNOME": {
+    "category": "Open Source & Companies",
+    "subcategory": "Open Source"
+  },
+  "phantom-labs": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "FrameworkComputer": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Hardware"
+  },
+  "aws": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Cloud"
+  },
+  "ANTsX": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "remarkjs": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Markdown"
+  },
+  "neuro-galaxy": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "tailwindlabs": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "hadolint": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "pocketbase": {
+    "category": "Backend & Data",
+    "subcategory": "Backend Infra"
+  },
+  "actions": {
+    "category": "Infrastructure & Security",
+    "subcategory": "DevOps"
+  },
+  "pytest-dev": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Testing"
+  },
+  "MetaMask": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Crypto"
+  },
+  "CharFraza": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroscience"
+  },
+  "VinAIResearch": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Research"
+  },
+  "tailscale": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Networking"
+  },
+  "lynx-family": {
+    "category": "Web & Frontend",
+    "subcategory": "Browser"
+  },
+  "grafana": {
+    "category": "Backend & Data",
+    "subcategory": "Observability"
+  },
+  "neondatabase": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "ziglang": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Language"
+  },
+  "wailsapp": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Desktop"
+  },
+  "carbon-design-system": {
+    "category": "Web & Frontend",
+    "subcategory": "Design System"
+  },
+  "arduino": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Hardware"
+  },
+  "prisma": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "pi-hole": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Privacy"
+  },
+  "bellard": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "opencv": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "PokeAPI": {
+    "category": "Backend & Data",
+    "subcategory": "Data"
+  },
+  "Snapchat": {
+    "category": "Media & Creative",
+    "subcategory": "Social"
+  },
+  "open-ephys": {
+    "category": "Neuroscience",
+    "subcategory": "Neurophysiology"
+  },
+  "spm": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "github": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "graphql-go": {
+    "category": "Backend & Data",
+    "subcategory": "API"
+  },
+  "elebumm": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "biomejs": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Lint & Format"
+  },
+  "Redocly": {
+    "category": "Backend & Data",
+    "subcategory": "API"
+  },
+  "databricks": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "raspberrypi": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Hardware"
+  },
+  "swiss": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "sabrina-aip": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "brian-team": {
+    "category": "Neuroscience",
+    "subcategory": "Neural Simulation"
+  },
+  "jenkinsci": {
+    "category": "Infrastructure & Security",
+    "subcategory": "DevOps"
+  },
+  "LeelaChessZero": {
+    "category": "Media & Creative",
+    "subcategory": "Chess"
+  },
+  "olsonac": {
+    "category": "Open Source & Companies",
+    "subcategory": "Other"
+  },
+  "tursodatabase": {
+    "category": "Backend & Data",
+    "subcategory": "SQL"
+  },
+  "chakra-ui": {
+    "category": "Web & Frontend",
+    "subcategory": "UI Components"
+  },
+  "GitbookIO": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Docs"
+  },
+  "grpc": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Dev Tools"
+  },
+  "warpdotdev": {
+    "category": "Media & Creative",
+    "subcategory": "Productivity"
+  },
+  "OpenNeuroOrg": {
+    "category": "Neuroscience",
+    "subcategory": "Neurodata"
+  },
+  "storybookjs": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "jupyter": {
+    "category": "Backend & Data",
+    "subcategory": "Data Science"
+  },
+  "mrdoob": {
+    "category": "Media & Creative",
+    "subcategory": "Graphics"
+  },
+  "torproject": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Privacy"
+  },
+  "tannerlinsley": {
+    "category": "Web & Frontend",
+    "subcategory": "TypeScript"
+  },
+  "MoonshotAI": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Models"
+  },
+  "hypermodeinc": {
+    "category": "Backend & Data",
+    "subcategory": "Backend Infra"
+  },
+  "solidjs": {
+    "category": "Web & Frontend",
+    "subcategory": "Frontend"
+  },
+  "dipy": {
+    "category": "Neuroscience",
+    "subcategory": "Neuroimaging"
+  },
+  "jest-community": {
+    "category": "Languages & Developer Tools",
+    "subcategory": "Testing"
+  },
+  "denoland": {
+    "category": "Backend & Data",
+    "subcategory": "Runtime"
+  },
+  "stanfordmlgroup": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI Research"
+  },
+  "valkey-io": {
+    "category": "Backend & Data",
+    "subcategory": "Database"
+  },
+  "pinojs": {
+    "category": "Backend & Data",
+    "subcategory": "Logging"
+  },
+  "scikit-learn": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "BrainJS": {
+    "category": "AI & Machine Learning",
+    "subcategory": "AI/ML"
+  },
+  "letsencrypt": {
+    "category": "Infrastructure & Security",
+    "subcategory": "Security"
+  },
+  "adonisjs": {
+    "category": "Backend & Data",
+    "subcategory": "Backend"
+  },
+  "WebAssembly": {
+    "category": "Backend & Data",
+    "subcategory": "Runtime"
+  }
 }

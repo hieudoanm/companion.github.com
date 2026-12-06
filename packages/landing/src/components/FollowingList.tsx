@@ -12,6 +12,7 @@ export interface FollowingEntry {
   link: string;
   type: 'User' | 'Organization';
   category?: string;
+  subcategory?: string;
 }
 
 const EntryLink: FC<{ entry: FollowingEntry }> = ({ entry }) => (
@@ -41,22 +42,60 @@ const EntryLink: FC<{ entry: FollowingEntry }> = ({ entry }) => (
   </a>
 );
 
-const Section: FC<{ title: string; items: FollowingEntry[] }> = ({
+const Subsection: FC<{ title: string; items: FollowingEntry[] }> = ({
   title,
   items,
 }) => (
-  <section>
-    <h2 className="mb-1 text-sm font-semibold tracking-wide uppercase">
-      {title}{' '}
-      <span className="text-base-content/50 font-normal">({items.length})</span>
-    </h2>
+  <div>
+    <h3 className="text-base-content/60 mb-1 text-xs font-medium tracking-wide uppercase">
+      {title} <span className="font-normal">({items.length})</span>
+    </h3>
     <div className="border-base-300 bg-base-300 grid grid-cols-1 gap-px overflow-hidden rounded-lg border sm:grid-cols-2 lg:grid-cols-3">
       {items.map((entry) => (
         <EntryLink key={entry.username} entry={entry} />
       ))}
     </div>
-  </section>
+  </div>
 );
+
+const Section: FC<{ title: string; items: FollowingEntry[] }> = ({
+  title,
+  items,
+}) => {
+  const bySubcategory = new Map<string, FollowingEntry[]>();
+  for (const entry of items) {
+    const key = entry.subcategory || 'Other';
+    const list = bySubcategory.get(key) ?? [];
+    list.push(entry);
+    bySubcategory.set(key, list);
+  }
+  const subcategories = [...bySubcategory.keys()].sort((a, b) =>
+    a.localeCompare(b)
+  );
+
+  return (
+    <section>
+      <h2 className="mb-2 text-sm font-semibold tracking-wide uppercase">
+        {title}{' '}
+        <span className="text-base-content/50 font-normal">
+          ({items.length})
+        </span>
+      </h2>
+      {subcategories.length === 1 ? (
+        <Subsection
+          title={subcategories[0]}
+          items={bySubcategory.get(subcategories[0])!}
+        />
+      ) : (
+        <div className="space-y-4">
+          {subcategories.map((sub) => (
+            <Subsection key={sub} title={sub} items={bySubcategory.get(sub)!} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
 
 const FollowingList: FC<{ entries: FollowingEntry[] }> = ({ entries }) => {
   const [query, setQuery] = useState('');
@@ -65,7 +104,7 @@ const FollowingList: FC<{ entries: FollowingEntry[] }> = ({ entries }) => {
     const q = query.trim().toLowerCase();
     if (!q) return entries;
     return entries.filter((e) =>
-      [e.name, e.username, e.category, e.description]
+      [e.name, e.username, e.category, e.subcategory, e.description]
         .filter(Boolean)
         .some((v) => v!.toLowerCase().includes(q))
     );
@@ -91,7 +130,7 @@ const FollowingList: FC<{ entries: FollowingEntry[] }> = ({ entries }) => {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name, username, category, description…"
+          placeholder="Search name, username, category, subcategory, description…"
           aria-label="Search followed accounts"
           className="border-base-content/10 bg-base-200/50 focus:border-primary/50 w-full rounded-xl border py-2.5 pr-4 pl-10 text-sm transition-colors outline-none"
         />

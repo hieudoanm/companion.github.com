@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Fetch @hieudoanm's GitHub following list and write src/data/following.{json,csv}.
 
-Per-account `category` labels live in src/data/following-categories.json —
-a hand-maintained username -> category map that this script only reads,
-never writes, so manual edits survive regeneration.
+Per-account `category`/`subcategory` labels live in
+src/data/following-categories.json — a hand-maintained username ->
+{category, subcategory} map that this script only reads, never writes,
+so manual edits survive regeneration. Both fields are required for every
+entry; unmapped accounts fall back to Personal/"" and are logged as
+warnings so they can be categorised by hand.
 
 Profile data (name, description) is cached in src/data/following.sqlite so
 repeat runs only re-fetch profiles whose `updated_at` is older than 24h.
@@ -226,10 +229,15 @@ def fetch_all(username: str, refresh: bool = False) -> list[dict]:
 CATEGORIES_PATH = DATA_DIR / "following-categories.json"
 
 
-def load_categories() -> dict[str, str]:
+def load_categories() -> dict[str, dict[str, str]]:
     if not CATEGORIES_PATH.exists():
         return {}
-    return json.loads(CATEGORIES_PATH.read_text())
+    raw = json.loads(CATEGORIES_PATH.read_text())
+    # Accept legacy flat username -> "Category" values during migration
+    return {
+        u: v if isinstance(v, dict) else {"category": v, "subcategory": ""}
+        for u, v in raw.items()
+    }
 
 
 def main() -> None:
@@ -242,9 +250,18 @@ def main() -> None:
     entries = fetch_all(username, refresh=refresh)
     categories = load_categories()
     for e in entries:
-        e["category"] = categories.get(e["username"]) or (
+        labels = categories.get(e["username"]) or {}
+        e["category"] = labels.get("category") or (
             "Personal" if e["type"] == "User" else ""
         )
+        e["subcategory"] = labels.get("subcategory") or ""
+        if not e["category"] or not e["subcategory"]:
+            log.warning(
+                "uncategorised: @%s (%s) — add it to %s",
+                e["username"],
+                e["type"],
+                CATEGORIES_PATH.name,
+            )
     entries.sort(key=lambda e: (e["type"], e["category"], e["username"].lower()))
     mapped = sum(1 for e in entries if e["username"] in categories)
     log.info(
@@ -271,6 +288,7 @@ def main() -> None:
                     "link",
                     "type",
                     "category",
+                    "subcategory",
                 ],
             )
             writer.writeheader()

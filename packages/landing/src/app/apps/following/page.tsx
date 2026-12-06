@@ -18,12 +18,17 @@ const orgCount = entries.filter((e) => e.type === 'Organization').length;
 const userCount = entries.length - orgCount;
 const categoryCount = new Set(entries.map((e) => e.category).filter(Boolean))
   .size;
+const subcategoryCount = new Set(
+  entries
+    .filter((e) => e.category && e.subcategory)
+    .map((e) => `${e.category}/${e.subcategory}`)
+).size;
 
 const FollowingPage: FC = () => (
   <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
     <SectionHead
       title="My Following"
-      description={`${entries.length} accounts — ${orgCount} organizations in ${categoryCount} categories, ${userCount} users.`}
+      description={`${entries.length} accounts — ${orgCount} organizations in ${categoryCount} categories and ${subcategoryCount} subcategories, ${userCount} users.`}
     />
 
     <div className="-mt-8 mb-8 flex flex-wrap items-center justify-center gap-2">
