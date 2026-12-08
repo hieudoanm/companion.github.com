@@ -24,3 +24,17 @@ Or install straight from the repo:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash
 ```
+
+## CLI (`github`)
+
+Dashboard TUI, `repos`, `pulls`, `merge`, `docs`, `languages` — token from
+`GITHUB_TOKEN`/`GH_TOKEN` or `gh auth token`.
+
+| Platform            | Asset                                    |
+| ------------------- | ---------------------------------------- |
+| Linux x86_64        | `cli-github-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-github-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-github-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-github-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-github-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-github-aarch64-pc-windows-msvc.exe` |
