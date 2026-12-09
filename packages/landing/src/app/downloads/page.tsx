@@ -3,11 +3,12 @@ import type { FC } from 'react';
 import {
   PiAppleLogo,
   PiBrowser,
-  PiGithubLogo,
+  PiGoogleChromeLogo,
   PiLinuxLogo,
   PiTerminal,
   PiWindowsLogo,
 } from 'react-icons/pi';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 
 import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
 import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
@@ -22,7 +23,6 @@ export const metadata: Metadata = {
 const REPO = 'https://github.com/hieudoanm/companion.github.com';
 const RELEASES = `${REPO}/releases/latest/download`;
 const RELEASE_PAGE = `${REPO}/releases/latest`;
-const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
 const INSTALL_SH = `curl -fsSL ${REPO}/raw/master/scripts/install.sh | sh`;
 
 const CLI: DownloadCell[] = [
@@ -80,7 +80,7 @@ const CLI: DownloadCell[] = [
 const EXTENSIONS: DownloadCell[] = [
   {
     name: 'Chromium',
-    icon: PiBrowser,
+    icon: PiGoogleChromeLogo,
     desc: 'Chrome, Edge, Brave, Arc — Manifest V3 build.',
     assets: [
       { label: '.crx', href: `${RELEASES}/github-companion-v3.crx` },
@@ -89,7 +89,7 @@ const EXTENSIONS: DownloadCell[] = [
   },
   {
     name: 'Firefox',
-    icon: PiBrowser,
+    icon: FaFirefox,
     desc: 'Firefox and other WebExtensions-compatible browsers — Manifest V2 build.',
     assets: [
       { label: '.xpi', href: `${RELEASES}/github-companion-v2.xpi` },
@@ -97,12 +97,14 @@ const EXTENSIONS: DownloadCell[] = [
     ],
   },
   {
-    name: 'Source',
-    icon: PiGithubLogo,
-    desc: 'Build it yourself — the extension is plain TypeScript + webpack.',
+    name: 'Safari',
+    icon: FaSafari,
+    desc: 'Safari — WebExtension build for macOS.',
     assets: [
-      { label: 'Repository', href: EXTENSION },
-      { label: 'Latest release', href: RELEASE_PAGE },
+      {
+        label: '.zip',
+        href: `${RELEASES}/github-companion-safari.zip`,
+      },
     ],
   },
 ];
@@ -114,7 +116,12 @@ const Downloads: FC = () => (
     releaseUrl={RELEASE_PAGE}
     sections={[
       { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
-      { icon: PiBrowser, title: 'Browser Extension', cells: EXTENSIONS },
+      {
+        icon: PiBrowser,
+        title: 'Browsers Extensions',
+        cells: EXTENSIONS,
+        dropdown: true,
+      },
     ]}
     panels={[
       {
