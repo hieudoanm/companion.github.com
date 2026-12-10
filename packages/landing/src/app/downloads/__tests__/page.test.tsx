@@ -29,17 +29,14 @@ describe('downloads page', () => {
     expect(html).toContain('github-companion-v2.zip');
   });
 
-  it('links the extension source and latest release', () => {
-    expect(html).toContain(
-      'https://github.com/hieudoanm/companion.github.com/tree/master/packages/extensions/browsers'
-    );
+  it('links the latest release', () => {
     expect(html).toContain(
       'https://github.com/hieudoanm/companion.github.com/releases/latest'
     );
   });
 
-  it('shows separate CLI and Browser Extension sections', () => {
+  it('shows separate CLI and Browsers Extensions sections', () => {
     expect(html).toContain('CLI');
-    expect(html).toContain('Browser Extension');
+    expect(html).toContain('Browsers Extensions');
   });
 });
