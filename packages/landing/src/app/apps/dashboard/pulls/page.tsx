@@ -1,6 +1,6 @@
 'use client';
 
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
 import CiBadge from '@/components/CiBadge';
 import DashboardTabs from '@/components/DashboardTabs';
@@ -164,6 +164,73 @@ const PullsPage: FC = () => {
     }
   };
 
+  // PRs sharing a head branch name render as one group.
+  const groups = useMemo(() => {
+    const m = new Map<string, PullNode[]>();
+    for (const pr of pulls ?? []) {
+      const key = pr.headRefName || '(unknown branch)';
+      m.set(key, [...(m.get(key) ?? []), pr]);
+    }
+    return [...m.entries()];
+  }, [pulls]);
+
+  const renderPr = (pr: PullNode) => {
+    const key = prKey(pr);
+    const res = results[key];
+    const repoBusy = merging?.repo === pr.repository.nameWithOwner;
+    const ciState = checkStateOf(pr);
+    const ciFailed = ciState === 'FAILURE' || ciState === 'ERROR';
+    const canMerge = pr.mergeable === 'MERGEABLE' && !pr.isDraft && !ciFailed;
+    return (
+      <div
+        key={key}
+        className={`rounded-box border-base-300 bg-base-100 flex items-center gap-3 border px-3 py-2 transition-all duration-300 ${
+          leaving.has(key) ? 'pointer-events-none translate-x-8 opacity-0' : ''
+        }`}>
+        <CiBadge state={ciState} />
+        <a
+          href={pr.url}
+          target="_blank"
+          rel="noreferrer"
+          className="link link-hover min-w-0 flex-1 truncate text-sm">
+          <span className="text-base-content/50">
+            {pr.repository.nameWithOwner}#{pr.number}
+          </span>{' '}
+          {pr.isDraft && (
+            <span className="badge badge-ghost badge-xs mr-1">draft</span>
+          )}
+          {pr.title}
+        </a>
+        <span className="text-base-content/50 hidden text-xs sm:inline">
+          {pr.author?.login} · {pr.headRefName} → {pr.baseRefName}
+        </span>
+        {res && (
+          <span className={`text-xs ${res.ok ? 'text-success' : 'text-error'}`}>
+            {res.msg}
+          </span>
+        )}
+        <button
+          className="btn btn-success btn-xs"
+          disabled={!canMerge || repoBusy}
+          title={
+            pr.isDraft
+              ? 'Draft PR'
+              : ciFailed
+                ? 'CI failed'
+                : pr.mergeable !== 'MERGEABLE'
+                  ? `Not mergeable (${pr.mergeable.toLowerCase()})`
+                  : 'Squash and merge'
+          }
+          onClick={() => squashMerge(pr)}>
+          {merging?.repo === pr.repository.nameWithOwner &&
+          merging.num === pr.number
+            ? '…'
+            : 'Squash & merge'}
+        </button>
+      </div>
+    );
+  };
+
   return (
     <GitHubGate>
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col space-y-4 p-6">
@@ -203,68 +270,19 @@ const PullsPage: FC = () => {
 
         {pulls && pulls.length > 0 && (
           <div className="space-y-1.5">
-            {pulls.map((pr) => {
-              const key = prKey(pr);
-              const res = results[key];
-              const repoBusy = merging?.repo === pr.repository.nameWithOwner;
-              const ciState = checkStateOf(pr);
-              const ciFailed = ciState === 'FAILURE' || ciState === 'ERROR';
-              const canMerge =
-                pr.mergeable === 'MERGEABLE' && !pr.isDraft && !ciFailed;
-              return (
-                <div
-                  key={key}
-                  className={`rounded-box border-base-300 bg-base-100 flex items-center gap-3 border px-3 py-2 transition-all duration-300 ${
-                    leaving.has(key)
-                      ? 'pointer-events-none translate-x-8 opacity-0'
-                      : ''
-                  }`}>
-                  <CiBadge state={ciState} />
-                  <a
-                    href={pr.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link link-hover min-w-0 flex-1 truncate text-sm">
-                    <span className="text-base-content/50">
-                      {pr.repository.nameWithOwner}#{pr.number}
-                    </span>{' '}
-                    {pr.isDraft && (
-                      <span className="badge badge-ghost badge-xs mr-1">
-                        draft
-                      </span>
-                    )}
-                    {pr.title}
-                  </a>
-                  <span className="text-base-content/50 hidden text-xs sm:inline">
-                    {pr.author?.login} · {pr.headRefName} → {pr.baseRefName}
+            {groups.map(([branch, prs]) => (
+              <div key={branch} className="space-y-1.5">
+                <div className="text-base-content/50 flex items-center gap-2 px-1 pt-2 text-xs font-medium">
+                  <span className="truncate font-mono">{branch}</span>
+                  <span className="badge badge-ghost badge-xs">
+                    {prs.length} PR{prs.length === 1 ? '' : 's'}
                   </span>
-                  {res && (
-                    <span
-                      className={`text-xs ${res.ok ? 'text-success' : 'text-error'}`}>
-                      {res.msg}
-                    </span>
-                  )}
-                  <button
-                    className="btn btn-success btn-xs"
-                    disabled={!canMerge || repoBusy}
-                    title={
-                      pr.isDraft
-                        ? 'Draft PR'
-                        : ciFailed
-                          ? 'CI failed'
-                          : pr.mergeable !== 'MERGEABLE'
-                            ? `Not mergeable (${pr.mergeable.toLowerCase()})`
-                            : 'Squash and merge'
-                    }
-                    onClick={() => squashMerge(pr)}>
-                    {merging?.repo === pr.repository.nameWithOwner &&
-                    merging.num === pr.number
-                      ? '…'
-                      : 'Squash & merge'}
-                  </button>
                 </div>
-              );
-            })}
+                <div className="border-base-300 ml-3 space-y-1.5 border-l-2 pl-3">
+                  {prs.map(renderPr)}
+                </div>
+              </div>
+            ))}
           </div>
         )}
 
