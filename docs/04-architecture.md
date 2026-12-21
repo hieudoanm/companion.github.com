@@ -25,16 +25,16 @@ MV2/MV3 webpack build.
 
 ## Modules
 
-| File                  | Role                                           |
-| --------------------- | ---------------------------------------------- |
-| `src/content.ts`      | Capture-phase click interceptor (`<all_urls>`) |
-| `src/lib/links.ts`    | Pure URL classification (unit-tested)          |
-| `src/lib/settings.ts` | `enabled` over `storage.sync`                  |
-| `src/popup.ts`        | Popup wiring (toggle + status)                 |
-| `src/utils/log.ts`    | Debug logging (stripped in production)         |
-| `public/manifest/v2   | v3`                                            | Per-variant manifests |
-| `webpack.config.ts`   | Dual build → `dist/v2` + `dist/v3`             |
-| `Makefile`            | build/package/zip/xpi/crx/lint                 |
+| File                     | Role                                           |
+| ------------------------ | ---------------------------------------------- |
+| `src/content.ts`         | Capture-phase click interceptor (`<all_urls>`) |
+| `src/lib/links.ts`       | Pure URL classification (unit-tested)          |
+| `src/lib/settings.ts`    | `enabled` over `storage.sync`                  |
+| `src/popup.ts`           | Popup wiring (toggle + status)                 |
+| `src/utils/log.ts`       | Debug logging (stripped in production)         |
+| `public/manifest/v2\|v3` | Per-variant manifests                          |
+| `webpack.config.ts`      | Dual build → `dist/v2` + `dist/v3`             |
+| `Makefile`               | build/package/zip/xpi/crx/lint                 |
 
 ## Data flow
 
@@ -55,3 +55,14 @@ click anywhere ──► content.ts (capture phase)
 - **Dual manifests:** one codebase → MV2 (`dist/v2`) + MV3 (`dist/v3`).
 - **Silent by default:** cheap content script; debug logs stripped in
   production.
+
+---
+
+## Desktop apps
+
+`packages/apps/desktop/tauri` packages the former landing `/apps` routes as a
+standalone Next.js static export plus a thin Tauri 2 shell. The frontend calls
+the GitHub REST/GraphQL APIs directly from the webview; tokens remain in the
+app's local storage. The Rust shell separates application construction from
+the platform event loop so construction can be unit-tested with Tauri's mock
+runtime.

@@ -30,8 +30,10 @@ Delivery roadmap
 
 ## 1. Product vision
 
-GitHub Companion: browser extensions that improve github.com —
-currently one feature: always open GitHub links in a new tab.
+GitHub Companion: browser extensions and local-first desktop apps that
+improve github.com. The browser extension opens GitHub links in a new tab;
+the desktop apps provide repository, pull/action, Wrapped, and following
+surfaces.
 
 ## 2. Target users
 
@@ -63,12 +65,14 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                        | Purpose                                                 |
-| ------------------------------ | ------------------------------------------------------- |
-| `packages/extensions/browsers` | `@github-companion/browser` — MV2+MV3 webpack extension |
-| `assets/`                      | Branding SVG sources + sync scripts                     |
-| `scripts/`                     | `install.sh` / `install-local.sh`                       |
-| `.github/workflows/ci.yaml`    | Extension checks + `latest` release                     |
+| Surface                        | Purpose                                                       |
+| ------------------------------ | ------------------------------------------------------------- |
+| `packages/extensions/browsers` | `@github-companion/browser` — MV2+MV3 webpack extension       |
+| `packages/apps/desktop/tauri`  | `@github-companion/desktop-tauri` — Next.js + Tauri apps      |
+| `packages/landing`             | `@github-companion/landing` — static marketing/downloads site |
+| `assets/`                      | Branding SVG sources + sync scripts                           |
+| `scripts/`                     | `install.sh` / `install-local.sh`                             |
+| `.github/workflows/`           | Browser/CLI/landing/desktop checks + release automation       |
 
 ## 7. Technical architecture
 
@@ -76,9 +80,9 @@ See [`04-architecture.md`](04-architecture.md) .
 
 ## 8. Current implementation status
 
-Extension implemented: capture-phase click interceptor, pure URL
-classification lib, settings toggle, popup UI, dual MV2/MV3 webpack
-build, branding pipeline, install scripts. Repo is pre-first-commit.
+Implemented: capture-phase click interceptor, pure URL classification lib,
+settings toggle, popup UI, dual MV2/MV3 webpack build, branding pipeline,
+install scripts, landing site, CLI, and the standalone desktop app shell.
 
 ## 9. Non-functional requirements
 

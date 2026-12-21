@@ -1,8 +1,9 @@
 # GitHub Companion
 
-[![CI](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci.yaml?query=branch%3Amaster) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml?query=branch%3Amaster) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Browser extensions that make [github.com](https://github.com) nicer to use.
+Browser extensions and local-first desktop apps that make
+[github.com](https://github.com) nicer to use.
 
 ## Features
 
@@ -12,6 +13,9 @@ Browser extensions that make [github.com](https://github.com) nicer to use.
   clicks (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target
   `_blank` are untouched. Ships as MV3 (Chrome/Edge/Firefox ≥ 109) and MV2
   (Firefox legacy).
+- **Desktop apps** (`packages/apps/desktop/tauri`) — local-first repository
+  dashboard, pull/action views, GitHub Wrapped, and a following directory in a
+  Next.js static export packaged as a Tauri desktop shell.
 
 ## Repository layout
 
@@ -20,6 +24,9 @@ companion.github.com/
 ├── packages/
 │   ├── extensions/
 │   │   └── browsers/   # @github-companion/browser — the extension (MV2 + MV3)
+│   ├── apps/
+│   │   └── desktop/
+│   │       └── tauri/  # @github-companion/desktop-tauri — Next.js + Tauri apps
 │   └── landing/        # @github-companion/landing — Next.js static site (Pages)
 ├── crates/
 │   ├── github-core/     # GitHub API client, models and generators
@@ -48,6 +55,11 @@ Install from a release instead:
 
 Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 `/downloads/` for the extension artifacts.
+
+Desktop apps live in `packages/apps/desktop/tauri` (repository dashboard,
+pulls/actions, GitHub Wrapped, following directory). Run locally with
+`pnpm --filter @github-companion/desktop-tauri dev` or in the desktop shell
+with `pnpm --filter @github-companion/desktop-tauri tauri:dev`.
 
 ## Validation
 
