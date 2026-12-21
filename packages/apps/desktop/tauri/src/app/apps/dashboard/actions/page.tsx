@@ -68,7 +68,7 @@ const ActionsSkeleton: FC = () => (
 );
 
 const statusBadge = (status: string): string => {
-  if (status === 'in_progress') return 'badge-primary';
+  if (status === 'in_progress') return 'badge-info';
   if (status === 'queued' || status === 'waiting') return 'badge-warning';
   return 'badge-ghost';
 };

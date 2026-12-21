@@ -17,6 +17,7 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm test:coverage  # enforce 80% frontend coverage
+pnpm e2e:screenshots  # regenerate mocked UI screenshots from out/
 pnpm tauri:dev    # run the desktop shell
 pnpm tauri:build  # build desktop bundles
 ```
