@@ -17,7 +17,7 @@
   "dependencies": {
     "daisyui": "5.8.3",
     "html-to-image": "2.0.1",
-    "marked": "18.4.2",
+    "marked": "18.4.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
