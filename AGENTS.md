@@ -51,11 +51,15 @@ cd packages/apps/desktop/rune && cargo test      # native Rune app
   Extension APIs; no remote code, analytics, or telemetry.
 - pnpm workspace + Turborepo; commit messages are Conventional Commits
   (commitlint enforced).
-- Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}` and
-  `cli-github-<target-triple>[.exe]` — CI and `scripts/install.sh` depend on
-  that naming.
+- Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}`,
+  `cli-github-<target-triple>[.exe]`, `github-companion-macos-arm64.dmg`
+  (Rune), and `github-companion-tauri-macos-arm64.dmg` (Tauri) — CI and
+  `scripts/install.sh` depend on that naming.
 - Content scripts match `<all_urls>`; keep them cheap and silent — debug
   logging is stripped in production builds.
+- The desktop flavors coexist on macOS: the Rune app is `GitHub Companion.app`
+  and the Tauri app is `GitHub Companion (Tauri).app`. Keep those bundle names
+  distinct.
 
 ## Validation
 

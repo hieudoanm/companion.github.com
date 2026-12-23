@@ -61,7 +61,7 @@ jobs:
             --jq '.artifacts[].name' | while read -r name; do
               case "$name" in cli-github-*) gh run download "${run_id}" --name "$name" --dir dist ;; esac
             done
-      - name: Download desktop app artifact (ci-desktop)
+      - name: Download desktop app artifacts (ci-desktop)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -78,6 +78,7 @@ jobs:
             exit 1
           fi
           gh run download "${run_id}" --name github-companion-macos-arm64 --dir dist
+          gh run download "${run_id}" --name github-companion-tauri-macos-arm64 --dir dist
       - name: Publish "latest" release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

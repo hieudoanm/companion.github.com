@@ -52,8 +52,11 @@ Install from a release instead:
 ./scripts/install.sh --chrome     # MV3 zip for Chrome/Edge
 ./scripts/install.sh --firefox    # MV3 xpi for Firefox ≥ 109
 ./scripts/install.sh --legacy     # MV2 zip for older browsers
-./scripts/install.sh --desktop    # native macOS Rune app
-./scripts/install-local.sh --all  # build browser extensions from this checkout
+./scripts/install.sh --desktop-rune  # native macOS Rust/Rune app
+./scripts/install.sh --desktop-tauri # macOS Tauri app
+./scripts/install-local.sh --all          # build browser extensions from this checkout
+./scripts/install-local.sh --desktop-rune  # build/install the Rust/Rune app locally
+./scripts/install-local.sh --desktop-tauri # build/install the Tauri app locally
 ```
 
 Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
@@ -65,7 +68,8 @@ pulls/actions, GitHub Wrapped, following directory) and
 Run the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or
 in its desktop shell with `pnpm --filter @github-companion/desktop-tauri
 tauri:dev`; run the native app with `cd packages/apps/desktop/rune && cargo
-run`.
+run`. The installed apps coexist as `GitHub Companion.app` (Rune) and
+`GitHub Companion (Tauri).app`.
 
 ## Validation
 

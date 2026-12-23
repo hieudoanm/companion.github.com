@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "GitHub Companion",
+  "productName": "GitHub Companion (Tauri)",
   "version": "0.0.1",
   "identifier": "io.github.hieudoanm.companion.github.com",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "GitHub Companion",
+        "title": "GitHub Companion (Tauri)",
         "width": 1280,
         "height": 840,
         "minWidth": 960,

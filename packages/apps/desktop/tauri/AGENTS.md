@@ -17,6 +17,8 @@ pnpm test:coverage  # Vitest with 80% coverage thresholds
 pnpm e2e:screenshots  # regenerate mocked UI screenshots from out/
 pnpm tauri:dev    # desktop shell
 pnpm tauri:build  # desktop bundles
+./scripts/package-dmg.sh      # normalized macOS DMG + SHA-256 release artifact
+./scripts/install-local.sh    # build/install GitHub Companion (Tauri).app locally
 ```
 
 Rust shell checks: `cd src-tauri && cargo test --lib`,
@@ -47,6 +49,8 @@ packages. Desktop targets only — no `gen/apple` or `gen/android`.
   `githubcompanion-theme`.
 - GitHub API calls remain client-side and local-first. Never send tokens to any
   service other than `api.github.com` and never commit real tokens.
+- The packaged app is intentionally named `GitHub Companion (Tauri).app` so it
+  can coexist with the canonical native Rune `GitHub Companion.app`.
 - `following-categories.json` is hand-maintained; `get-following.py` reads it
   but never overwrites it.
 

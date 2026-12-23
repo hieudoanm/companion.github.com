@@ -20,6 +20,8 @@ pnpm test:coverage  # enforce 80% frontend coverage
 pnpm e2e:screenshots  # regenerate mocked UI screenshots from out/
 pnpm tauri:dev    # run the desktop shell
 pnpm tauri:build  # build desktop bundles
+./scripts/package-dmg.sh      # build normalized macOS DMG + SHA-256
+./scripts/install-local.sh    # build/install GitHub Companion (Tauri).app locally
 ```
 
 Rust shell checks:

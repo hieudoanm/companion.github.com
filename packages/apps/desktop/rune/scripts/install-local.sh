@@ -7,7 +7,7 @@ APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 "$APP_DIR/scripts/package-app.sh"
 
 osascript -e 'tell application "GitHub Companion" to quit' 2>/dev/null || true
-pkill -f "github-companion" 2>/dev/null || true
+pkill -f "github-companion$" 2>/dev/null || true
 sleep 0.5
 
 DEST="/Applications"

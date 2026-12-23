@@ -8,10 +8,12 @@
 # for development and testing local changes.
 #
 # Usage:
-#   ./scripts/install-local.sh [--chrome|--firefox|--legacy|--desktop|--all] [DEST]
+#   ./scripts/install-local.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-tauri|--all] [DEST]
 #
-#   --desktop builds and installs the native Rust/Rune desktop app
+#   --desktop-rune builds and installs the native Rust/Rune desktop app
 #   (packages/apps/desktop/rune) instead of a browser extension.
+#   --desktop-tauri builds and installs the Tauri desktop app as
+#   "GitHub Companion (Tauri).app" instead of a browser extension.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,7 +28,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop|--all] [DEST]
+Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-tauri|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
                download/v3/github-companion.zip for
@@ -35,9 +37,14 @@ Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop|--all] [DEST]
                download/v3/github-companion.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
                download/v2/github-companion.zip for older browsers
-  --desktop    Build the native Rust/Rune app
+  --desktop-rune
+               Build the native Rust/Rune app
                (packages/apps/desktop/rune) and install
                GitHub Companion.app
+  --desktop-tauri
+               Build the Tauri app
+               (packages/apps/desktop/tauri) and install
+               GitHub Companion (Tauri).app
   --all        Build and install both --chrome and --firefox
 
 DEST is the extension directory for --chrome/--legacy, or the download
@@ -55,11 +62,18 @@ for arg in "$@"; do
     --chrome)  MODE=chrome; INSTALL_ALL=0 ;;
     --firefox) MODE=firefox; INSTALL_ALL=0 ;;
     --legacy)  MODE=legacy; INSTALL_ALL=0 ;;
-    --desktop) MODE=desktop; INSTALL_ALL=0 ;;
+    --desktop|--desktop-rune) MODE=desktop-rune; INSTALL_ALL=0 ;;
+    --desktop-tauri) MODE=desktop-tauri; INSTALL_ALL=0 ;;
     --all)     INSTALL_ALL=1 ;;
     -h|--help) usage 0 ;;
     --*)       die "Unknown flag: $arg" ;;
-    *)         [ -z "$DEST" ] && DEST="$arg" || die "Unexpected argument: $arg" ;;
+    *)
+      if [ -z "$DEST" ]; then
+        DEST="$arg"
+      else
+        die "Unexpected argument: $arg"
+      fi
+      ;;
   esac
 done
 
@@ -139,16 +153,26 @@ EOF
 }
 
 # --- Desktop app (native Rust/Rune) -------------------------------------------
-install_desktop() {
+install_desktop_rune() {
   local rune_dir="$REPO_ROOT/packages/apps/desktop/rune"
   [ -f "$rune_dir/scripts/install-local.sh" ] ||
     die "Rune installer not found: $rune_dir/scripts/install-local.sh"
   bash "$rune_dir/scripts/install-local.sh"
 }
 
+# --- Desktop app (Tauri) ------------------------------------------------------
+install_desktop_tauri() {
+  local tauri_dir="$REPO_ROOT/packages/apps/desktop/tauri"
+  [ -f "$tauri_dir/scripts/install-local.sh" ] ||
+    die "Tauri installer not found: $tauri_dir/scripts/install-local.sh"
+  bash "$tauri_dir/scripts/install-local.sh"
+}
+
 # --- Dispatch ---------------------------------------------------------------
-if [[ "$MODE" == "desktop" ]]; then
-  install_desktop
+if [[ "$MODE" == "desktop-rune" ]]; then
+  install_desktop_rune
+elif [[ "$MODE" == "desktop-tauri" ]]; then
+  install_desktop_tauri
 elif [[ "$INSTALL_ALL" -eq 1 ]]; then
   install_chrome
   install_firefox

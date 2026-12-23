@@ -39,17 +39,21 @@ Dashboard TUI, `repos`, `pulls`, `merge`, `docs`, `languages` — token from
 | Windows x86_64      | `cli-github-x86_64-pc-windows-msvc.exe`  |
 | Windows ARM64       | `cli-github-aarch64-pc-windows-msvc.exe` |
 
-## Desktop app (macOS, Apple Silicon)
+## Desktop apps (macOS, Apple Silicon)
 
-Native Rust/Rune app — repositories, pull requests, Actions, Wrapped, and the
-following directory. Token is entered on first run and kept in memory only.
+Desktop apps — repositories, pull requests, Actions, Wrapped, and the
+following directory. Token is entered on first run and kept locally. The two
+flavors coexist as separate `GitHub Companion` and `GitHub Companion (Tauri)`
+apps.
 
-| Platform    | Asset                              |
-| ----------- | ---------------------------------- |
-| macOS arm64 | `github-companion-macos-arm64.dmg` |
+| App              | Platform    | Asset                                    |
+| ---------------- | ----------- | ---------------------------------------- |
+| Native Rust/Rune | macOS arm64 | `github-companion-macos-arm64.dmg`       |
+| Tauri            | macOS arm64 | `github-companion-tauri-macos-arm64.dmg` |
 
 Install from the repo:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash -s -- --desktop
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash -s -- --desktop-rune
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash -s -- --desktop-tauri
 ```
