@@ -31,7 +31,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "html-to-image": "2.3.2",
+    "html-to-image": "2.3.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
