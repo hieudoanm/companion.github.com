@@ -1,0 +1,88 @@
+use github_companion_rune::models::{ActionRun, PullRequest, Repository, WrappedStats};
+use github_companion_rune::state::{Screen, State, View};
+use github_companion_rune::{theme, view};
+
+fn main_state() -> State {
+    let mut state = State::empty();
+    state.screen = Screen::Main;
+    state.viewer_login = "octocat".into();
+    state.repos = Some(vec![Repository {
+        name_with_owner: "octocat/companion".into(),
+        url: "https://github.com/octocat/companion".into(),
+        stars: 10,
+        forks: 2,
+        issues: 1,
+        pull_requests: 1,
+        ci_state: Some("SUCCESS".into()),
+        ..Repository::default()
+    }]);
+    state.pulls = Some(vec![PullRequest {
+        number: 1,
+        title: "Add Rune app".into(),
+        url: "https://github.com/octocat/companion/pull/1".into(),
+        mergeable: "MERGEABLE".into(),
+        author: "octocat".into(),
+        repository: "octocat/companion".into(),
+        head_ref: "rune".into(),
+        base_ref: "main".into(),
+        ci_state: Some("SUCCESS".into()),
+        ..PullRequest::default()
+    }]);
+    state.actions = Some(vec![ActionRun {
+        id: 1,
+        repo: "octocat/companion".into(),
+        name: "CI".into(),
+        title: "Build".into(),
+        status: "in_progress".into(),
+        url: "https://github.com/octocat/companion/actions/runs/1".into(),
+        branch: "main".into(),
+        event: "push".into(),
+        runners: vec![("macos-latest".into(), 1)],
+        ..ActionRun::default()
+    }]);
+    state.wrapped = Some(WrappedStats {
+        login: "octocat".into(),
+        total_contributions: 100,
+        active_days: 10,
+        longest_streak: 5,
+        commits: 80,
+        pull_requests: 10,
+        reviews: 4,
+        issues: 6,
+        badges: vec!["Weekly Regular".into()],
+        ..WrappedStats::default()
+    });
+    state
+}
+
+#[test]
+fn kits_build_for_both_modes() {
+    let _dark = theme::github_kit(true);
+    let _light = theme::github_kit(false);
+}
+
+#[test]
+fn connect_view_builds() {
+    let state = State::empty();
+    let kit = theme::github_kit(true);
+    let _tree = view::view(&state, &kit);
+}
+
+#[test]
+fn every_main_view_builds_in_both_modes() {
+    for app_view in [
+        View::Overview,
+        View::Repositories,
+        View::PullRequests,
+        View::Actions,
+        View::Wrapped,
+        View::Following,
+    ] {
+        for dark in [true, false] {
+            let mut state = main_state();
+            state.view = app_view;
+            let kit = theme::github_kit(dark);
+            let _tree = view::view(&state, &kit);
+        }
+    }
+}

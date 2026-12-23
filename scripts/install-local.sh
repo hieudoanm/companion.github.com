@@ -8,7 +8,10 @@
 # for development and testing local changes.
 #
 # Usage:
-#   ./scripts/install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
+#   ./scripts/install-local.sh [--chrome|--firefox|--legacy|--desktop|--all] [DEST]
+#
+#   --desktop builds and installs the native Rust/Rune desktop app
+#   (packages/apps/desktop/rune) instead of a browser extension.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,7 +26,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
+Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
                download/v3/github-companion.zip for
@@ -32,6 +35,9 @@ Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
                download/v3/github-companion.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
                download/v2/github-companion.zip for older browsers
+  --desktop    Build the native Rust/Rune app
+               (packages/apps/desktop/rune) and install
+               GitHub Companion.app
   --all        Build and install both --chrome and --firefox
 
 DEST is the extension directory for --chrome/--legacy, or the download
@@ -49,6 +55,7 @@ for arg in "$@"; do
     --chrome)  MODE=chrome; INSTALL_ALL=0 ;;
     --firefox) MODE=firefox; INSTALL_ALL=0 ;;
     --legacy)  MODE=legacy; INSTALL_ALL=0 ;;
+    --desktop) MODE=desktop; INSTALL_ALL=0 ;;
     --all)     INSTALL_ALL=1 ;;
     -h|--help) usage 0 ;;
     --*)       die "Unknown flag: $arg" ;;
@@ -131,8 +138,18 @@ Next steps (legacy Chromium browsers):
 EOF
 }
 
+# --- Desktop app (native Rust/Rune) -------------------------------------------
+install_desktop() {
+  local rune_dir="$REPO_ROOT/packages/apps/desktop/rune"
+  [ -f "$rune_dir/scripts/install-local.sh" ] ||
+    die "Rune installer not found: $rune_dir/scripts/install-local.sh"
+  bash "$rune_dir/scripts/install-local.sh"
+}
+
 # --- Dispatch ---------------------------------------------------------------
-if [[ "$INSTALL_ALL" -eq 1 ]]; then
+if [[ "$MODE" == "desktop" ]]; then
+  install_desktop
+elif [[ "$INSTALL_ALL" -eq 1 ]]; then
   install_chrome
   install_firefox
 else

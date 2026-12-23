@@ -3,11 +3,13 @@ set -euo pipefail
 
 BASE_URL="https://github.com/hieudoanm/companion.github.com/releases/latest/download"
 
-# Release asset names (produced by CI from the Makefile output):
+# Release asset names produced by CI:
 #   github-companion-v{2,3}.{zip,xpi,crx}
+#   github-companion-macos-arm64.dmg[.sha256]
 ZIP_V3="$BASE_URL/github-companion-v3.zip"
 XPI_V3="$BASE_URL/github-companion-v3.xpi"
 ZIP_V2="$BASE_URL/github-companion-v2.zip"
+DESKTOP_DMG="$BASE_URL/github-companion-macos-arm64.dmg"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 
@@ -18,7 +20,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: install.sh [--chrome|--firefox|--legacy|--all] [DEST]
+Usage: install.sh [--chrome|--firefox|--legacy|--desktop|--all] [DEST]
 
   --chrome     Download and unpack the MV3 extension
                (v3/github-companion.zip) for
@@ -26,10 +28,13 @@ Usage: install.sh [--chrome|--firefox|--legacy|--all] [DEST]
   --firefox    Download the MV3 extension (.xpi) for Firefox ≥ 109
   --legacy     Download the MV2 extension (.zip) for older browsers
                without Manifest V3 support
+  --desktop    Download the native macOS (Apple Silicon) Rune app
+               (github-companion-macos-arm64.dmg) into /Applications
   --all        Install both --chrome and --firefox
 
 DEST is the extension directory for --chrome/--legacy, or the download
-directory for --firefox.
+directory for --firefox. For --desktop it is the install directory
+(default: /Applications, falling back to ~/Applications).
 EOF
   exit "${1:-0}"
 }
@@ -43,6 +48,7 @@ for arg in "$@"; do
     --chrome)  MODE=chrome; INSTALL_ALL=0 ;;
     --firefox) MODE=firefox; INSTALL_ALL=0 ;;
     --legacy)  MODE=legacy; INSTALL_ALL=0 ;;
+    --desktop) MODE=desktop; INSTALL_ALL=0 ;;
     --all)     INSTALL_ALL=1 ;;
     -h|--help) usage 0 ;;
     --*)       die "Unknown flag: $arg" ;;
@@ -117,6 +123,40 @@ Next steps (legacy Chromium browsers):
 EOF
 }
 
+# --- Desktop app (native Rune .app, macOS arm64) ------------------------------
+install_desktop() {
+  [ "$(uname -s)" = "Darwin" ] || die "--desktop requires macOS"
+  [ "$(uname -m)" = "arm64" ] || die "--desktop release is Apple Silicon only"
+  local dir="$DEST"
+  if [ -z "$dir" ]; then
+    dir="/Applications"
+    [ -w "$dir" ] || dir="$HOME/Applications"
+  fi
+  mkdir -p "$dir"
+  local tmp
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  download "$DESKTOP_DMG" "$tmp/github-companion-macos-arm64.dmg"
+  download "$DESKTOP_DMG.sha256" "$tmp/github-companion-macos-arm64.dmg.sha256"
+  local expected actual
+  expected="$(awk '{print $1}' "$tmp/github-companion-macos-arm64.dmg.sha256")"
+  actual="$(shasum -a 256 "$tmp/github-companion-macos-arm64.dmg" | awk '{print $1}')"
+  [ "$expected" = "$actual" ] || die "checksum mismatch: expected $expected, got $actual"
+  hdiutil attach "$tmp/github-companion-macos-arm64.dmg" -mountpoint "$tmp/mnt" -nobrowse -quiet
+  pkill -f "github-companion" 2>/dev/null || true
+  rm -rf "$dir/GitHub Companion.app"
+  cp -R "$tmp/mnt/GitHub Companion.app" "$dir/GitHub Companion.app"
+  hdiutil detach "$tmp/mnt" -quiet
+  xattr -dr com.apple.quarantine "$dir/GitHub Companion.app" 2>/dev/null || true
+  log "Installed $dir/GitHub Companion.app"
+  cat <<EOF
+
+Next steps:
+  1. Launch "GitHub Companion" from $dir (or Spotlight)
+  2. Enter a GitHub token on first run — it is kept in memory only
+EOF
+}
+
 # --- Dispatch ---------------------------------------------------------------
 if [[ "$INSTALL_ALL" -eq 1 ]]; then
   install_chrome
@@ -126,5 +166,6 @@ else
     chrome)  install_chrome ;;
     firefox) install_firefox ;;
     legacy)  install_legacy ;;
+    desktop) install_desktop ;;
   esac
 fi

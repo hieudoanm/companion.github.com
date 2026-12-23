@@ -1,0 +1,201 @@
+use github_companion_rune::models::{
+    ContributionDay, compute_wrapped, epoch_day, format_compact, parse_pull_requests,
+    parse_repositories, streaks, time_ago,
+};
+use serde_json::json;
+
+#[test]
+fn parses_repositories_and_ci_state() {
+    let data = json!({
+        "viewer": {
+            "repositories": {
+                "nodes": [
+                    {
+                        "nameWithOwner": "me/b",
+                        "url": "https://github.com/me/b",
+                        "homepageUrl": "https://b.example",
+                        "isPrivate": false,
+                        "stargazerCount": 2,
+                        "forkCount": 1,
+                        "issues": { "totalCount": 3 },
+                        "pullRequests": { "totalCount": 4 },
+                        "defaultBranchRef": { "target": { "statusCheckRollup": { "state": "SUCCESS" } } }
+                    },
+                    {
+                        "nameWithOwner": "me/a",
+                        "url": "https://github.com/me/a",
+                        "homepageUrl": null,
+                        "isPrivate": true,
+                        "stargazerCount": 10,
+                        "forkCount": 5,
+                        "issues": { "totalCount": 1 },
+                        "pullRequests": { "totalCount": 2 },
+                        "defaultBranchRef": null
+                    }
+                ]
+            }
+        }
+    });
+    let repos = parse_repositories(&data);
+    assert_eq!(repos.len(), 2);
+    assert_eq!(repos[0].name_with_owner, "me/a");
+    assert!(repos[0].is_private);
+    assert_eq!(repos[0].stars, 10);
+    assert_eq!(repos[1].ci_state.as_deref(), Some("SUCCESS"));
+    assert_eq!(repos[1].homepage_url.as_deref(), Some("https://b.example"));
+}
+
+#[test]
+fn parses_pull_requests_and_mergeability() {
+    let data = json!({
+        "search": {
+            "nodes": [{
+                "number": 42,
+                "title": "Fix CI",
+                "url": "https://github.com/me/a/pull/42",
+                "isDraft": false,
+                "mergeable": "MERGEABLE",
+                "reviewDecision": "APPROVED",
+                "updatedAt": "2026-01-02T03:04:05Z",
+                "author": { "login": "octocat" },
+                "repository": { "nameWithOwner": "me/a" },
+                "headRefName": "fix-ci",
+                "baseRefName": "main",
+                "commits": { "nodes": [{ "commit": { "statusCheckRollup": { "state": "SUCCESS" } } }] }
+            }]
+        }
+    });
+    let pulls = parse_pull_requests(&data);
+    assert_eq!(pulls.len(), 1);
+    assert_eq!(pulls[0].key(), "me/a#42");
+    assert_eq!(pulls[0].ci_state.as_deref(), Some("SUCCESS"));
+    assert!(pulls[0].can_merge());
+}
+
+#[test]
+fn date_math_and_streaks_are_correct() {
+    assert_eq!(epoch_day("1970-01-01"), Some(0));
+    assert_eq!(epoch_day("1970-01-02"), Some(1));
+    assert_eq!(epoch_day("2024-02-29"), Some(19_782));
+    assert_eq!(epoch_day("not-a-date"), None);
+
+    let days = vec![
+        ContributionDay {
+            date: "2026-01-01".into(),
+            count: 1,
+        },
+        ContributionDay {
+            date: "2026-01-02".into(),
+            count: 2,
+        },
+        ContributionDay {
+            date: "2026-01-03".into(),
+            count: 0,
+        },
+        ContributionDay {
+            date: "2026-01-04".into(),
+            count: 1,
+        },
+        ContributionDay {
+            date: "2026-01-05".into(),
+            count: 1,
+        },
+        ContributionDay {
+            date: "2026-01-06".into(),
+            count: 3,
+        },
+    ];
+    assert_eq!(streaks(&days), (3, 3));
+}
+
+fn wrapped_fixture() -> serde_json::Value {
+    json!({
+        "viewer": {
+            "login": "octocat",
+            "name": "Octo Cat",
+            "avatarUrl": "https://example.test/avatar.png",
+            "followers": { "totalCount": 10 },
+            "following": { "totalCount": 20 },
+            "gists": { "totalCount": 3 },
+            "repositories": { "totalCount": 30 },
+            "contributionsCollection": {
+                "contributionCalendar": {
+                    "totalContributions": 1300,
+                    "weeks": [{ "contributionDays": [
+                        { "contributionCount": 1, "date": "2026-01-01" },
+                        { "contributionCount": 9, "date": "2026-01-02" },
+                        { "contributionCount": 2, "date": "2026-01-03" }
+                    ] }]
+                },
+                "contributionYears": [2024, 2025, 2026],
+                "totalRepositoryContributions": 4,
+                "totalCommitContributions": 900,
+                "totalPullRequestContributions": 60,
+                "totalIssueContributions": 20,
+                "totalPullRequestReviewContributions": 30,
+                "commitContributionsByRepository": [{
+                    "repository": { "nameWithOwner": "me/a", "stargazerCount": 7 },
+                    "contributions": { "totalCount": 100 }
+                }],
+                "pullRequestContributionsByRepository": [{
+                    "repository": { "nameWithOwner": "me/a", "stargazerCount": 7 },
+                    "contributions": { "totalCount": 10 }
+                }],
+                "issueContributionsByRepository": [],
+                "pullRequestReviewContributionsByRepository": []
+            },
+            "pullRequests": { "totalCount": 55 },
+            "issues": { "totalCount": 15 },
+            "recentRepos": { "nodes": [{
+                "languages": { "edges": [
+                    { "size": 1000, "node": { "name": "Rust" } },
+                    { "size": 900, "node": { "name": "TypeScript" } },
+                    { "size": 800, "node": { "name": "CSS" } }
+                ] }
+            }] }
+        }
+    })
+}
+
+#[test]
+fn computes_wrapped_statistics() {
+    let stats = compute_wrapped(&wrapped_fixture()).unwrap();
+    assert_eq!(stats.login, "octocat");
+    assert_eq!(stats.total_contributions, 1300);
+    assert_eq!(stats.active_days, 3);
+    assert_eq!(stats.best_day.as_ref().unwrap().count, 9);
+    assert_eq!(stats.longest_streak, 3);
+    assert_eq!(stats.current_streak, 3);
+    assert_eq!(stats.commits, 900);
+    assert_eq!(stats.pull_requests, 60);
+    assert_eq!(stats.top_repos.len(), 1);
+    assert_eq!(stats.top_repos[0].commits, 100);
+    assert_eq!(stats.top_repos[0].prs, 10);
+    assert_eq!(stats.top_repos[0].total, 110);
+    assert_eq!(stats.languages.len(), 3);
+    assert!(
+        stats
+            .badges
+            .iter()
+            .any(|badge| badge == "Power Contributor")
+    );
+    assert!(stats.badges.iter().any(|badge| badge == "PR Machine"));
+    assert!(stats.badges.iter().any(|badge| badge == "Reviewer"));
+}
+
+#[test]
+fn compact_format_is_stable() {
+    assert_eq!(format_compact(999), "999");
+    assert_eq!(format_compact(1_500), "1.5k");
+    assert_eq!(format_compact(2_500_000), "2.5m");
+}
+
+#[test]
+fn time_ago_formats_github_timestamps() {
+    assert_eq!(time_ago("not-a-date", 0), "not-a-date");
+    let epoch = github_companion_rune::models::iso_epoch_seconds("2026-01-02T00:00:00Z").unwrap();
+    assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 30), "30s ago");
+    assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 120), "2m ago");
+    assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 7_200), "2h ago");
+    assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 172_800), "2d ago");
+}

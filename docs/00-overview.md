@@ -12,6 +12,7 @@ Product vision and scope for `companion.github.com` (GitHub Companion).
 - **Surfaces:** `packages/extensions/browsers` (`@github-companion/browser`,
   dual MV2/MV3 webpack build), `packages/apps/desktop/tauri`
   (`@github-companion/desktop-tauri`, local-first desktop apps),
+  `packages/apps/desktop/rune` (native Rust/Rune desktop app),
   `packages/landing` (marketing/downloads site), `assets/` branding,
   `scripts/install*.sh`.
 - **Scope boundary:** dependency-free — content scripts and popup use

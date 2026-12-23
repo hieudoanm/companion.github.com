@@ -38,3 +38,18 @@ Dashboard TUI, `repos`, `pulls`, `merge`, `docs`, `languages` — token from
 | macOS Intel         | `cli-github-x86_64-apple-darwin`         |
 | Windows x86_64      | `cli-github-x86_64-pc-windows-msvc.exe`  |
 | Windows ARM64       | `cli-github-aarch64-pc-windows-msvc.exe` |
+
+## Desktop app (macOS, Apple Silicon)
+
+Native Rust/Rune app — repositories, pull requests, Actions, Wrapped, and the
+following directory. Token is entered on first run and kept in memory only.
+
+| Platform    | Asset                              |
+| ----------- | ---------------------------------- |
+| macOS arm64 | `github-companion-macos-arm64.dmg` |
+
+Install from the repo:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/scripts/install.sh | bash -s -- --desktop
+```

@@ -8,6 +8,7 @@ on:
     branches: ['master']
     paths:
       - 'packages/apps/desktop/tauri/**'
+      - 'packages/apps/desktop/rune/**'
       - '.github/workflows/ci-desktop.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -18,6 +19,7 @@ on:
   pull_request:
     paths:
       - 'packages/apps/desktop/tauri/**'
+      - 'packages/apps/desktop/rune/**'
       - '.github/workflows/ci-desktop.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -121,3 +123,101 @@ jobs:
 
       - name: Check
         run: cargo check
+
+  desktop-rune:
+    name: Desktop - Rune
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: packages/apps/desktop/rune
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: packages/apps/desktop/rune
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test
+
+      - name: Check
+        run: cargo check --all-targets
+
+  desktop-rune-build:
+    name: Desktop - Rune Build (macOS .app)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: packages/apps/desktop/rune
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install rsvg-convert
+        run: brew install librsvg
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: packages/apps/desktop/rune
+
+      - name: Package GitHub Companion.app + DMG
+        run: ./scripts/package-app.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: github-companion-macos-arm64
+          path: packages/apps/desktop/rune/target/dist/github-companion-macos-arm64.dmg*
+
+  desktop-rune-package:
+    name: Desktop - Rune macOS package
+    needs: desktop-rune
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: packages/apps/desktop/rune
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install rsvg-convert
+        run: brew install librsvg
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: packages/apps/desktop/rune
+
+      - name: Package DMG
+        run: ./scripts/package-dmg.sh
+
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: github-companion-macos-arm64
+          path: |
+            packages/apps/desktop/rune/target/dist/github-companion-macos-arm64.dmg
+            packages/apps/desktop/rune/target/dist/github-companion-macos-arm64.dmg.sha256
+          if-no-files-found: error
+          retention-days: 7

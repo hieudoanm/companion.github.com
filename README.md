@@ -13,9 +13,10 @@ Browser extensions and local-first desktop apps that make
   clicks (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target
   `_blank` are untouched. Ships as MV3 (Chrome/Edge/Firefox ≥ 109) and MV2
   (Firefox legacy).
-- **Desktop apps** (`packages/apps/desktop/tauri`) — local-first repository
-  dashboard, pull/action views, GitHub Wrapped, and a following directory in a
-  Next.js static export packaged as a Tauri desktop shell.
+- **Desktop apps** (`packages/apps/desktop/tauri`,
+  `packages/apps/desktop/rune`) — local-first repository dashboard,
+  pull/action views, GitHub Wrapped, and a following directory, available as a
+  Next.js/Tauri shell and as a native Rust/Rune app.
 
 ## Repository layout
 
@@ -26,7 +27,8 @@ companion.github.com/
 │   │   └── browsers/   # @github-companion/browser — the extension (MV2 + MV3)
 │   ├── apps/
 │   │   └── desktop/
-│   │       └── tauri/  # @github-companion/desktop-tauri — Next.js + Tauri apps
+│   │       ├── tauri/  # @github-companion/desktop-tauri — Next.js + Tauri apps
+│   │       └── rune/   # github-companion — native Rust/Rune desktop app
 │   └── landing/        # @github-companion/landing — Next.js static site (Pages)
 ├── crates/
 │   ├── github-core/     # GitHub API client, models and generators
@@ -50,16 +52,20 @@ Install from a release instead:
 ./scripts/install.sh --chrome     # MV3 zip for Chrome/Edge
 ./scripts/install.sh --firefox    # MV3 xpi for Firefox ≥ 109
 ./scripts/install.sh --legacy     # MV2 zip for older browsers
-./scripts/install-local.sh --all  # build from this checkout instead
+./scripts/install.sh --desktop    # native macOS Rune app
+./scripts/install-local.sh --all  # build browser extensions from this checkout
 ```
 
 Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 `/downloads/` for the extension artifacts.
 
 Desktop apps live in `packages/apps/desktop/tauri` (repository dashboard,
-pulls/actions, GitHub Wrapped, following directory). Run locally with
-`pnpm --filter @github-companion/desktop-tauri dev` or in the desktop shell
-with `pnpm --filter @github-companion/desktop-tauri tauri:dev`.
+pulls/actions, GitHub Wrapped, following directory) and
+`packages/apps/desktop/rune` (the same surfaces as a native Rust/Rune app).
+Run the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or
+in its desktop shell with `pnpm --filter @github-companion/desktop-tauri
+tauri:dev`; run the native app with `cd packages/apps/desktop/rune && cargo
+run`.
 
 ## Validation
 

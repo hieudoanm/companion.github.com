@@ -1,0 +1,396 @@
+use std::thread;
+
+use serde_json::json;
+
+use crate::github::{Client, PULLS_QUERY, REPOS_QUERY, WRAPPED_QUERY};
+use crate::models::{ActionRun, compute_wrapped, parse_pull_requests, parse_repositories};
+use crate::state::{MergeResult, Screen, State};
+
+pub fn connect(state: &mut State) {
+    let token = state.token_text();
+    if token.is_empty() {
+        state.connect_error = "Enter a GitHub personal access token".into();
+        return;
+    }
+    state.session_id = state.session_id.wrapping_add(1);
+    let session = state.session_id;
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.validating = true;
+    state.connect_error.clear();
+    state.notice.clear();
+    let _ = rune::task::spawn("github token validation", move || {
+        let result = Client::new(token.clone()).validate();
+        handle.update_if(move |state, _| {
+            if state.session_id != session {
+                return false;
+            }
+            state.validating = false;
+            match result {
+                Ok(login) => {
+                    state.token = token;
+                    state.viewer_login = login;
+                    state.screen = Screen::Main;
+                    state.notice = "Connected to GitHub".into();
+                    load_all(state);
+                }
+                Err(error) => {
+                    state.connect_error = error;
+                }
+            }
+            true
+        });
+    });
+}
+
+pub fn load_all(state: &mut State) {
+    fetch_repositories(state);
+    fetch_pull_requests(state);
+    fetch_actions(state);
+    fetch_wrapped(state);
+}
+
+pub fn fetch_repositories(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.repos_request = state.repos_request.wrapping_add(1);
+    let request = state.repos_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.repos_loading = true;
+    state.repos_error.clear();
+    let _ = rune::task::spawn("github repositories", move || {
+        let result = Client::new(token)
+            .graphql(REPOS_QUERY, json!({}))
+            .map(|data| parse_repositories(&data));
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.repos_request != request {
+                return false;
+            }
+            state.repos_loading = false;
+            match result {
+                Ok(repos) => state.repos = Some(repos),
+                Err(error) => state.repos_error = error,
+            }
+            true
+        });
+    });
+}
+
+pub fn fetch_pull_requests(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.pulls_request = state.pulls_request.wrapping_add(1);
+    let request = state.pulls_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.pulls_loading = true;
+    state.pulls_error.clear();
+    let cursor = state.pulls_cursors.get(state.pulls_page).cloned().flatten();
+    let _ = rune::task::spawn("github pull requests", move || {
+        let result = Client::new(token)
+            .graphql(
+                PULLS_QUERY,
+                json!({ "q": "is:pr is:open user:@me", "after": cursor }),
+            )
+            .map(|data| {
+                let search = &data["search"];
+                (
+                    parse_pull_requests(&data),
+                    search["issueCount"].as_u64().unwrap_or(0) as usize,
+                    search["pageInfo"]["hasNextPage"].as_bool().unwrap_or(false),
+                    search["pageInfo"]["endCursor"].as_str().map(str::to_string),
+                )
+            });
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.pulls_request != request {
+                return false;
+            }
+            state.pulls_loading = false;
+            match result {
+                Ok((pulls, total, has_next, end_cursor)) => {
+                    state.pulls_total = total;
+                    state.pulls_has_next = has_next;
+                    state.pulls_end_cursor = end_cursor;
+                    state.pulls = Some(pulls);
+                }
+                Err(error) => state.pulls_error = error,
+            }
+            true
+        });
+    });
+}
+
+pub fn refresh_pull_requests(state: &mut State) {
+    state.pulls_page = 0;
+    state.pulls_cursors = vec![None];
+    state.pulls_has_next = false;
+    state.pulls_end_cursor = None;
+    fetch_pull_requests(state);
+}
+
+pub fn next_pull_page(state: &mut State) {
+    if !state.pulls_has_next || state.pulls_loading {
+        return;
+    }
+    let Some(end_cursor) = state.pulls_end_cursor.clone() else {
+        return;
+    };
+    let next_page = state.pulls_page + 1;
+    if state.pulls_cursors.len() <= next_page {
+        state.pulls_cursors.push(Some(end_cursor));
+    }
+    state.pulls_page = next_page;
+    fetch_pull_requests(state);
+}
+
+pub fn previous_pull_page(state: &mut State) {
+    if state.pulls_page == 0 || state.pulls_loading {
+        return;
+    }
+    state.pulls_page -= 1;
+    fetch_pull_requests(state);
+}
+
+fn repo_runs(token: &str, repo: &str) -> Vec<ActionRun> {
+    let client = Client::new(token);
+    let path = format!("/repos/{repo}/actions/runs?per_page=15");
+    let Ok(value) = client.rest("GET", &path, None) else {
+        return Vec::new();
+    };
+    value["workflow_runs"]
+        .as_array()
+        .map(|runs| {
+            runs.iter()
+                .filter(|run| {
+                    run["status"]
+                        .as_str()
+                        .is_some_and(ActionRun::is_active_status)
+                })
+                .map(|run| ActionRun {
+                    id: run["id"].as_u64().unwrap_or(0),
+                    repo: repo.into(),
+                    name: run["name"].as_str().unwrap_or("Workflow").into(),
+                    title: run["display_title"].as_str().unwrap_or_default().into(),
+                    status: run["status"].as_str().unwrap_or_default().into(),
+                    url: run["html_url"].as_str().unwrap_or_default().into(),
+                    created_at: run["created_at"].as_str().unwrap_or_default().into(),
+                    branch: run["head_branch"].as_str().unwrap_or_default().into(),
+                    event: run["event"].as_str().unwrap_or_default().into(),
+                    attempt: run["run_attempt"].as_u64().unwrap_or(1),
+                    runners: Vec::new(),
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn fill_runner_labels(token: &str, run: &mut ActionRun) {
+    let client = Client::new(token);
+    let path = format!(
+        "/repos/{}/actions/runs/{}/jobs?per_page=100",
+        run.repo, run.id
+    );
+    let Ok(value) = client.rest("GET", &path, None) else {
+        return;
+    };
+    let mut counts = std::collections::HashMap::<String, u64>::new();
+    if let Some(jobs) = value["jobs"].as_array() {
+        for job in jobs {
+            if let Some(labels) = job["labels"].as_array() {
+                for label in labels.iter().filter_map(serde_json::Value::as_str) {
+                    *counts.entry(label.into()).or_default() += 1;
+                }
+            }
+        }
+    }
+    run.runners = counts.into_iter().collect();
+    run.runners.sort_by(|a, b| a.0.cmp(&b.0));
+}
+
+fn fetch_actions_sync(token: &str) -> Result<Vec<ActionRun>, String> {
+    let client = Client::new(token);
+    let repos_value = client.rest(
+        "GET",
+        "/user/repos?per_page=100&sort=pushed&direction=desc&affiliation=owner",
+        None,
+    )?;
+    let repos: Vec<String> = repos_value
+        .as_array()
+        .map(|repos| {
+            repos
+                .iter()
+                .filter_map(|repo| repo["full_name"].as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let mut runs = Vec::new();
+    for batch in repos.chunks(8) {
+        let mut batched = thread::scope(|scope| {
+            let handles: Vec<_> = batch
+                .iter()
+                .map(|repo| {
+                    let token = token.to_string();
+                    let repo = repo.clone();
+                    scope.spawn(move || repo_runs(&token, &repo))
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|handle| handle.join().unwrap_or_default())
+                .collect::<Vec<_>>()
+        });
+        for repo_runs in batched.drain(..) {
+            runs.extend(repo_runs);
+        }
+    }
+    for run in &mut runs {
+        fill_runner_labels(token, run);
+    }
+    runs.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+    Ok(runs)
+}
+
+pub fn fetch_actions(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.actions_request = state.actions_request.wrapping_add(1);
+    let request = state.actions_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.actions_loading = true;
+    state.actions_error.clear();
+    let _ = rune::task::spawn("github actions", move || {
+        let result = fetch_actions_sync(&token);
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.actions_request != request {
+                return false;
+            }
+            state.actions_loading = false;
+            match result {
+                Ok(runs) => state.actions = Some(runs),
+                Err(error) => state.actions_error = error,
+            }
+            true
+        });
+    });
+}
+
+pub fn fetch_wrapped(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.wrapped_request = state.wrapped_request.wrapping_add(1);
+    let request = state.wrapped_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.wrapped_loading = true;
+    state.wrapped_error.clear();
+    let _ = rune::task::spawn("github wrapped", move || {
+        let result = Client::new(token)
+            .graphql(WRAPPED_QUERY, json!({}))
+            .and_then(|data| compute_wrapped(&data));
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.wrapped_request != request {
+                return false;
+            }
+            state.wrapped_loading = false;
+            match result {
+                Ok(stats) => state.wrapped = Some(stats),
+                Err(error) => state.wrapped_error = error,
+            }
+            true
+        });
+    });
+}
+
+pub fn refresh_current(state: &mut State) {
+    match state.view {
+        crate::state::View::Repositories => fetch_repositories(state),
+        crate::state::View::PullRequests => refresh_pull_requests(state),
+        crate::state::View::Actions => fetch_actions(state),
+        crate::state::View::Wrapped => fetch_wrapped(state),
+        crate::state::View::Overview => load_all(state),
+        crate::state::View::Following => {}
+    }
+}
+
+pub fn merge_pull_request(state: &mut State, index: usize) {
+    let Some(pull) = state
+        .pulls
+        .as_ref()
+        .and_then(|pulls| pulls.get(index))
+        .cloned()
+    else {
+        return;
+    };
+    let key = pull.key();
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.merging = Some(key.clone());
+    state.merge_results.insert(
+        key.clone(),
+        MergeResult {
+            ok: false,
+            message: "merging…".into(),
+        },
+    );
+    let _ = rune::task::spawn("github squash merge", move || {
+        let path = format!("/repos/{}/pulls/{}/merge", pull.repository, pull.number);
+        let result =
+            Client::new(token).rest("PUT", &path, Some(json!({ "merge_method": "squash" })));
+        handle.update_if(move |state, _| {
+            if state.session_id != session {
+                return false;
+            }
+            state.merging = None;
+            let merge = match result {
+                Ok(value) => (
+                    value["merged"].as_bool().unwrap_or(false),
+                    value["message"]
+                        .as_str()
+                        .unwrap_or("merge failed")
+                        .to_string(),
+                ),
+                Err(error) => (false, error),
+            };
+            state.merge_results.insert(
+                key.clone(),
+                MergeResult {
+                    ok: merge.0,
+                    message: merge.1.clone(),
+                },
+            );
+            if merge.0 {
+                if let Some(pulls) = &mut state.pulls {
+                    pulls.retain(|item| item.key() != key);
+                }
+                state.pulls_total = state.pulls_total.saturating_sub(1);
+                state.notice = format!("Merged {key}");
+            } else {
+                state.notice = format!("{key}: {}", merge.1);
+            }
+            true
+        });
+    });
+}
