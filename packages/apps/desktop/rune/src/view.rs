@@ -40,6 +40,7 @@ fn sidebar(s: &State, k: &Kit) -> El {
         .label("GitHub Companion navigation")
         .inset(8.0)
         .row_gap(1.0)
+        .header_padding(28.0, 8.0)
         .header(
             row()
                 .w_full()
@@ -54,18 +55,31 @@ fn sidebar(s: &State, k: &Kit) -> El {
                         .child(text("GH").font(k.ty.small_medium).color(rune::Color::WHITE)),
                 )
                 .child(
-                    col().gap(1.0).children([
-                        text("GitHub Companion")
-                            .font(k.ty.ui_medium)
-                            .color(k.c.text_base),
-                        text(format!("@{}", s.viewer_login))
-                            .font(k.ty.caption())
-                            .color(k.c.text_faint)
-                            .truncate(),
-                    ]),
+                    col()
+                        .grow(1.0)
+                        .flex_basis(0.0)
+                        .min_w(0.0)
+                        .gap(1.0)
+                        .children([
+                            text("GitHub Companion")
+                                .font(k.ty.ui_medium)
+                                .color(k.c.text_base)
+                                .truncate(),
+                            text(format!("@{}", s.viewer_login))
+                                .font(k.ty.caption())
+                                .color(k.c.text_faint)
+                                .truncate(),
+                        ]),
                 ),
         )
         .section(nav_section("Workspace", &workspace, s.view, k))
+        .child(
+            col()
+                .key("nav-divider-workspace-insights")
+                .w_full()
+                .py(5.0)
+                .child(el().h(1.0).w_full().fill(k.c.border_muted)),
+        )
         .section(nav_section("Insights", &insights, s.view, k))
         .footer(
             col()

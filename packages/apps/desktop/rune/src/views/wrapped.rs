@@ -167,7 +167,13 @@ fn story_card(stats: &WrappedStats, index: usize, k: &Kit) -> El {
                 .font(rune::TextStyle::new(48.0, 680.0))
                 .color(slide.3),
         )
-        .child(text(slide.2).font(k.ty.body).color(k.c.text_muted))
+        .child(
+            text(slide.2)
+                .font(k.ty.body)
+                .color(k.c.text_muted)
+                .w_full()
+                .wrap(),
+        )
         .child(el().grow(1.0))
         .child(
             row().items_center().gap(6.0).children(
@@ -202,16 +208,18 @@ pub fn view(s: &State, k: &Kit) -> El {
     scroll_page(vec![
         row().w_full().items_center().gap(8.0)
             .child(
-                col().gap(3.0)
+                col().grow(1.0).flex_basis(0.0).min_w(0.0).gap(3.0)
                     .child(
                         text(format!("{}'s GitHub Wrapped", stats.name.clone().unwrap_or_else(|| stats.login.clone())))
                             .font(rune::TextStyle::new(24.0, 620.0).lh(28.0))
-                            .color(k.c.text_base),
+                            .color(k.c.text_base)
+                            .truncate(),
                     )
                     .child(
                         text(format!("@{} · {} followers · {} following", stats.login, stats.followers, stats.following))
                             .font(k.ty.small)
-                            .color(k.c.text_muted),
+                            .color(k.c.text_muted)
+                            .truncate(),
                     ),
             )
             .child(el().grow(1.0))
@@ -235,20 +243,19 @@ pub fn view(s: &State, k: &Kit) -> El {
             .child(metric("Commits", stats.commits.to_string(), format!("{} merged PRs", stats.merged_prs), theme::info(), k))
             .child(metric("Reviews", stats.reviews.to_string(), format!("{} issues", stats.issues), theme::violet(), k))
             .child(metric("Streak", format!("{} days", stats.longest_streak), format!("current {} days", stats.current_streak), theme::warning(), k)),
-        row().w_full().gap(12.0)
-            .child(card_children(
-                std::iter::once(label("Contribution heatmap", k))
-                    .chain(std::iter::once(heatmap(&stats.days, k)))
-                    .chain(std::iter::once(faint("Less → more contributions", k)))
-                    .collect(),
-                k,
-            ).grow(1.0).flex_basis(0.0).min_w(0.0))
-            .child(card_children(
-                std::iter::once(label("Highlights", k))
-                    .chain(stats.badges.iter().take(6).map(|copy| badge(copy, theme::success(), k)))
-                    .collect(),
-                k,
-            ).grow(1.0).flex_basis(0.0).min_w(0.0)),
+        card_children(
+            std::iter::once(label("Contribution heatmap", k))
+                .chain(std::iter::once(heatmap(&stats.days, k)))
+                .chain(std::iter::once(faint("Less → more contributions", k)))
+                .collect(),
+            k,
+        ),
+        card_children(
+            std::iter::once(label("Highlights", k))
+                .chain(stats.badges.iter().take(6).map(|copy| badge(copy, theme::success(), k)))
+                .collect(),
+            k,
+        ),
         row().w_full().gap(12.0)
             .child(card_children(
                 std::iter::once(label("Top repositories", k))

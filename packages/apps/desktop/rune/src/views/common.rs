@@ -44,22 +44,37 @@ pub fn label(copy: impl Into<String>, k: &Kit) -> El {
 }
 
 pub fn muted(copy: impl Into<String>, k: &Kit) -> El {
-    text(copy.into()).font(k.ty.small).color(k.c.text_muted)
+    text(copy.into())
+        .font(k.ty.small)
+        .color(k.c.text_muted)
+        .w_full()
+        .wrap()
 }
 
 pub fn faint(copy: impl Into<String>, k: &Kit) -> El {
-    text(copy.into()).font(k.ty.caption()).color(k.c.text_faint)
+    text(copy.into())
+        .font(k.ty.caption())
+        .color(k.c.text_faint)
+        .w_full()
+        .wrap()
 }
 
 pub fn badge(copy: impl Into<String>, color: Color, k: &Kit) -> El {
     row()
         .items_center()
+        .max_w_full()
+        .shrink()
         .px(7.0)
         .py(3.0)
         .radius(999.0)
         .fill(theme::with_alpha(color, 0.13))
         .border(1.0, theme::with_alpha(color, 0.32))
-        .child(text(copy.into()).font(k.ty.caption()).color(color))
+        .child(
+            text(copy.into())
+                .font(k.ty.caption())
+                .color(color)
+                .truncate(),
+        )
 }
 
 pub fn ci_color(state: Option<&str>, k: &Kit) -> Color {
@@ -143,17 +158,24 @@ pub fn loading_or_error(loading: bool, error: &str, empty: Option<&str>, k: &Kit
         return Some(card_children(
             vec![
                 badge("Error", theme::danger(), k),
-                text(error).font(k.ty.small).color(theme::danger()),
+                text(error)
+                    .font(k.ty.small)
+                    .color(theme::danger())
+                    .w_full()
+                    .wrap(),
             ],
             k,
         ));
     }
     empty.map(|copy| {
-        col()
-            .w_full()
-            .py(24.0)
-            .center()
-            .child(text(copy).font(k.ty.small).color(k.c.text_faint))
+        col().w_full().py(24.0).center().child(
+            text(copy)
+                .font(k.ty.small)
+                .color(k.c.text_faint)
+                .w_full()
+                .wrap()
+                .align(Align::Center),
+        )
     })
 }
 

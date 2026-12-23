@@ -7,6 +7,40 @@ use crate::models::PullRequest;
 use crate::state::State;
 use crate::theme;
 
+pub(crate) fn group_pull_indexes(pulls: &[PullRequest]) -> Vec<(&str, Vec<usize>)> {
+    let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
+    for (index, pull) in pulls.iter().enumerate() {
+        let branch = if pull.head_ref.is_empty() {
+            "(unknown branch)"
+        } else {
+            pull.head_ref.as_str()
+        };
+        if let Some((_, indexes)) = groups.iter_mut().find(|(name, _)| *name == branch) {
+            indexes.push(index);
+        } else {
+            groups.push((branch, vec![index]));
+        }
+    }
+    groups.sort_by(|(left, _), (right, _)| {
+        left.to_lowercase()
+            .cmp(&right.to_lowercase())
+            .then_with(|| left.cmp(right))
+    });
+    for (_, indexes) in &mut groups {
+        indexes.sort_by(|left, right| {
+            let left_pull = &pulls[*left];
+            let right_pull = &pulls[*right];
+            left_pull
+                .repository
+                .to_lowercase()
+                .cmp(&right_pull.repository.to_lowercase())
+                .then_with(|| left_pull.repository.cmp(&right_pull.repository))
+                .then_with(|| left_pull.number.cmp(&right_pull.number))
+        });
+    }
+    groups
+}
+
 fn pull_row(index: usize, pull: &PullRequest, s: &State, k: &Kit) -> El {
     let key = pull.key();
     let result = s.merge_results.get(&key);
@@ -88,19 +122,7 @@ pub fn view(s: &State, k: &Kit) -> El {
         ]);
     }
 
-    let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
-    for (index, pull) in pulls.iter().enumerate() {
-        let branch = if pull.head_ref.is_empty() {
-            "(unknown branch)"
-        } else {
-            pull.head_ref.as_str()
-        };
-        if let Some((_, indexes)) = groups.iter_mut().find(|(name, _)| *name == branch) {
-            indexes.push(index);
-        } else {
-            groups.push((branch, vec![index]));
-        }
-    }
+    let groups = group_pull_indexes(pulls);
     let mut rows = Vec::new();
     for (branch, indexes) in groups {
         rows.push(
@@ -111,6 +133,8 @@ pub fn view(s: &State, k: &Kit) -> El {
             ))
             .font(k.ty.caption().tracking(0.7))
             .color(k.c.text_faint)
+            .w_full()
+            .truncate()
             .pt(8.0),
         );
         rows.extend(
@@ -153,4 +177,45 @@ pub fn view(s: &State, k: &Kit) -> El {
             ),
         super::common::card_children(rows, k),
     ])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pull(branch: &str, repository: &str, number: u64) -> PullRequest {
+        PullRequest {
+            number,
+            repository: repository.into(),
+            head_ref: branch.into(),
+            ..PullRequest::default()
+        }
+    }
+
+    #[test]
+    fn pull_groups_sort_branches_and_repositories_alphabetically() {
+        let pulls = vec![
+            pull("zeta", "owner/zed", 1),
+            pull("alpha", "owner/zed", 2),
+            pull("alpha", "owner/alpha", 3),
+            pull("beta", "owner/middle", 4),
+        ];
+
+        let groups = group_pull_indexes(&pulls);
+
+        assert_eq!(
+            groups,
+            vec![("alpha", vec![2, 1]), ("beta", vec![3]), ("zeta", vec![0]),]
+        );
+    }
+
+    #[test]
+    fn empty_branch_sorts_as_unknown_group() {
+        let pulls = vec![pull("", "owner/zed", 1), pull("alpha", "owner/alpha", 2)];
+
+        let groups = group_pull_indexes(&pulls);
+
+        assert_eq!(groups[0].0, "(unknown branch)");
+        assert_eq!(groups[1].0, "alpha");
+    }
 }

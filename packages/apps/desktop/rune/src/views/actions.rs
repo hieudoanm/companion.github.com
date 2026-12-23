@@ -9,7 +9,7 @@ use crate::state::State;
 use crate::theme;
 
 fn run_row(run: &ActionRun, k: &Kit) -> El {
-    let mut runner_badges = row().items_center().gap(4.0);
+    let mut runner_badges = row().w_full().items_center().gap(4.0).flex_wrap();
     for (label, count) in &run.runners {
         let color = if label.starts_with("macos") {
             theme::violet()
@@ -31,6 +31,33 @@ fn run_row(run: &ActionRun, k: &Kit) -> El {
         ));
     }
 
+    let mut details = col()
+        .grow(1.0)
+        .flex_basis(0.0)
+        .min_w(0.0)
+        .gap(3.0)
+        .child(
+            text(format!("{} · {} · {}", run.repo, run.name, run.title))
+                .font(k.ty.small_medium)
+                .color(k.c.text_base)
+                .truncate(),
+        )
+        .child(
+            text(format!(
+                "{} · {} · attempt {} · {}",
+                run.branch,
+                run.event,
+                run.attempt,
+                crate::models::time_ago_now(&run.created_at)
+            ))
+            .font(k.ty.caption())
+            .color(k.c.text_faint)
+            .truncate(),
+        );
+    if !run.runners.is_empty() {
+        details = details.child(runner_badges);
+    }
+
     row()
         .w_full()
         .items_center()
@@ -38,32 +65,7 @@ fn run_row(run: &ActionRun, k: &Kit) -> El {
         .py(8.0)
         .border_sides([0.0, 0.0, 1.0, 0.0], k.c.border_muted)
         .child(status_badge(&run.status, k))
-        .child(
-            col()
-                .grow(1.0)
-                .flex_basis(0.0)
-                .min_w(0.0)
-                .gap(2.0)
-                .child(
-                    text(format!("{} · {} · {}", run.repo, run.name, run.title))
-                        .font(k.ty.small_medium)
-                        .color(k.c.text_base)
-                        .truncate(),
-                )
-                .child(
-                    text(format!(
-                        "{} · {} · attempt {} · {}",
-                        run.branch,
-                        run.event,
-                        run.attempt,
-                        crate::models::time_ago_now(&run.created_at)
-                    ))
-                    .font(k.ty.caption())
-                    .color(k.c.text_faint)
-                    .truncate(),
-                ),
-        )
-        .child(runner_badges)
+        .child(details)
         .child(open_button(run.url.clone(), k))
 }
 
@@ -83,7 +85,9 @@ fn concurrency_table(k: &Kit) -> El {
                         row_values.0, row_values.1, row_values.2, row_values.3, row_values.4
                     ))
                     .font(k.ty.small)
-                    .color(k.c.text_muted),
+                    .color(k.c.text_muted)
+                    .w_full()
+                    .wrap(),
                 )
             }))
             .chain(std::iter::once(faint(
@@ -119,7 +123,9 @@ pub fn view(s: &State, k: &Kit) -> El {
             "{running} running · {queued} queued · {macos_jobs} macOS jobs (free tier cap: 5)"
         ))
         .font(k.ty.small)
-        .color(k.c.text_muted),
+        .color(k.c.text_muted)
+        .w_full()
+        .wrap(),
         card_children(runs.iter().map(|run| run_row(run, k)).collect(), k),
         concurrency_table(k),
     ])

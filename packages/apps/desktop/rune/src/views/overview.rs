@@ -29,7 +29,13 @@ fn nav_card(
                 .child(badge(title, color, k))
                 .child(el().grow(1.0)),
         )
-        .child(text(description).font(k.ty.small).color(k.c.text_muted))
+        .child(
+            text(description)
+                .font(k.ty.small)
+                .color(k.c.text_muted)
+                .w_full()
+                .wrap(),
+        )
         .child(
             Button::new("Open")
                 .variant(ButtonVariant::Outline)
@@ -63,7 +69,9 @@ pub fn view(s: &State, k: &Kit) -> El {
                     s.viewer_login
                 ))
                 .font(k.ty.small)
-                .color(k.c.text_muted),
+                .color(k.c.text_muted)
+                .w_full()
+                .truncate(),
             ),
         row()
             .w_full()

@@ -1,4 +1,4 @@
-use rune::{Color, col, row, text};
+use rune::{Align, Color, col, row, text};
 use rune_kit::{Button, ButtonVariant, Field, Kit, TextInput};
 
 use crate::api;
@@ -48,7 +48,9 @@ pub fn view(s: &State, k: &Kit) -> rune::El {
         .child(
             text("Dashboards, pull requests, Actions, Wrapped, and following — powered directly by the GitHub API with no backend, analytics, or telemetry.")
                 .font(k.ty.small)
-                .color(k.c.text_muted),
+                .color(k.c.text_muted)
+                .w_full()
+                .wrap(),
         )
         .child(Field::new().label("Personal access token").control(token).build(k))
         .child(
@@ -65,14 +67,18 @@ pub fn view(s: &State, k: &Kit) -> rune::El {
             text(&s.connect_error)
                 .font(k.ty.caption())
                 .color(theme::danger())
-                .center(),
+                .w_full()
+                .wrap()
+                .align(Align::Center),
         );
     }
     form = form.child(
         text("The token is kept only in memory for this app session. Set GITHUB_TOKEN or GH_TOKEN to skip this screen.")
             .font(k.ty.caption())
             .color(k.c.text_faint)
-            .center(),
+            .w_full()
+            .wrap()
+            .align(Align::Center),
     );
 
     col().w_full().h_full().center().fill(k.c.page).child(form)

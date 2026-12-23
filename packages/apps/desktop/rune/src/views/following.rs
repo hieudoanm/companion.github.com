@@ -117,7 +117,14 @@ pub fn view(s: &State, k: &Kit) -> El {
         .collect::<Vec<_>>();
 
     let mut rows = Vec::new();
-    rows.push(row().w_full().items_center().gap(5.0).children(categories));
+    rows.push(
+        row()
+            .w_full()
+            .items_center()
+            .gap(5.0)
+            .flex_wrap()
+            .children(categories),
+    );
     if filtered.is_empty() {
         rows.push(
             col().w_full().py(24.0).center().child(
