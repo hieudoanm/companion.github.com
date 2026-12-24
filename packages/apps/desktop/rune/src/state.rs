@@ -12,6 +12,48 @@ pub enum Screen {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ThemeMode {
+    System,
+    Light,
+    Dark,
+}
+
+impl ThemeMode {
+    /// `RUNE_THEME=light|dark|system` overrides the OS appearance (used by e2e).
+    pub fn from_env() -> Self {
+        match std::env::var("RUNE_THEME").as_deref() {
+            Ok("light") => Self::Light,
+            Ok("dark") => Self::Dark,
+            _ => Self::System,
+        }
+    }
+
+    pub fn effective(self, system_dark: bool) -> bool {
+        match self {
+            Self::System => system_dark,
+            Self::Light => false,
+            Self::Dark => true,
+        }
+    }
+
+    pub fn cycle(self) -> Self {
+        match self {
+            Self::System => Self::Light,
+            Self::Light => Self::Dark,
+            Self::Dark => Self::System,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::System => "Auto",
+            Self::Light => "Light",
+            Self::Dark => "Dark",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum View {
     Overview,
     Repositories,
@@ -22,6 +64,19 @@ pub enum View {
 }
 
 impl View {
+    /// `GITHUB_COMPANION_VIEW=overview|repositories|pulls|actions|wrapped|following`
+    /// deep-links into a tab (used by e2e captures).
+    pub fn from_env() -> Option<Self> {
+        match std::env::var("GITHUB_COMPANION_VIEW").as_deref() {
+            Ok("repositories") => Some(Self::Repositories),
+            Ok("pulls") | Ok("pull-requests") => Some(Self::PullRequests),
+            Ok("actions") => Some(Self::Actions),
+            Ok("wrapped") => Some(Self::Wrapped),
+            Ok("following") => Some(Self::Following),
+            _ => None,
+        }
+    }
+
     pub fn title(self) -> &'static str {
         match self {
             Self::Overview => "Overview",
@@ -70,6 +125,7 @@ pub struct State {
     pub following_filter: TextEdit,
     pub merging: Option<String>,
     pub merge_results: HashMap<String, MergeResult>,
+    pub theme: ThemeMode,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -85,7 +141,7 @@ impl State {
             .unwrap_or_default();
         Self {
             screen: Screen::Connect,
-            view: View::Overview,
+            view: View::from_env().unwrap_or(View::Overview),
             token_input: TextEdit::new(token),
             token: String::new(),
             viewer_login: String::new(),
@@ -119,6 +175,7 @@ impl State {
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
+            theme: ThemeMode::from_env(),
         }
     }
 
@@ -159,6 +216,7 @@ impl State {
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
+            theme: ThemeMode::from_env(),
         }
     }
 

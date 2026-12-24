@@ -31,6 +31,10 @@ cargo fmt -- --check
 - `src/view.rs` + `src/views/` — connect screen, console shell, overview,
   repository dashboard, pull requests, Actions, Wrapped, and following.
 - `tests/` — headless tests only; no inline `#[cfg(test)]` modules.
+- `e2e/` — `e2e/capture.py` launches the release binary per scenario and writes
+  numbered screenshots under `e2e/screenshots/{light,dark}/`. Theme is forced
+  with `RUNE_THEME=light|dark`; tabs deep-link via `GITHUB_COMPANION_VIEW`;
+  `GITHUB_TOKEN`/`GH_TOKEN` (or `gh auth token`) unlocks the main shell.
 
 ## Conventions
 
@@ -50,3 +54,7 @@ cargo fmt -- --check
 
 `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`, and
 `cargo test` must pass from this directory.
+
+Theme: `State.theme` (`ThemeMode` System/Light/Dark, `RUNE_THEME` env
+override) cycles from the header button; `view_fn` resolves it against
+`cx.system_dark()`.

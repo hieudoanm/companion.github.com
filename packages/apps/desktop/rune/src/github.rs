@@ -3,8 +3,15 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-const API: &str = "https://api.github.com";
-const GRAPHQL: &str = "https://api.github.com/graphql";
+/// REST/GraphQL root. `GITHUB_API_BASE` overrides it (e.g. a local mock
+/// server for e2e); defaults to api.github.com.
+fn api_base() -> String {
+    std::env::var("GITHUB_API_BASE")
+        .ok()
+        .map(|base| base.trim_end_matches('/').to_string())
+        .filter(|base| !base.is_empty())
+        .unwrap_or_else(|| "https://api.github.com".into())
+}
 
 pub const REPOS_QUERY: &str = r#"query {
   viewer {
@@ -150,7 +157,7 @@ impl Client {
         let body = json!({ "query": query, "variables": variables }).to_string();
         let auth = format!("Bearer {}", self.token);
         let response = Self::agent()
-            .post(GRAPHQL)
+            .post(&format!("{}/graphql", api_base()))
             .header("Authorization", &auth)
             .header("Accept", "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
@@ -177,7 +184,7 @@ impl Client {
     }
 
     pub fn rest(&self, method: &str, path: &str, body: Option<Value>) -> Result<Value, String> {
-        let url = format!("{API}{path}");
+        let url = format!("{}{}", api_base(), path);
         let auth = format!("Bearer {}", self.token);
         let agent = Self::agent();
         let body_text = body.map(|body| body.to_string()).unwrap_or_default();
