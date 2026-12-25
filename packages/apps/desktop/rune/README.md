@@ -6,6 +6,7 @@ rune-kit. It mirrors the Tauri app's main surfaces without a webview:
 - repository dashboard with CI status
 - open pull requests and squash-merge actions
 - active GitHub Actions runs and runner labels
+- cron schedule explainer (crontab.guru-style, GitHub Actions conventions)
 - GitHub Wrapped statistics, heatmap, highlights, languages, and story cards
 - categorized following directory
 

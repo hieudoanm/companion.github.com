@@ -5,7 +5,7 @@ use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use crate::api;
 use crate::state::{Screen, State, View};
 use crate::theme;
-use crate::views::{actions, connect, dashboard, following, overview, pulls, wrapped};
+use crate::views::{actions, connect, cron, dashboard, following, overview, pulls, wrapped};
 
 fn nav_row(view: View, label: &'static str, current: View, k: &Kit) -> El {
     SidebarRow::new(label)
@@ -34,6 +34,7 @@ fn sidebar(s: &State, k: &Kit) -> El {
         (View::Repositories, "Repositories"),
         (View::PullRequests, "Pull requests"),
         (View::Actions, "Actions"),
+        (View::Cron, "Cron"),
     ];
     let insights = [(View::Wrapped, "Wrapped"), (View::Following, "Following")];
     Sidebar::new()
@@ -113,6 +114,7 @@ fn content(s: &State, k: &Kit) -> El {
         View::Repositories => dashboard::view(s, k),
         View::PullRequests => pulls::view(s, k),
         View::Actions => actions::view(s, k),
+        View::Cron => cron::view(s, k),
         View::Wrapped => wrapped::view(s, k),
         View::Following => following::view(s, k),
     }

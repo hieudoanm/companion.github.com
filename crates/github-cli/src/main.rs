@@ -17,6 +17,7 @@ async fn main() -> Result<()> {
         Command::Repos => commands::repos().await,
         Command::Pulls => commands::pulls().await,
         Command::Merge { repo, number } => commands::merge(repo, number).await,
+        Command::Cron { expression, count } => commands::cron(&expression, count),
         Command::Docs { kind } => docs::generate(kind.map(Into::into)).await,
         Command::Languages { repo, out } => commands::languages(repo, out).await,
     }

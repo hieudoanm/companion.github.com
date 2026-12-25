@@ -27,9 +27,12 @@ badge.
 - `crates/github-core` — GitHub API client (REST + GraphQL), models, doc
   template generators (licenses/gitignore via api.github.com, CoC embedded),
   languages-bar SVG renderer (colors embedded from github-linguist).
+- `crates/github-cron` — zero-dependency POSIX cron library matching GitHub
+  Actions `on.schedule` conventions (parse, English description, next runs in
+  UTC). Shared by the CLI and the Rune desktop app.
 - `crates/github-cli` — `github` binary: `dashboard` TUI (ratatui), `repos`,
-  `pulls`, `merge`, `docs`, `languages`. Token from `GITHUB_TOKEN`/`GH_TOKEN`
-  or `gh auth token`.
+  `pulls`, `merge`, `cron`, `docs`, `languages`. Token from
+  `GITHUB_TOKEN`/`GH_TOKEN` or `gh auth token`.
 - `.github/workflows/` — browser extension, CLI, landing, and desktop checks
   plus release automation.
 

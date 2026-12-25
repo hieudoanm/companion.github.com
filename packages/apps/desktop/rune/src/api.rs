@@ -328,7 +328,7 @@ pub fn refresh_current(state: &mut State) {
         crate::state::View::Actions => fetch_actions(state),
         crate::state::View::Wrapped => fetch_wrapped(state),
         crate::state::View::Overview => load_all(state),
-        crate::state::View::Following => {}
+        crate::state::View::Following | crate::state::View::Cron => {}
     }
 }
 

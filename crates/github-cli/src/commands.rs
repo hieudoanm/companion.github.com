@@ -52,3 +52,25 @@ pub(crate) async fn languages(repo: Option<String>, out: Option<PathBuf>) -> Res
     println!("wrote {}", path.display());
     Ok(())
 }
+
+pub(crate) fn cron(expression: &str, count: usize) -> Result<()> {
+    let schedule = github_cron::Schedule::parse(expression)
+        .map_err(|error| anyhow::anyhow!("invalid cron expression: {error}"))?;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or(0);
+    println!("{expression}");
+    println!("{}", schedule.describe());
+    println!();
+    println!("next {count} occurrence(s), UTC (GitHub Actions evaluates schedules in UTC):");
+    for unix in schedule.next_after(now, count) {
+        println!("  {}", github_cron::format_unix_utc(unix));
+    }
+    if schedule.next_after(now, count).is_empty() {
+        println!(
+            "  (none within the next 9 years — the expression may be impossible, e.g. Feb 31)"
+        );
+    }
+    Ok(())
+}

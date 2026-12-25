@@ -1,6 +1,7 @@
 pub mod actions;
 pub mod common;
 pub mod connect;
+pub mod cron;
 pub mod dashboard;
 pub mod following;
 pub mod overview;

@@ -32,6 +32,7 @@ companion.github.com/
 │   └── landing/        # @github-companion/landing — Next.js static site (Pages)
 ├── crates/
 │   ├── github-core/     # GitHub API client, models and generators
+│   ├── github-cron/     # POSIX cron per GitHub Actions conventions (no deps)
 │   └── github-cli/      # `github` binary — dashboard TUI and repo generators
 ├── scripts/            # install.sh / install-local.sh for the extension
 ├── assets/             # branding SVGs + svg-to-png/sync-assets scripts

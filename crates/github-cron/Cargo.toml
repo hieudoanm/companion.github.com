@@ -1,0 +1,9 @@
+[package]
+name = "github-cron"
+description = "POSIX cron parsing, English descriptions, and next-run computation matching GitHub Actions conventions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

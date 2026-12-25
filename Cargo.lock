@@ -739,6 +739,7 @@ dependencies = [
  "crossterm",
  "dialoguer",
  "github-core",
+ "github-cron",
  "ratatui",
  "serde_json",
  "tokio",
@@ -754,6 +755,10 @@ dependencies = [
  "serde_json",
  "tokio",
 ]
+
+[[package]]
+name = "github-cron"
+version = "0.0.1"
 
 [[package]]
 name = "hashbrown"

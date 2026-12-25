@@ -91,6 +91,7 @@ fn main_views_keep_long_content_within_parent_bounds() {
         View::Repositories,
         View::PullRequests,
         View::Actions,
+        View::Cron,
         View::Wrapped,
         View::Following,
     ] {

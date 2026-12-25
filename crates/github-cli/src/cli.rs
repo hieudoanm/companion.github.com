@@ -20,6 +20,14 @@ pub(crate) enum Command {
     Pulls,
     /// Squash-merge a pull request: OWNER/REPO NUMBER
     Merge { repo: String, number: u64 },
+    /// Explain a cron expression crontab.guru-style (GitHub Actions conventions)
+    Cron {
+        /// Five-field POSIX cron expression, e.g. "0 9 * * 1-5"
+        expression: String,
+        /// Number of upcoming occurrences to print
+        #[arg(short, long, default_value = "5")]
+        count: usize,
+    },
     /// Generate LICENSE / .gitignore / CODE_OF_CONDUCT.md via picker
     Docs {
         /// Skip the kind picker and go straight to this type

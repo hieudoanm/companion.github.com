@@ -75,6 +75,7 @@ fn every_main_view_builds_in_both_modes() {
         View::Repositories,
         View::PullRequests,
         View::Actions,
+        View::Cron,
         View::Wrapped,
         View::Following,
     ] {

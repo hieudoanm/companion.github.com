@@ -59,6 +59,7 @@ pub enum View {
     Repositories,
     PullRequests,
     Actions,
+    Cron,
     Wrapped,
     Following,
 }
@@ -71,6 +72,7 @@ impl View {
             Ok("repositories") => Some(Self::Repositories),
             Ok("pulls") | Ok("pull-requests") => Some(Self::PullRequests),
             Ok("actions") => Some(Self::Actions),
+            Ok("cron") => Some(Self::Cron),
             Ok("wrapped") => Some(Self::Wrapped),
             Ok("following") => Some(Self::Following),
             _ => None,
@@ -83,6 +85,7 @@ impl View {
             Self::Repositories => "Repositories",
             Self::PullRequests => "Pull requests",
             Self::Actions => "Actions",
+            Self::Cron => "Cron schedules",
             Self::Wrapped => "GitHub Wrapped",
             Self::Following => "My Following",
         }
@@ -122,6 +125,7 @@ pub struct State {
     pub wrapped_error: String,
     pub wrapped_request: u64,
     pub story_index: usize,
+    pub cron_input: TextEdit,
     pub following_filter: TextEdit,
     pub merging: Option<String>,
     pub merge_results: HashMap<String, MergeResult>,
@@ -172,6 +176,9 @@ impl State {
             wrapped_error: String::new(),
             wrapped_request: 0,
             story_index: 0,
+            cron_input: TextEdit::new(
+                std::env::var("GITHUB_COMPANION_CRON").unwrap_or_else(|_| "0 9 * * 1-5".to_owned()),
+            ),
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
@@ -213,6 +220,9 @@ impl State {
             wrapped_error: String::new(),
             wrapped_request: 0,
             story_index: 0,
+            cron_input: TextEdit::new(
+                std::env::var("GITHUB_COMPANION_CRON").unwrap_or_else(|_| "0 9 * * 1-5".to_owned()),
+            ),
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),

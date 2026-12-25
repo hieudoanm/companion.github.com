@@ -1,8 +1,8 @@
 # packages/apps/desktop/rune — GitHub Companion
 
 Native Rust/Rune desktop implementation of the GitHub Companion dashboards.
-No webview: repositories, pull requests, Actions, Wrapped, and the categorized
-following directory are rendered by Rune + rune-kit.
+No webview: repositories, pull requests, Actions, the cron explainer, Wrapped,
+and the categorized following directory are rendered by Rune + rune-kit.
 
 ## Commands
 
@@ -29,7 +29,7 @@ cargo fmt -- --check
   directory.
 - `src/theme.rs` — GitHub palette and semantic colors.
 - `src/view.rs` + `src/views/` — connect screen, console shell, overview,
-  repository dashboard, pull requests, Actions, Wrapped, and following.
+  repository dashboard, pull requests, Actions, cron, Wrapped, and following.
 - `tests/` — headless tests only; no inline `#[cfg(test)]` modules.
 - `e2e/` — `e2e/capture.py` launches the release binary per scenario and writes
   numbered screenshots under `e2e/screenshots/{light,dark}/`. Theme is forced
@@ -41,6 +41,9 @@ cargo fmt -- --check
 - Standalone crate: excluded from the root Cargo workspace, own committed
   `Cargo.lock`; Rune/rune-kit are pinned to the same git revision and must be
   updated together.
+- Cron functionality comes from the zero-dependency `crates/github-cron` path
+  dependency (shared with `github-cli`); never reimplement cron parsing locally
+  and never add dependencies to that crate.
 - Networking must stay off the UI thread. Push results through
   `AppHandle::update_if` and always check both `session_id` and the per-resource
   request id before mutating state.

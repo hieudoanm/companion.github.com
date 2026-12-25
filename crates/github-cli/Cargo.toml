@@ -12,6 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 github-core = { path = "../github-core" }
+github-cron = { path = "../github-cron" }
 anyhow.workspace = true
 clap.workspace = true
 dialoguer.workspace = true

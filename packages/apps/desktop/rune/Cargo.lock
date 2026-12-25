@@ -163,12 +163,17 @@ dependencies = [
 name = "github-companion-rune"
 version = "0.0.1"
 dependencies = [
+ "github-cron",
  "rune",
  "rune-kit",
  "serde",
  "serde_json",
  "ureq",
 ]
+
+[[package]]
+name = "github-cron"
+version = "0.0.1"
 
 [[package]]
 name = "http"
