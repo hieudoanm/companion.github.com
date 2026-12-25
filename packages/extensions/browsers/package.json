@@ -54,7 +54,7 @@
     "style-loader": "4.0.0",
     "ts-loader": "10.0.0",
     "ts-node": "10.9.2",
-    "typescript": "7.1.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2",
     "web-ext": "10.10.0",
