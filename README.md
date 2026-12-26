@@ -9,7 +9,7 @@
     <a href="https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml?query=branch%3Amaster"><img src="https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml/badge.svg?branch=master" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
   </p>
-  <img src="assets/demo/gif/desktop.gif" width="900" alt="Animated tour of the GitHub Companion desktop dashboard, pull requests, issues, actions, Wrapped, and following views" />
+  <img src="assets/demo/gif/desktop.gif" width="900" alt="Animated tour of the GitHub Companion desktop dashboard, pull requests, issues, and actions" />
 </div>
 
 ## Features

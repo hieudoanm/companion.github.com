@@ -32,7 +32,7 @@ Rules for working in `assets/`.
 - `og.svg` is 1280x640; `logo.svg` is a 420x420 rounded mark (coral gradient +
   spark) that renders as the site favicon/logo.
 - `demo/gif/desktop.gif` is assembled from the mocked Tauri screenshots;
-  refresh it after changing those screens and keep it optimized (960x540,
+  refresh it after changing those screens and keep it optimized (960x496,
   roughly under 250 KB).
 
 ## Validation
