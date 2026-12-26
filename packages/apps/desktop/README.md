@@ -1,7 +1,7 @@
 # packages/apps/desktop — GitHub Companion desktop apps
 
 Two desktop implementations of the GitHub Companion dashboards (repositories,
-pull requests, Actions, Wrapped, categorized following directory):
+pull requests, issues, Actions, Wrapped, categorized following directory):
 
 - `tauri/` (`@github-companion/desktop-tauri`) — Next.js 16 + React 19 +
   Tailwind CSS 4 + daisyUI 5 static export packaged with Tauri 2

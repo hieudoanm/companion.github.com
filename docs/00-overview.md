@@ -5,7 +5,7 @@ Product vision and scope for `companion.github.com` (GitHub Companion).
 - **What it is:** browser extensions and local-first desktop apps that
   improve github.com — the extension intercepts clicks on GitHub links to
   open them in a new tab automatically, while the desktop apps expose
-  repository dashboards, pull/action views, Wrapped, and following data.
+  repository dashboards, pull/issue/action views, Wrapped, and following data.
 - **Why it exists:** GitHub links in feeds/docs often navigate away;
   forcing new-tab keeps context, and local desktop surfaces make routine
   GitHub state easier to inspect without sending tokens to a backend.

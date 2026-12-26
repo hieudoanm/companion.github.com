@@ -2,8 +2,8 @@
  * GitHub API mocks for deterministic desktop-app e2e runs and screenshots.
  *
  * Install with `await installGitHubMocks(page)` before navigating. The data
- * covers repository CI states, grouped pull requests, active Actions runs,
- * Wrapped contribution/statistics shape, and token validation without network
+ * covers repository CI states, grouped pull requests, grouped issues, active
+ * Actions runs, Wrapped contribution/statistics shape, and token validation without network
  * access or a real GitHub token.
  */
 
@@ -122,6 +122,60 @@ const PULLS = [
     'feature/offline-sync',
     null,
     { draft: true, mergeable: 'UNKNOWN', days: 4 }
+  ),
+];
+
+const issue = (number, title, repoName, labels, comments, options = {}) => ({
+  number,
+  title,
+  url: `https://github.com/${repoName}/issues/${number}`,
+  state: 'OPEN',
+  updatedAt: isoDaysAgo(options.days ?? 1),
+  author: { login: options.author ?? 'hieudoanm' },
+  repository: { nameWithOwner: repoName },
+  comments: { totalCount: comments },
+  labels: {
+    nodes: labels.map(([name, color]) => ({ name, color })),
+  },
+});
+
+const ISSUES = [
+  issue(
+    72,
+    'Desktop shell should support issue triage',
+    'hieudoanm/companion.github.com',
+    [
+      ['enhancement', 'a2eeef'],
+      ['desktop', '0969da'],
+    ],
+    6
+  ),
+  issue(
+    73,
+    'Remember issue filters between sessions',
+    'hieudoanm/companion.github.com',
+    [['enhancement', 'a2eeef']],
+    2,
+    { days: 2 }
+  ),
+  issue(
+    118,
+    'Open repository links preserve referrer context',
+    'hieudoanm/open.deck',
+    [['bug', 'd73a4a']],
+    4,
+    { days: 3 }
+  ),
+  issue(
+    91,
+    'Batch export occasionally skips accented filenames',
+    'hieudoanm/obrian',
+    [
+      ['bug', 'd73a4a'],
+      ['help wanted', '008672'],
+    ],
+    9,
+    { days: 4, author: 'contributor' }
   ),
 ];
 
@@ -373,12 +427,13 @@ export const installGitHubMocks = async (page) => {
       if (body.includes('contributionsCollection'))
         return json(route, wrappedMock());
       if (body.includes('search(query: $q')) {
+        const isIssueSearch = body.includes('... on Issue');
         return json(route, {
           data: {
             viewer: { login: 'hieudoanm' },
             search: {
               pageInfo: { hasNextPage: false, endCursor: null },
-              nodes: PULLS,
+              nodes: isIssueSearch ? ISSUES : PULLS,
             },
           },
         });
@@ -405,8 +460,19 @@ export const installGitHubMocks = async (page) => {
         }))
       );
     }
-    if (path === '/search/issues')
-      return json(route, { total_count: PULLS.length });
+    if (path === '/search/issues') {
+      const q = url.searchParams.get('q') ?? '';
+      return json(route, {
+        total_count: q.includes('is:issue') ? ISSUES.length : PULLS.length,
+      });
+    }
+    if (request.method() === 'PATCH' && path.includes('/issues/')) {
+      const body = JSON.parse(request.postData() ?? '{}');
+      return json(route, {
+        state: 'closed',
+        state_reason: body.state_reason ?? 'completed',
+      });
+    }
     if (path.includes('/actions/runs/') && path.endsWith('/jobs')) {
       const id = Number(path.split('/actions/runs/')[1].split('/')[0]);
       return json(route, {

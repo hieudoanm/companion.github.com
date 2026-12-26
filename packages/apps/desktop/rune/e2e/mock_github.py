@@ -2,11 +2,12 @@
 """Mock GitHub API for e2e captures — canned data only, no api.github.com.
 
 Serves the REST + GraphQL surface the Rune app consumes:
-  - POST /graphql            -> viewer repositories / PR search / Wrapped
+  - POST /graphql            -> viewer repositories / PR+issue search / Wrapped
   - GET  /user               -> login for token validation
   - GET  /user/repos         -> repo list for the Actions sweep
   - GET  /repos/{o}/{r}/actions/runs[/{id}/jobs] -> canned workflow runs
   - PUT  /repos/{o}/{r}/pulls/{n}/merge         -> merged ack
+  - PATCH /repos/{o}/{r}/issues/{n}              -> closed ack
 
 Run by e2e/capture.py; stdlib only.
 """
@@ -58,6 +59,26 @@ PULLS = [
      "headRefName": "chore/bumps", "baseRefName": "main",
      "statusCheckRollup": {"state": "FAILURE"}},
 ]
+
+
+ISSUES = [
+    {"number": 41, "title": "Add issue triage actions to desktop", "url": "https://github.com/mockdev/open-sandbox/issues/41",
+     "state": "OPEN", "updatedAt": "2026-02-11T10:20:00Z", "author": {"login": "mockdev"},
+     "repository": {"nameWithOwner": "mockdev/open-sandbox"},
+     "comments": {"totalCount": 5},
+     "labels": {"nodes": [{"name": "enhancement", "color": "a2eeef"}, {"name": "desktop", "color": "0969da"}]}},
+    {"number": 18, "title": "Search pagination drops the final repository", "url": "https://github.com/mockdev/api-playground/issues/18",
+     "state": "OPEN", "updatedAt": "2026-02-09T14:30:00Z", "author": {"login": "mockdev"},
+     "repository": {"nameWithOwner": "mockdev/api-playground"},
+     "comments": {"totalCount": 2},
+     "labels": {"nodes": [{"name": "bug", "color": "d73a4a"}]}},
+    {"number": 9, "title": "Document token scopes for local dashboards", "url": "https://github.com/mockdev/dotfiles/issues/9",
+     "state": "OPEN", "updatedAt": "2026-02-07T12:00:00Z", "author": {"login": "contributor"},
+     "repository": {"nameWithOwner": "mockdev/dotfiles"},
+     "comments": {"totalCount": 1},
+     "labels": {"nodes": [{"name": "documentation", "color": "0075ca"}]}},
+]
+
 
 
 def contribution_calendar(weeks: int = 40):
@@ -153,12 +174,23 @@ def pulls_data(body):
     }}
 
 
+def issues_data(body):
+    return {"data": {
+        "viewer": {"login": LOGIN},
+        "search": {
+            "issueCount": len(ISSUES),
+            "pageInfo": {"hasNextPage": False, "endCursor": None},
+            "nodes": ISSUES,
+        },
+    }}
+
+
 def graphql_response(body):
     query = (body.get("query") or "")
     if "contributionsCollection" in query:
         return wrapped_data()
     if "search(query" in query:
-        return pulls_data(body)
+        return issues_data(body) if "... on Issue" in query else pulls_data(body)
     if "repositories" in query:
         return repos_data()
     return {"data": {}}
@@ -203,6 +235,11 @@ class Handler(BaseHTTPRequestHandler):
             self._json(graphql_response(body))
         else:
             self._json({})
+
+    def do_PATCH(self):  # noqa: N802
+        length = int(self.headers.get("content-length") or 0)
+        body = json.loads(self.rfile.read(length) or b"{}")
+        self._json({"state": "closed", "state_reason": body.get("state_reason", "completed")})
 
     def do_PUT(self):  # noqa: N802
         length = int(self.headers.get("content-length") or 0)

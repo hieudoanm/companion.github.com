@@ -71,8 +71,8 @@ const GitHubGate: FC<{ children: ReactNode }> = ({ children }) => {
             localStorage and sent directly to api.github.com.
           </p>
           <p className="text-base-content/50 text-xs">
-            Needs <code>repo</code> scope for private repos and squash-merging
-            PRs.
+            Needs <code>repo</code> scope for private repos, squash-merging PRs,
+            and closing issues.
           </p>
           <input
             type="password"

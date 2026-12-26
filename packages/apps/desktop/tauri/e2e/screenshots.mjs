@@ -62,6 +62,11 @@ const PAGES = [
     ready: 'Squash & merge',
   },
   {
+    path: '/apps/dashboard/issues/',
+    name: 'dashboard-issues',
+    ready: 'Not planned',
+  },
+  {
     path: '/apps/dashboard/actions/',
     name: 'dashboard-actions',
     ready: 'macOS job',

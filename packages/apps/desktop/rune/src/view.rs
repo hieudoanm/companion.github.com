@@ -5,7 +5,9 @@ use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use crate::api;
 use crate::state::{Screen, State, View};
 use crate::theme;
-use crate::views::{actions, connect, cron, dashboard, following, overview, pulls, wrapped};
+use crate::views::{
+    actions, connect, cron, dashboard, following, issues, overview, pulls, wrapped,
+};
 
 fn nav_row(view: View, label: &'static str, current: View, k: &Kit) -> El {
     SidebarRow::new(label)
@@ -33,6 +35,7 @@ fn sidebar(s: &State, k: &Kit) -> El {
         (View::Overview, "Overview"),
         (View::Repositories, "Repositories"),
         (View::PullRequests, "Pull requests"),
+        (View::Issues, "Issues"),
         (View::Actions, "Actions"),
         (View::Cron, "Cron"),
     ];
@@ -113,6 +116,7 @@ fn content(s: &State, k: &Kit) -> El {
         View::Overview => overview::view(s, k),
         View::Repositories => dashboard::view(s, k),
         View::PullRequests => pulls::view(s, k),
+        View::Issues => issues::view(s, k),
         View::Actions => actions::view(s, k),
         View::Cron => cron::view(s, k),
         View::Wrapped => wrapped::view(s, k),
@@ -134,6 +138,7 @@ fn shell(s: &State, k: &Kit) -> El {
     let loading = s.validating
         || s.repos_loading
         || s.pulls_loading
+        || s.issues_loading
         || s.actions_loading
         || s.wrapped_loading;
     let header = row()

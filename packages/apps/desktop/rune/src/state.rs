@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use rune::{AppHandle, TextEdit, Tx};
 
-use crate::models::{ActionRun, PullRequest, Repository, WrappedStats};
+use crate::models::{ActionRun, Issue, PullRequest, Repository, WrappedStats};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Screen {
@@ -58,6 +58,7 @@ pub enum View {
     Overview,
     Repositories,
     PullRequests,
+    Issues,
     Actions,
     Cron,
     Wrapped,
@@ -65,12 +66,13 @@ pub enum View {
 }
 
 impl View {
-    /// `GITHUB_COMPANION_VIEW=overview|repositories|pulls|actions|wrapped|following`
+    /// `GITHUB_COMPANION_VIEW=overview|repositories|pulls|issues|actions|wrapped|following`
     /// deep-links into a tab (used by e2e captures).
     pub fn from_env() -> Option<Self> {
         match std::env::var("GITHUB_COMPANION_VIEW").as_deref() {
             Ok("repositories") => Some(Self::Repositories),
             Ok("pulls") | Ok("pull-requests") => Some(Self::PullRequests),
+            Ok("issues") => Some(Self::Issues),
             Ok("actions") => Some(Self::Actions),
             Ok("cron") => Some(Self::Cron),
             Ok("wrapped") => Some(Self::Wrapped),
@@ -84,6 +86,7 @@ impl View {
             Self::Overview => "Overview",
             Self::Repositories => "Repositories",
             Self::PullRequests => "Pull requests",
+            Self::Issues => "Issues",
             Self::Actions => "Actions",
             Self::Cron => "Cron schedules",
             Self::Wrapped => "GitHub Wrapped",
@@ -116,6 +119,15 @@ pub struct State {
     pub pulls_cursors: Vec<Option<String>>,
     pub pulls_has_next: bool,
     pub pulls_end_cursor: Option<String>,
+    pub issues: Option<Vec<Issue>>,
+    pub issues_loading: bool,
+    pub issues_error: String,
+    pub issues_request: u64,
+    pub issues_total: usize,
+    pub issues_page: usize,
+    pub issues_cursors: Vec<Option<String>>,
+    pub issues_has_next: bool,
+    pub issues_end_cursor: Option<String>,
     pub actions: Option<Vec<ActionRun>>,
     pub actions_loading: bool,
     pub actions_error: String,
@@ -129,6 +141,8 @@ pub struct State {
     pub following_filter: TextEdit,
     pub merging: Option<String>,
     pub merge_results: HashMap<String, MergeResult>,
+    pub closing: Option<String>,
+    pub issue_results: HashMap<String, MergeResult>,
     pub theme: ThemeMode,
 }
 
@@ -167,6 +181,15 @@ impl State {
             pulls_cursors: vec![None],
             pulls_has_next: false,
             pulls_end_cursor: None,
+            issues: None,
+            issues_loading: false,
+            issues_error: String::new(),
+            issues_request: 0,
+            issues_total: 0,
+            issues_page: 0,
+            issues_cursors: vec![None],
+            issues_has_next: false,
+            issues_end_cursor: None,
             actions: None,
             actions_loading: false,
             actions_error: String::new(),
@@ -182,6 +205,8 @@ impl State {
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
+            closing: None,
+            issue_results: HashMap::new(),
             theme: ThemeMode::from_env(),
         }
     }
@@ -211,6 +236,15 @@ impl State {
             pulls_cursors: vec![None],
             pulls_has_next: false,
             pulls_end_cursor: None,
+            issues: None,
+            issues_loading: false,
+            issues_error: String::new(),
+            issues_request: 0,
+            issues_total: 0,
+            issues_page: 0,
+            issues_cursors: vec![None],
+            issues_has_next: false,
+            issues_end_cursor: None,
             actions: None,
             actions_loading: false,
             actions_error: String::new(),
@@ -226,6 +260,8 @@ impl State {
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
+            closing: None,
+            issue_results: HashMap::new(),
             theme: ThemeMode::from_env(),
         }
     }
@@ -234,6 +270,7 @@ impl State {
         if self.validating
             || self.repos_loading
             || self.pulls_loading
+            || self.issues_loading
             || self.actions_loading
             || self.wrapped_loading
         {
@@ -260,9 +297,17 @@ impl State {
         self.pulls_has_next = false;
         self.pulls_end_cursor = None;
         self.pulls_total = 0;
+        self.issues = None;
+        self.issues_page = 0;
+        self.issues_cursors = vec![None];
+        self.issues_has_next = false;
+        self.issues_end_cursor = None;
+        self.issues_total = 0;
         self.actions = None;
         self.wrapped = None;
         self.merge_results.clear();
         self.merging = None;
+        self.issue_results.clear();
+        self.closing = None;
     }
 }

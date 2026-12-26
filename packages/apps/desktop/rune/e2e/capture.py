@@ -34,10 +34,11 @@ SCENARIOS = [
     ("02-overview", "overview"),
     ("03-repositories", "repositories"),
     ("04-pull-requests", "pulls"),
-    ("05-actions", "actions"),
-    ("06-cron", "cron"),
-    ("07-wrapped", "wrapped"),
-    ("08-following", "following"),
+    ("05-issues", "issues"),
+    ("06-actions", "actions"),
+    ("07-cron", "cron"),
+    ("08-wrapped", "wrapped"),
+    ("09-following", "following"),
 ]
 
 SIZE = "1240x800"  # AppSpec window size (main.rs)

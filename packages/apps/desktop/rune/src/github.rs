@@ -57,6 +57,27 @@ pub const PULLS_QUERY: &str = r#"query($q: String!, $after: String) {
   }
 }"#;
 
+pub const ISSUES_QUERY: &str = r#"query($q: String!, $after: String) {
+  viewer { login }
+  search(query: $q, type: ISSUE, first: 50, after: $after) {
+    issueCount
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      ... on Issue {
+        number
+        title
+        url
+        state
+        updatedAt
+        author { login }
+        repository { nameWithOwner }
+        comments { totalCount }
+        labels(first: 6) { nodes { name color } }
+      }
+    }
+  }
+}"#;
+
 pub const WRAPPED_QUERY: &str = r#"query {
   viewer {
     login
@@ -208,6 +229,15 @@ impl Client {
                 .map_err(|error| error.to_string())?,
             "PUT" => agent
                 .put(&url)
+                .header("Authorization", &auth)
+                .header("Accept", "application/vnd.github+json")
+                .header("X-GitHub-Api-Version", "2022-11-28")
+                .header("Content-Type", "application/json")
+                .header("User-Agent", "github-companion-rune")
+                .send(body_text.as_bytes())
+                .map_err(|error| error.to_string())?,
+            "PATCH" => agent
+                .patch(&url)
                 .header("Authorization", &auth)
                 .header("Accept", "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2022-11-28")

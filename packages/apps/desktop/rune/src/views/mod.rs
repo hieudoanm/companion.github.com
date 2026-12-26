@@ -4,6 +4,7 @@ pub mod connect;
 pub mod cron;
 pub mod dashboard;
 pub mod following;
+pub mod issues;
 pub mod overview;
 pub mod pulls;
 pub mod wrapped;

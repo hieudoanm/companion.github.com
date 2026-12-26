@@ -64,7 +64,7 @@ Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 `/downloads/` for the extension artifacts.
 
 Desktop apps live in `packages/apps/desktop/tauri` (repository dashboard,
-pulls/actions, GitHub Wrapped, following directory) and
+pulls/issues/actions, GitHub Wrapped, following directory) and
 `packages/apps/desktop/rune` (the same surfaces as a native Rust/Rune app).
 Run the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or
 in its desktop shell with `pnpm --filter @github-companion/desktop-tauri

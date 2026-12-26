@@ -46,7 +46,7 @@ pub fn view(s: &State, k: &Kit) -> rune::El {
             ),
         )
         .child(
-            text("Dashboards, pull requests, Actions, Wrapped, and following — powered directly by the GitHub API with no backend, analytics, or telemetry.")
+            text("Dashboards, pull requests, issues, Actions, Wrapped, and following — powered directly by the GitHub API with no backend, analytics, or telemetry.")
                 .font(k.ty.small)
                 .color(k.c.text_muted)
                 .w_full()

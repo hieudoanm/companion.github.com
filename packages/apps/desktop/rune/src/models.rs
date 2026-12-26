@@ -45,6 +45,25 @@ impl PullRequest {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct Issue {
+    pub number: u64,
+    pub title: String,
+    pub url: String,
+    pub state: String,
+    pub updated_at: String,
+    pub author: String,
+    pub repository: String,
+    pub labels: Vec<String>,
+    pub comments: u64,
+}
+
+impl Issue {
+    pub fn key(&self) -> String {
+        format!("{}#{}", self.repository, self.number)
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct ActionRun {
     pub id: u64,
     pub repo: String,
@@ -195,6 +214,38 @@ pub fn parse_pull_requests(data: &Value) -> Vec<PullRequest> {
                         .pointer("/commits/nodes/0/commit/statusCheckRollup/state")
                         .and_then(Value::as_str)
                         .map(str::to_string),
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+pub fn parse_issues(data: &Value) -> Vec<Issue> {
+    data.pointer("/search/nodes")
+        .and_then(Value::as_array)
+        .map(|nodes| {
+            nodes
+                .iter()
+                .filter(|node| !node.is_null() && node["number"].as_u64().is_some())
+                .map(|node| Issue {
+                    number: value_u64(node, "number"),
+                    title: value_string(node, "title"),
+                    url: value_string(node, "url"),
+                    state: value_string(node, "state"),
+                    updated_at: value_string(node, "updatedAt"),
+                    author: node["author"]["login"].as_str().unwrap_or("unknown").into(),
+                    repository: value_string(&node["repository"], "nameWithOwner"),
+                    labels: node
+                        .pointer("/labels/nodes")
+                        .and_then(Value::as_array)
+                        .map(|labels| {
+                            labels
+                                .iter()
+                                .filter_map(|label| label["name"].as_str().map(str::to_string))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                    comments: total_count(&node["comments"]),
                 })
                 .collect()
         })

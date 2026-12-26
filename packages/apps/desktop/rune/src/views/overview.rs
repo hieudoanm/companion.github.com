@@ -48,6 +48,7 @@ fn nav_card(
 pub fn view(s: &State, k: &Kit) -> El {
     let repos = s.repos.as_ref().map_or(0, Vec::len) as u64;
     let pulls = s.pulls.as_ref().map_or(0, Vec::len) as u64;
+    let issues = s.issues.as_ref().map_or(0, Vec::len) as u64;
     let actions = s.actions.as_ref().map_or(0, Vec::len) as u64;
     let contributions = s
         .wrapped
@@ -78,6 +79,7 @@ pub fn view(s: &State, k: &Kit) -> El {
             .gap(12.0)
             .child(metric("Repositories", repos.to_string(), "owned or affiliated", theme::info(), k))
             .child(metric("Open PRs", pulls.to_string(), "across your repositories", theme::success(), k))
+            .child(metric("Open issues", issues.to_string(), "triage and close", theme::cyan(), k))
             .child(metric("Active runs", actions.to_string(), "queued or running", theme::warning(), k))
             .child(metric("Contributions", contributions.to_string(), "last twelve months", theme::violet(), k)),
         row()
@@ -86,7 +88,7 @@ pub fn view(s: &State, k: &Kit) -> El {
             .child(nav_card(
                 View::Repositories,
                 "Dashboard",
-                "Repositories, CI state, pull-request counts, and repository health at a glance.",
+                "Repositories, CI state, pull requests, issues, and repository health at a glance.",
                 theme::info(),
                 s,
                 k,

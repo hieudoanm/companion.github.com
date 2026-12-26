@@ -1,5 +1,6 @@
 use github_companion_rune::models::{
-    ActionRun, ContributionDay, LanguageBytes, PullRequest, Repository, WrappedRepo, WrappedStats,
+    ActionRun, ContributionDay, Issue, LanguageBytes, PullRequest, Repository, WrappedRepo,
+    WrappedStats,
 };
 use github_companion_rune::state::{Screen, State, View};
 use github_companion_rune::{theme, view};
@@ -35,6 +36,17 @@ fn long_state() -> State {
         base_ref: "main".into(),
         ci_state: Some("SUCCESS".into()),
         ..PullRequest::default()
+    }]);
+    state.issues = Some(vec![Issue {
+        number: 7,
+        title: long.into(),
+        url: "https://github.com/octocat/companion/issues/7".into(),
+        state: "OPEN".into(),
+        author: long.into(),
+        repository: format!("{long}/{long}"),
+        labels: vec![long.into(), "bug".into(), "desktop".into()],
+        comments: 20,
+        ..Issue::default()
     }]);
     state.actions = Some(vec![ActionRun {
         id: 1,
@@ -90,6 +102,7 @@ fn main_views_keep_long_content_within_parent_bounds() {
         View::Overview,
         View::Repositories,
         View::PullRequests,
+        View::Issues,
         View::Actions,
         View::Cron,
         View::Wrapped,

@@ -188,6 +188,29 @@ export interface PullSearchResponse {
   errors?: { message: string }[];
 }
 
+export interface IssueNode {
+  number: number;
+  title: string;
+  url: string;
+  state: string;
+  updatedAt: string;
+  author: { login: string } | null;
+  repository: { nameWithOwner: string };
+  comments: { totalCount: number };
+  labels: { nodes: ({ name: string; color: string } | null)[] };
+}
+
+export interface IssueSearchResponse {
+  data?: {
+    viewer: { login: string };
+    search: {
+      pageInfo: { hasNextPage: boolean; endCursor: string | null };
+      nodes: (IssueNode | null)[];
+    };
+  };
+  errors?: { message: string }[];
+}
+
 export function checkStateOf(node: {
   commits?: {
     nodes: { commit: { statusCheckRollup?: { state: CheckState } | null } }[];

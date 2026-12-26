@@ -64,6 +64,10 @@ describe('DashboardTabs', () => {
     expect(screen.getByRole('link', { name: 'Pull requests' })).toHaveClass(
       'btn-active'
     );
+    expect(screen.getByRole('link', { name: 'Issues' })).toHaveAttribute(
+      'href',
+      '/apps/dashboard/issues'
+    );
     expect(screen.getByRole('link', { name: 'Actions' })).toHaveAttribute(
       'href',
       '/apps/dashboard/actions'

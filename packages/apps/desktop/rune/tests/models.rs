@@ -1,5 +1,5 @@
 use github_companion_rune::models::{
-    ContributionDay, compute_wrapped, epoch_day, format_compact, parse_pull_requests,
+    ContributionDay, compute_wrapped, epoch_day, format_compact, parse_issues, parse_pull_requests,
     parse_repositories, streaks, time_ago,
 };
 use serde_json::json;
@@ -70,6 +70,31 @@ fn parses_pull_requests_and_mergeability() {
     assert_eq!(pulls[0].key(), "me/a#42");
     assert_eq!(pulls[0].ci_state.as_deref(), Some("SUCCESS"));
     assert!(pulls[0].can_merge());
+}
+
+#[test]
+fn parses_issues_with_labels_and_comment_counts() {
+    let data = json!({
+        "search": {
+            "nodes": [{
+                "number": 17,
+                "title": "Triage desktop issue management",
+                "url": "https://github.com/me/a/issues/17",
+                "state": "OPEN",
+                "updatedAt": "2026-01-02T03:04:05Z",
+                "author": { "login": "octocat" },
+                "repository": { "nameWithOwner": "me/a" },
+                "comments": { "totalCount": 3 },
+                "labels": { "nodes": [{ "name": "bug", "color": "d73a4a" }, { "name": "desktop", "color": "0969da" }, null] }
+            }, null]
+        }
+    });
+    let issues = parse_issues(&data);
+    assert_eq!(issues.len(), 1);
+    assert_eq!(issues[0].key(), "me/a#17");
+    assert_eq!(issues[0].state, "OPEN");
+    assert_eq!(issues[0].labels, vec!["bug", "desktop"]);
+    assert_eq!(issues[0].comments, 3);
 }
 
 #[test]

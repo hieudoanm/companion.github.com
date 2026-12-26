@@ -1,4 +1,4 @@
-use github_companion_rune::models::{ActionRun, PullRequest, Repository, WrappedStats};
+use github_companion_rune::models::{ActionRun, Issue, PullRequest, Repository, WrappedStats};
 use github_companion_rune::state::{Screen, State, View};
 use github_companion_rune::{theme, view};
 
@@ -27,6 +27,17 @@ fn main_state() -> State {
         base_ref: "main".into(),
         ci_state: Some("SUCCESS".into()),
         ..PullRequest::default()
+    }]);
+    state.issues = Some(vec![Issue {
+        number: 7,
+        title: "Manage open issues".into(),
+        url: "https://github.com/octocat/companion/issues/7".into(),
+        state: "OPEN".into(),
+        author: "octocat".into(),
+        repository: "octocat/companion".into(),
+        labels: vec!["desktop".into()],
+        comments: 2,
+        ..Issue::default()
     }]);
     state.actions = Some(vec![ActionRun {
         id: 1,
@@ -74,6 +85,7 @@ fn every_main_view_builds_in_both_modes() {
         View::Overview,
         View::Repositories,
         View::PullRequests,
+        View::Issues,
         View::Actions,
         View::Cron,
         View::Wrapped,

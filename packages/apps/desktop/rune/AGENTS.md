@@ -1,8 +1,9 @@
 # packages/apps/desktop/rune — GitHub Companion
 
 Native Rust/Rune desktop implementation of the GitHub Companion dashboards.
-No webview: repositories, pull requests, Actions, the cron explainer, Wrapped,
-and the categorized following directory are rendered by Rune + rune-kit.
+No webview: repositories, pull requests, issues, Actions, the cron
+explainer, Wrapped, and the categorized following directory are rendered by
+Rune + rune-kit.
 
 ## Commands
 
@@ -29,7 +30,8 @@ cargo fmt -- --check
   directory.
 - `src/theme.rs` — GitHub palette and semantic colors.
 - `src/view.rs` + `src/views/` — connect screen, console shell, overview,
-  repository dashboard, pull requests, Actions, cron, Wrapped, and following.
+  repository dashboard, pull requests, issues, Actions, cron, Wrapped, and
+  following.
 - `tests/` — headless tests only; no inline `#[cfg(test)]` modules.
 - `e2e/` — `e2e/capture.py` launches the release binary per scenario and writes
   numbered screenshots under `e2e/screenshots/{light,dark}/`. Theme is forced

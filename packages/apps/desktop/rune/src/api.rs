@@ -2,8 +2,10 @@ use std::thread;
 
 use serde_json::json;
 
-use crate::github::{Client, PULLS_QUERY, REPOS_QUERY, WRAPPED_QUERY};
-use crate::models::{ActionRun, compute_wrapped, parse_pull_requests, parse_repositories};
+use crate::github::{Client, ISSUES_QUERY, PULLS_QUERY, REPOS_QUERY, WRAPPED_QUERY};
+use crate::models::{
+    ActionRun, compute_wrapped, parse_issues, parse_pull_requests, parse_repositories,
+};
 use crate::state::{MergeResult, Screen, State};
 
 pub fn connect(state: &mut State) {
@@ -47,6 +49,7 @@ pub fn connect(state: &mut State) {
 pub fn load_all(state: &mut State) {
     fetch_repositories(state);
     fetch_pull_requests(state);
+    fetch_issues(state);
     fetch_actions(state);
     fetch_wrapped(state);
 }
@@ -159,6 +162,89 @@ pub fn previous_pull_page(state: &mut State) {
     }
     state.pulls_page -= 1;
     fetch_pull_requests(state);
+}
+
+pub fn fetch_issues(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.issues_request = state.issues_request.wrapping_add(1);
+    let request = state.issues_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.issues_loading = true;
+    state.issues_error.clear();
+    let cursor = state
+        .issues_cursors
+        .get(state.issues_page)
+        .cloned()
+        .flatten();
+    let _ = rune::task::spawn("github issues", move || {
+        let result = Client::new(token)
+            .graphql(
+                ISSUES_QUERY,
+                json!({ "q": "is:issue is:open user:@me", "after": cursor }),
+            )
+            .map(|data| {
+                let search = &data["search"];
+                (
+                    parse_issues(&data),
+                    search["issueCount"].as_u64().unwrap_or(0) as usize,
+                    search["pageInfo"]["hasNextPage"].as_bool().unwrap_or(false),
+                    search["pageInfo"]["endCursor"].as_str().map(str::to_string),
+                )
+            });
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.issues_request != request {
+                return false;
+            }
+            state.issues_loading = false;
+            match result {
+                Ok((issues, total, has_next, end_cursor)) => {
+                    state.issues_total = total;
+                    state.issues_has_next = has_next;
+                    state.issues_end_cursor = end_cursor;
+                    state.issues = Some(issues);
+                }
+                Err(error) => state.issues_error = error,
+            }
+            true
+        });
+    });
+}
+
+pub fn refresh_issues(state: &mut State) {
+    state.issues_page = 0;
+    state.issues_cursors = vec![None];
+    state.issues_has_next = false;
+    state.issues_end_cursor = None;
+    fetch_issues(state);
+}
+
+pub fn next_issue_page(state: &mut State) {
+    if !state.issues_has_next || state.issues_loading {
+        return;
+    }
+    let Some(end_cursor) = state.issues_end_cursor.clone() else {
+        return;
+    };
+    let next_page = state.issues_page + 1;
+    if state.issues_cursors.len() <= next_page {
+        state.issues_cursors.push(Some(end_cursor));
+    }
+    state.issues_page = next_page;
+    fetch_issues(state);
+}
+
+pub fn previous_issue_page(state: &mut State) {
+    if state.issues_page == 0 || state.issues_loading {
+        return;
+    }
+    state.issues_page -= 1;
+    fetch_issues(state);
 }
 
 fn repo_runs(token: &str, repo: &str) -> Vec<ActionRun> {
@@ -325,6 +411,7 @@ pub fn refresh_current(state: &mut State) {
     match state.view {
         crate::state::View::Repositories => fetch_repositories(state),
         crate::state::View::PullRequests => refresh_pull_requests(state),
+        crate::state::View::Issues => refresh_issues(state),
         crate::state::View::Actions => fetch_actions(state),
         crate::state::View::Wrapped => fetch_wrapped(state),
         crate::state::View::Overview => load_all(state),
@@ -389,6 +476,82 @@ pub fn merge_pull_request(state: &mut State, index: usize) {
                 state.notice = format!("Merged {key}");
             } else {
                 state.notice = format!("{key}: {}", merge.1);
+            }
+            true
+        });
+    });
+}
+
+pub fn close_issue(state: &mut State, index: usize, reason: &'static str) {
+    let Some(issue) = state
+        .issues
+        .as_ref()
+        .and_then(|issues| issues.get(index))
+        .cloned()
+    else {
+        return;
+    };
+    let key = issue.key();
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.closing = Some(key.clone());
+    state.issue_results.insert(
+        key.clone(),
+        MergeResult {
+            ok: false,
+            message: "closing…".into(),
+        },
+    );
+    let _ = rune::task::spawn("github issue close", move || {
+        let path = format!("/repos/{}/issues/{}", issue.repository, issue.number);
+        let result = Client::new(token).rest(
+            "PATCH",
+            &path,
+            Some(json!({ "state": "closed", "state_reason": reason })),
+        );
+        handle.update_if(move |state, _| {
+            if state.session_id != session {
+                return false;
+            }
+            state.closing = None;
+            let close = match result {
+                Ok(value) => {
+                    let closed = value["state"]
+                        .as_str()
+                        .is_some_and(|state| state.eq_ignore_ascii_case("closed"));
+                    (
+                        closed,
+                        if closed {
+                            if reason == "not_planned" {
+                                "closed as not planned".to_string()
+                            } else {
+                                "closed as completed".to_string()
+                            }
+                        } else {
+                            "not closed".to_string()
+                        },
+                    )
+                }
+                Err(error) => (false, error),
+            };
+            state.issue_results.insert(
+                key.clone(),
+                MergeResult {
+                    ok: close.0,
+                    message: close.1.clone(),
+                },
+            );
+            if close.0 {
+                if let Some(issues) = &mut state.issues {
+                    issues.retain(|item| item.key() != key);
+                }
+                state.issues_total = state.issues_total.saturating_sub(1);
+                state.notice = format!("Closed {key}");
+            } else {
+                state.notice = format!("{key}: {}", close.1);
             }
             true
         });

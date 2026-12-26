@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s — GitHub Companion Apps',
   },
   description:
-    'GitHub Companion desktop apps for repository dashboards, pull requests, GitHub Wrapped, and following lists.',
+    'GitHub Companion desktop apps for repository dashboards, pull requests, issues, GitHub Wrapped, and following lists.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

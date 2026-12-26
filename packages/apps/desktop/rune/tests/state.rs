@@ -16,6 +16,7 @@ fn reset_token_clears_remote_data() {
     state.viewer_login = "octocat".into();
     state.repos = Some(Vec::new());
     state.pulls = Some(Vec::new());
+    state.issues = Some(Vec::new());
     state.actions = Some(Vec::new());
     state.wrapped = Some(Default::default());
     state.reset_token();
@@ -24,6 +25,7 @@ fn reset_token_clears_remote_data() {
     assert!(state.viewer_login.is_empty());
     assert!(state.repos.is_none());
     assert!(state.pulls.is_none());
+    assert!(state.issues.is_none());
     assert!(state.actions.is_none());
     assert!(state.wrapped.is_none());
 }
