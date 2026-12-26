@@ -1,9 +1,16 @@
-# GitHub Companion
-
-[![CI](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml?query=branch%3Amaster) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-Browser extensions and local-first desktop apps that make
-[github.com](https://github.com) nicer to use.
+<div align="center">
+  <img src="assets/branding/png/logo.png" width="96" alt="GitHub Companion logo" />
+  <h1>GitHub Companion</h1>
+  <p>
+    Browser extensions and local-first desktop apps that make
+    <a href="https://github.com">github.com</a> nicer to use.
+  </p>
+  <p>
+    <a href="https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml?query=branch%3Amaster"><img src="https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml/badge.svg?branch=master" alt="CI" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+  </p>
+  <img src="assets/demo/gif/desktop.gif" width="900" alt="Animated tour of the GitHub Companion desktop dashboard, pull requests, issues, actions, Wrapped, and following views" />
+</div>
 
 ## Features
 
@@ -15,8 +22,21 @@ Browser extensions and local-first desktop apps that make
   (Firefox legacy).
 - **Desktop apps** (`packages/apps/desktop/tauri`,
   `packages/apps/desktop/rune`) — local-first repository dashboard,
-  pull/action views, GitHub Wrapped, and a following directory, available as a
-  Next.js/Tauri shell and as a native Rust/Rune app.
+  pull/issue/action views, GitHub Wrapped, and a following directory, available
+  as a Next.js/Tauri shell and as a native Rust/Rune app.
+
+## Screenshots
+
+| Browser extension                                                                                                  | Desktop dashboard                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| ![Terminal install and browser extension behavior](assets/demo/png/terminal.png)                                   | ![Repository dashboard with CI status](packages/apps/desktop/tauri/screenshots/01-dashboard-repositories.png)        |
+| **Pull requests**                                                                                                  | **Issues**                                                                                                           |
+| ![Pull request list with squash-and-merge actions](packages/apps/desktop/tauri/screenshots/02-dashboard-pulls.png) | ![Issue list with complete and not-planned actions](packages/apps/desktop/tauri/screenshots/03-dashboard-issues.png) |
+
+More desktop screens: [Actions](packages/apps/desktop/tauri/screenshots/04-dashboard-actions.png),
+[GitHub Wrapped](packages/apps/desktop/tauri/screenshots/05-wrapped.png),
+[Wrapped story](packages/apps/desktop/tauri/screenshots/06-wrapped-story.png),
+and [Following](packages/apps/desktop/tauri/screenshots/07-following.png).
 
 ## Repository layout
 
@@ -35,7 +55,7 @@ companion.github.com/
 │   ├── github-cron/     # POSIX cron per GitHub Actions conventions (no deps)
 │   └── github-cli/      # `github` binary — dashboard TUI and repo generators
 ├── scripts/            # install.sh / install-local.sh for the extension
-├── assets/             # branding SVGs + svg-to-png/sync-assets scripts
+├── assets/             # branding, demo media + svg-to-png/sync-assets scripts
 └── docs/               # product & technical docs
 ```
 

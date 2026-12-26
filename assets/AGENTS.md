@@ -9,6 +9,7 @@ Rules for working in `assets/`.
 - `demo/svg/demo.svg` — animated terminal demo (SMIL `<animate>`)
 - `demo/svg/terminal.svg` — its static final frame
 - `demo/png/` — generated
+- `demo/gif/desktop.gif` — generated looping desktop tour for the README
 - `svg-to-png.sh`, `sync-assets.sh` — regeneration scripts
 
 ## Commands
@@ -30,6 +31,9 @@ Rules for working in `assets/`.
   bars, mono font stack.
 - `og.svg` is 1280x640; `logo.svg` is a 420x420 rounded mark (coral gradient +
   spark) that renders as the site favicon/logo.
+- `demo/gif/desktop.gif` is assembled from the mocked Tauri screenshots;
+  refresh it after changing those screens and keep it optimized (960x540,
+  roughly under 250 KB).
 
 ## Validation
 
