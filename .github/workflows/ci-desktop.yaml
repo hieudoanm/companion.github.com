@@ -30,7 +30,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -118,8 +120,8 @@ jobs:
 
       - name: Coverage
         run: >-
-          cargo llvm-cov --lib --summary-only
-          --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80
+          cargo llvm-cov --lib --summary-only --fail-under-lines 80
+          --fail-under-functions 80 --fail-under-regions 80
 
       - name: Check
         run: cargo check
@@ -201,15 +203,22 @@ jobs:
             packages/apps/desktop/tauri/src-tauri/target/dist/github-companion-tauri-macos-arm64.dmg.sha256
           if-no-files-found: error
           retention-days: 7
-
-  desktop-rune-build:
-    name: Desktop - Rune Build (macOS DMG)
-    needs: desktop-rune
-    runs-on: macos-latest
-    timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: packages/apps/desktop/rune
+  rune-build:
+    name: Rune - Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -217,23 +226,53 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install rsvg-convert
-        run: brew install librsvg
-
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: packages/apps/desktop/rune
+          key: ${{ matrix.target }}
 
-      - name: Package GitHub Companion.app + DMG
-        run: ./scripts/package-dmg.sh
+      - name: Package .app + DMG (macOS)
+        if: runner.os == 'macOS'
+        working-directory: packages/apps/desktop/rune
+        shell: bash
+        run: ./scripts/package-app.sh ${{ matrix.target }}
 
-      - name: Upload artifact
+      - name: Build release executable (Windows)
+        if: runner.os == 'Windows'
+        working-directory: packages/apps/desktop/rune
+        shell: bash
+        run: |
+          rustup target add ${{ matrix.target }}
+          cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Stage Windows artifact
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist-rune
+          target_dir="$(cd packages/apps/desktop/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
+          cp "$target_dir/${{ matrix.target }}/release/github-companion.exe" "dist-rune/github-companion-${{ matrix.target }}.exe"
+          cd dist-rune && sha256sum "github-companion-${{ matrix.target }}.exe" > "github-companion-${{ matrix.target }}.exe.sha256"
+
+      - name: Upload macOS artifact
+        if: runner.os == 'macOS'
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: github-companion-macos-arm64
+          name: github-companion-${{ matrix.target }}
           path: |
-            packages/apps/desktop/rune/target/dist/github-companion-macos-arm64.dmg
-            packages/apps/desktop/rune/target/dist/github-companion-macos-arm64.dmg.sha256
+            packages/apps/desktop/rune/target/dist/github-companion-${{ matrix.target }}.dmg
+            packages/apps/desktop/rune/target/dist/github-companion-${{ matrix.target }}.dmg.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Windows artifact
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: github-companion-${{ matrix.target }}
+          path: |
+            dist-rune/github-companion-${{ matrix.target }}.exe
+            dist-rune/github-companion-${{ matrix.target }}.exe.sha256
           if-no-files-found: error
           retention-days: 7

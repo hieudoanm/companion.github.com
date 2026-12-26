@@ -1,9 +1,9 @@
 # packages/apps/desktop/rune — GitHub Companion
 
-Native Rust/Rune desktop implementation of the GitHub Companion dashboards.
-No webview: repositories, pull requests, issues, Actions, the cron
-explainer, Wrapped, and the categorized following directory are rendered by
-Rune + rune-kit.
+Native Rust/Rune desktop implementation of the GitHub Companion dashboards. No
+webview: repositories, pull requests, issues, Actions, the cron explainer,
+Wrapped, and the categorized following directory are rendered by Rune +
+rune-kit.
 
 ## Commands
 
@@ -12,8 +12,8 @@ cargo run                         # app; GITHUB_TOKEN/GH_TOKEN skips token entry
 cargo test                        # model/data/state/view tests
 cargo clippy --all-targets -- -D warnings
 cargo fmt -- --check
-./scripts/package-app.sh          # release .app in target/dist (needs rsvg-convert)
-./scripts/package-dmg.sh          # release DMG + SHA-256 sidecar
+./scripts/package-app.sh [target]  # release .app + per-arch DMG + SHA-256 sidecar
+                               # (target: aarch64-apple-darwin or x86_64-apple-darwin)
 ./scripts/install-local.sh        # package, install, and launch locally
 ```
 
@@ -60,6 +60,5 @@ cargo fmt -- --check
 `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`, and
 `cargo test` must pass from this directory.
 
-Theme: `State.theme` (`ThemeMode` System/Light/Dark, `RUNE_THEME` env
-override) cycles from the header button; `view_fn` resolves it against
-`cx.system_dark()`.
+Theme: `State.theme` (`ThemeMode` System/Light/Dark, `RUNE_THEME` env override)
+cycles from the header button; `view_fn` resolves it against `cx.system_dark()`.

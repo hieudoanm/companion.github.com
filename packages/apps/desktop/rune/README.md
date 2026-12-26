@@ -1,7 +1,7 @@
 # GitHub Companion (Rune)
 
-Native Rust desktop implementation of GitHub Companion using Rune and
-rune-kit. It mirrors the Tauri app's main surfaces without a webview:
+Native Rust desktop implementation of GitHub Companion using Rune and rune-kit.
+It mirrors the Tauri app's main surfaces without a webview:
 
 - repository dashboard with CI status
 - open pull requests and squash-merge actions
@@ -18,8 +18,8 @@ cargo run
 ```
 
 Set `GITHUB_TOKEN` or `GH_TOKEN` before launch to skip manual token entry.
-Otherwise paste a token in the app. Tokens are used only for direct requests
-to `api.github.com` and are not persisted by this app.
+Otherwise paste a token in the app. Tokens are used only for direct requests to
+`api.github.com` and are not persisted by this app.
 
 ## Validate
 
@@ -32,11 +32,9 @@ cargo test
 ## macOS app bundle
 
 ```sh
-./scripts/package-app.sh
-./scripts/package-dmg.sh
+./scripts/package-app.sh [aarch64-apple-darwin|x86_64-apple-darwin]
 ./scripts/install-local.sh
 ```
 
 `package-app.sh` requires `rsvg-convert` and macOS `iconutil`/codesign tools.
-`package-dmg.sh` additionally uses `hdiutil` and writes
 `github-companion-macos-arm64.dmg` plus its `.sha256` sidecar.

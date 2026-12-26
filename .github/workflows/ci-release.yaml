@@ -77,7 +77,9 @@ jobs:
             echo "No successful ci-desktop run for ${sha}" >&2
             exit 1
           fi
-          gh run download "${run_id}" --name github-companion-macos-arm64 --dir dist
+          for target in aarch64-apple-darwin x86_64-apple-darwin x86_64-pc-windows-msvc aarch64-pc-windows-msvc; do
+            gh run download "${run_id}" --name "github-companion-${target}" --dir dist
+          done
           gh run download "${run_id}" --name github-companion-tauri-macos-arm64 --dir dist
       - name: Publish "latest" release
         env:

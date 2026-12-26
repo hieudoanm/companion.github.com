@@ -5,12 +5,17 @@ BASE_URL="${GITHUB_COMPANION_RELEASE_BASE_URL:-https://github.com/hieudoanm/comp
 
 # Release asset names produced by CI:
 #   github-companion-v{2,3}.{zip,xpi,crx}
-#   github-companion-macos-arm64.dmg[.sha256]
+#   github-companion-<apple-triple>.dmg[.sha256]
 #   github-companion-tauri-macos-arm64.dmg[.sha256]
 ZIP_V3="$BASE_URL/github-companion-v3.zip"
 XPI_V3="$BASE_URL/github-companion-v3.xpi"
 ZIP_V2="$BASE_URL/github-companion-v2.zip"
-DESKTOP_RUNE_DMG="$BASE_URL/github-companion-macos-arm64.dmg"
+case "$(uname -m)" in
+  arm64)  RUNE_APPLE_TRIPLE="aarch64-apple-darwin" ;;
+  x86_64) RUNE_APPLE_TRIPLE="x86_64-apple-darwin" ;;
+  *)      RUNE_APPLE_TRIPLE="aarch64-apple-darwin" ;;
+esac
+DESKTOP_RUNE_DMG="$BASE_URL/github-companion-${RUNE_APPLE_TRIPLE}.dmg"
 DESKTOP_TAURI_DMG="$BASE_URL/github-companion-tauri-macos-arm64.dmg"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
@@ -31,8 +36,8 @@ Usage: install.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-tauri|--
   --legacy     Download the MV2 extension (.zip) for older browsers
                without Manifest V3 support
   --desktop-rune
-               Download the native macOS (Apple Silicon) Rune app
-               (github-companion-macos-arm64.dmg) into /Applications
+               Download the native macOS Rune app for this architecture
+               (github-companion-<apple-triple>.dmg) into /Applications
   --desktop-tauri
                Download the macOS (Apple Silicon) Tauri app
                (github-companion-tauri-macos-arm64.dmg) into /Applications

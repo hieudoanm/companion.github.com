@@ -15,12 +15,14 @@ badge.
 - `packages/apps/desktop/tauri` — `@github-companion/desktop-tauri`, Next.js
   static export + Tauri desktop shell for dashboard/pulls/issues/actions,
   Wrapped, and following apps. See its `AGENTS.md`.
-- `packages/apps/desktop/rune` — native Rust/Rune desktop implementation of
-  the same dashboard/pulls/issues/actions, Wrapped, and following surfaces;
+- `packages/apps/desktop/rune` — native Rust/Rune desktop implementation of the
+  same dashboard/pulls/issues/actions, Wrapped, and following surfaces;
   standalone crate with its own lockfile. See its `AGENTS.md`.
 - `packages/landing` — `@github-companion/landing`, Next.js static export under
-  `basePath: /companion.github.com`, deployed to GitHub Pages. See its `AGENTS.md`.
-- `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local build).
+  `basePath: /companion.github.com`, deployed to GitHub Pages. See its
+  `AGENTS.md`.
+- `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local
+  build).
 - `assets/` — branding SVG sources; `svg-to-png.sh` regenerates PNGs,
   `sync-assets.sh` copies into consumers.
 - `docs/` — product/technical docs.
@@ -55,11 +57,12 @@ cd packages/apps/desktop/rune && cargo test      # native Rune app
 - pnpm workspace + Turborepo; commit messages are Conventional Commits
   (commitlint enforced).
 - Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}`,
-  `cli-github-<target-triple>[.exe]`, `github-companion-macos-arm64.dmg`
-  (Rune), and `github-companion-tauri-macos-arm64.dmg` (Tauri) — CI and
+  `cli-github-<target-triple>[.exe]`, `github-companion-<target-triple>.dmg`
+  (Rune, macOS only), `github-companion-<target-triple>.exe` (Rune, Windows),
+  and `github-companion-tauri-macos-arm64.dmg` (Tauri) — CI and
   `scripts/install.sh` depend on that naming.
-- Content scripts match `<all_urls>`; keep them cheap and silent — debug
-  logging is stripped in production builds.
+- Content scripts match `<all_urls>`; keep them cheap and silent — debug logging
+  is stripped in production builds.
 - The desktop flavors coexist on macOS: the Rune app is `GitHub Companion.app`
   and the Tauri app is `GitHub Companion (Tauri).app`. Keep those bundle names
   distinct.
@@ -69,10 +72,10 @@ cd packages/apps/desktop/rune && cargo test      # native Rune app
 `pnpm typecheck` + `pnpm lint` + `pnpm test` + `pnpm build` green;
 `cargo fmt --check` + `cargo clippy --workspace --all-targets -- -D warnings`
 clean; `web-ext lint` clean on `dist/v2`; `make package` produces all artifacts.
-The Tauri desktop app additionally requires `pnpm --filter @github-companion/desktop-tauri
-test:coverage` (80% thresholds) and, in its `src-tauri` directory,
-`cargo llvm-cov --lib --summary-only --fail-under-lines 80
---fail-under-functions 80 --fail-under-regions 80` (entry point excluded;
-testable shell at 80%+). The Rune app additionally requires
-`cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`, and
-`cargo test` from `packages/apps/desktop/rune`.
+The Tauri desktop app additionally requires
+`pnpm --filter @github-companion/desktop-tauri test:coverage` (80% thresholds)
+and, in its `src-tauri` directory,
+`cargo llvm-cov --lib --summary-only --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80`
+(entry point excluded; testable shell at 80%+). The Rune app additionally
+requires `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`,
+and `cargo test` from `packages/apps/desktop/rune`.
