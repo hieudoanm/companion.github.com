@@ -1,10 +1,11 @@
 'use client';
 
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
 import CiBadge from '@/components/CiBadge';
 import DashboardTabs from '@/components/DashboardTabs';
 import GitHubGate from '@/components/GitHubGate';
+import SearchInput from '@/components/SearchInput';
 import {
   clearGithubCache,
   clearToken,
@@ -92,6 +93,7 @@ const DashboardPage: FC = () => {
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -131,6 +133,19 @@ const DashboardPage: FC = () => {
     setRefreshKey((k) => k + 1);
   };
 
+  const filteredRepos = useMemo(() => {
+    if (!repos) return null;
+    const q = query.trim().toLowerCase();
+    if (!q) return repos;
+    return repos.filter((repo) =>
+      [
+        repo.nameWithOwner,
+        repo.homepageUrl ?? '',
+        repo.isPrivate ? 'private' : 'public',
+      ].some((value) => value.toLowerCase().includes(q))
+    );
+  }, [repos, query]);
+
   return (
     <GitHubGate>
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col space-y-4 p-6">
@@ -159,10 +174,24 @@ const DashboardPage: FC = () => {
           </div>
         </div>
 
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          label="Search repositories"
+          placeholder="Search repositories, sites, visibility…"
+        />
+
         {error && <div className="alert alert-error alert-sm">{error}</div>}
         {!repos && !error && <ReposSkeleton />}
+        {filteredRepos?.length === 0 && (
+          <p className="text-base-content/60 text-sm">
+            {repos?.length === 0
+              ? 'No repositories.'
+              : `No repositories match “${query}”.`}
+          </p>
+        )}
 
-        {repos && (
+        {filteredRepos && filteredRepos.length > 0 && (
           <div className="rounded-box border-base-300 overflow-x-auto border">
             <table className="table-xs table">
               <thead>
@@ -178,7 +207,7 @@ const DashboardPage: FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {repos.map((r) => (
+                {filteredRepos.map((r) => (
                   <tr key={r.nameWithOwner} className="hover">
                     <td>
                       <span className="inline-flex items-center gap-1.5">

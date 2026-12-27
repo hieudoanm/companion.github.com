@@ -14,6 +14,21 @@ pub struct Repository {
     pub ci_state: Option<String>,
 }
 
+impl Repository {
+    pub fn matches_search(&self, query: &str) -> bool {
+        let query = query.trim().to_lowercase();
+        query.is_empty()
+            || [
+                self.name_with_owner.as_str(),
+                self.url.as_str(),
+                self.homepage_url.as_deref().unwrap_or_default(),
+                if self.is_private { "private" } else { "public" },
+            ]
+            .iter()
+            .any(|part| part.to_lowercase().contains(&query))
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PullRequest {
     pub number: u64,
@@ -42,6 +57,25 @@ impl PullRequest {
     pub fn can_merge(&self) -> bool {
         self.mergeable == "MERGEABLE" && !self.is_draft && !self.ci_failed()
     }
+
+    pub fn matches_search(&self, query: &str) -> bool {
+        let query = query.trim().to_lowercase();
+        let number = self.number.to_string();
+        let hash_number = format!("#{}", self.number);
+        query.is_empty()
+            || [
+                self.title.as_str(),
+                self.repository.as_str(),
+                number.as_str(),
+                hash_number.as_str(),
+                self.author.as_str(),
+                self.head_ref.as_str(),
+                self.base_ref.as_str(),
+                if self.is_draft { "draft" } else { "" },
+            ]
+            .iter()
+            .any(|part| part.to_lowercase().contains(&query))
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -60,6 +94,26 @@ pub struct Issue {
 impl Issue {
     pub fn key(&self) -> String {
         format!("{}#{}", self.repository, self.number)
+    }
+
+    pub fn matches_search(&self, query: &str) -> bool {
+        let query = query.trim().to_lowercase();
+        let number = self.number.to_string();
+        let hash_number = format!("#{}", self.number);
+        query.is_empty()
+            || [
+                self.title.as_str(),
+                self.repository.as_str(),
+                number.as_str(),
+                hash_number.as_str(),
+                self.author.as_str(),
+            ]
+            .iter()
+            .any(|part| part.to_lowercase().contains(&query))
+            || self
+                .labels
+                .iter()
+                .any(|label| label.to_lowercase().contains(&query))
     }
 }
 
@@ -92,6 +146,30 @@ impl ActionRun {
             .filter(|(label, _)| label.starts_with("macos"))
             .map(|(_, count)| *count)
             .sum()
+    }
+
+    pub fn matches_search(&self, query: &str) -> bool {
+        let query = query.trim().to_lowercase();
+        query.is_empty()
+            || [
+                self.repo.as_str(),
+                self.name.as_str(),
+                self.title.as_str(),
+                self.branch.as_str(),
+                self.event.as_str(),
+                self.status.as_str(),
+                if self.status == "in_progress" {
+                    "running"
+                } else {
+                    ""
+                },
+            ]
+            .iter()
+            .any(|part| part.to_lowercase().contains(&query))
+            || self
+                .runners
+                .iter()
+                .any(|(label, _)| label.to_lowercase().contains(&query))
     }
 }
 

@@ -99,3 +99,27 @@ fn every_main_view_builds_in_both_modes() {
         }
     }
 }
+
+#[test]
+fn filtered_dashboard_views_build_with_matches_and_empty_results() {
+    for query in ["companion", "missing"] {
+        for app_view in [
+            View::Repositories,
+            View::PullRequests,
+            View::Issues,
+            View::Actions,
+        ] {
+            let mut state = main_state();
+            state.view = app_view;
+            match app_view {
+                View::Repositories => state.repos_filter.text = query.into(),
+                View::PullRequests => state.pulls_filter.text = query.into(),
+                View::Issues => state.issues_filter.text = query.into(),
+                View::Actions => state.actions_filter.text = query.into(),
+                _ => {}
+            }
+            let kit = theme::github_kit(true);
+            let _tree = view::view(&state, &kit);
+        }
+    }
+}

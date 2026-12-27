@@ -4,6 +4,7 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
 import DashboardTabs from '@/components/DashboardTabs';
 import GitHubGate from '@/components/GitHubGate';
+import SearchInput from '@/components/SearchInput';
 import {
   clearGithubCache,
   clearToken,
@@ -84,6 +85,7 @@ const IssuesPage: FC = () => {
   const [endCursor, setEndCursor] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [query, setQuery] = useState('');
   const cursor = cursors[page] ?? null;
 
   useEffect(() => {
@@ -187,14 +189,30 @@ const IssuesPage: FC = () => {
     }
   };
 
+  const filteredIssues = useMemo(() => {
+    if (!issues) return null;
+    const q = query.trim().toLowerCase();
+    if (!q) return issues;
+    return issues.filter((issue) =>
+      [
+        issue.title,
+        issue.repository.nameWithOwner,
+        String(issue.number),
+        `#${issue.number}`,
+        issue.author?.login ?? '',
+        ...issue.labels.nodes.map((label) => label?.name ?? ''),
+      ].some((value) => value.toLowerCase().includes(q))
+    );
+  }, [issues, query]);
+
   const groups = useMemo(() => {
     const m = new Map<string, IssueNode[]>();
-    for (const issue of issues ?? []) {
+    for (const issue of filteredIssues ?? []) {
       const key = issue.repository.nameWithOwner || '(unknown repository)';
       m.set(key, [...(m.get(key) ?? []), issue]);
     }
     return [...m.entries()];
-  }, [issues]);
+  }, [filteredIssues]);
 
   const renderIssue = (issue: IssueNode) => {
     const key = issueKey(issue);
@@ -289,13 +307,25 @@ const IssuesPage: FC = () => {
           planned via the REST API
         </p>
 
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          label="Search issues"
+          placeholder="Search title, repository, author, label…"
+        />
+
         {error && <div className="alert alert-error alert-sm">{error}</div>}
         {!issues && !error && <IssuesSkeleton />}
         {issues?.length === 0 && (
           <p className="text-base-content/60 text-sm">No open issues.</p>
         )}
+        {issues && issues.length > 0 && filteredIssues?.length === 0 && (
+          <p className="text-base-content/60 text-sm">
+            No issues match “{query}”.
+          </p>
+        )}
 
-        {issues && issues.length > 0 && (
+        {filteredIssues && filteredIssues.length > 0 && (
           <div className="space-y-1.5">
             {groups.map(([repo, repoIssues]) => (
               <div key={repo} className="space-y-1.5">
@@ -325,7 +355,10 @@ const IssuesPage: FC = () => {
             <span className="text-base-content/50 text-xs">
               Page {page + 1}
               {totalCount > 0 && ` of ${Math.ceil(totalCount / 50)}`} ·{' '}
-              {issues.length} issues
+              {query.trim()
+                ? `${filteredIssues?.length ?? 0} of ${issues.length}`
+                : issues.length}{' '}
+              issues
             </span>
             <button
               className="btn btn-ghost btn-xs"

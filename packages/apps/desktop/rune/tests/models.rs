@@ -1,6 +1,6 @@
 use github_companion_rune::models::{
-    ContributionDay, compute_wrapped, epoch_day, format_compact, parse_issues, parse_pull_requests,
-    parse_repositories, streaks, time_ago,
+    ActionRun, ContributionDay, Issue, PullRequest, Repository, compute_wrapped, epoch_day,
+    format_compact, parse_issues, parse_pull_requests, parse_repositories, streaks, time_ago,
 };
 use serde_json::json;
 
@@ -95,6 +95,63 @@ fn parses_issues_with_labels_and_comment_counts() {
     assert_eq!(issues[0].state, "OPEN");
     assert_eq!(issues[0].labels, vec!["bug", "desktop"]);
     assert_eq!(issues[0].comments, 3);
+}
+
+#[test]
+fn search_matching_covers_each_dashboard_surface() {
+    let repo = Repository {
+        name_with_owner: "me/Companion".into(),
+        homepage_url: Some("https://companion.example".into()),
+        is_private: true,
+        ..Repository::default()
+    };
+    assert!(repo.matches_search("companion.example"));
+    assert!(repo.matches_search("PRIVATE"));
+    assert!(!repo.matches_search("missing"));
+
+    let pull = PullRequest {
+        number: 42,
+        title: "Fix desktop search".into(),
+        author: "octocat".into(),
+        repository: "me/companion".into(),
+        head_ref: "search-ui".into(),
+        base_ref: "main".into(),
+        is_draft: true,
+        ..PullRequest::default()
+    };
+    assert!(pull.matches_search("42"));
+    assert!(pull.matches_search("#42"));
+    assert!(pull.matches_search("search-ui"));
+    assert!(pull.matches_search("draft"));
+    assert!(!pull.matches_search("missing"));
+
+    let issue = Issue {
+        number: 7,
+        title: "Filter issue rows".into(),
+        author: "octocat".into(),
+        repository: "me/companion".into(),
+        labels: vec!["desktop".into()],
+        ..Issue::default()
+    };
+    assert!(issue.matches_search("desktop"));
+    assert!(issue.matches_search("#7"));
+    assert!(issue.matches_search("filter"));
+    assert!(!issue.matches_search("missing"));
+
+    let run = ActionRun {
+        repo: "me/companion".into(),
+        name: "CI".into(),
+        title: "Build desktop".into(),
+        status: "in_progress".into(),
+        branch: "main".into(),
+        event: "push".into(),
+        runners: vec![("macos-latest".into(), 2)],
+        ..ActionRun::default()
+    };
+    assert!(run.matches_search("running"));
+    assert!(run.matches_search("macos"));
+    assert!(run.matches_search("push"));
+    assert!(!run.matches_search("missing"));
 }
 
 #[test]

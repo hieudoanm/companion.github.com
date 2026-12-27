@@ -5,6 +5,7 @@ import { LuRefreshCw } from 'react-icons/lu';
 import CiBadge from '@/components/CiBadge';
 import DashboardTabs from '@/components/DashboardTabs';
 import GitHubGate from '@/components/GitHubGate';
+import SearchInput from '@/components/SearchInput';
 import {
   checkStateOf,
   clearGithubCache,
@@ -73,6 +74,7 @@ const PullsPage: FC = () => {
   const [endCursor, setEndCursor] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [query, setQuery] = useState('');
   const cursor = cursors[page] ?? null;
 
   useEffect(() => {
@@ -164,15 +166,33 @@ const PullsPage: FC = () => {
     }
   };
 
+  const filteredPulls = useMemo(() => {
+    if (!pulls) return null;
+    const q = query.trim().toLowerCase();
+    if (!q) return pulls;
+    return pulls.filter((pr) =>
+      [
+        pr.title,
+        pr.repository.nameWithOwner,
+        String(pr.number),
+        `#${pr.number}`,
+        pr.author?.login ?? '',
+        pr.headRefName,
+        pr.baseRefName,
+        pr.isDraft ? 'draft' : '',
+      ].some((value) => value.toLowerCase().includes(q))
+    );
+  }, [pulls, query]);
+
   // PRs sharing a head branch name render as one group.
   const groups = useMemo(() => {
     const m = new Map<string, PullNode[]>();
-    for (const pr of pulls ?? []) {
+    for (const pr of filteredPulls ?? []) {
       const key = pr.headRefName || '(unknown branch)';
       m.set(key, [...(m.get(key) ?? []), pr]);
     }
     return [...m.entries()];
-  }, [pulls]);
+  }, [filteredPulls]);
 
   const renderPr = (pr: PullNode) => {
     const key = prKey(pr);
@@ -262,13 +282,25 @@ const PullsPage: FC = () => {
           Open PRs on repositories you own · squash &amp; merge via REST API
         </p>
 
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          label="Search pull requests"
+          placeholder="Search title, repository, branch, author…"
+        />
+
         {error && <div className="alert alert-error alert-sm">{error}</div>}
         {!pulls && !error && <PullsSkeleton />}
         {pulls?.length === 0 && (
           <p className="text-base-content/60 text-sm">No open PRs.</p>
         )}
+        {pulls && pulls.length > 0 && filteredPulls?.length === 0 && (
+          <p className="text-base-content/60 text-sm">
+            No pull requests match “{query}”.
+          </p>
+        )}
 
-        {pulls && pulls.length > 0 && (
+        {filteredPulls && filteredPulls.length > 0 && (
           <div className="space-y-1.5">
             {groups.map(([branch, prs]) => (
               <div key={branch} className="space-y-1.5">
@@ -297,7 +329,10 @@ const PullsPage: FC = () => {
             <span className="text-base-content/50 text-xs">
               Page {page + 1}
               {totalCount > 0 && ` of ${Math.ceil(totalCount / 50)}`} ·{' '}
-              {pulls.length} PRs
+              {query.trim()
+                ? `${filteredPulls?.length ?? 0} of ${pulls.length}`
+                : pulls.length}{' '}
+              PRs
             </span>
             <button
               className="btn btn-ghost btn-xs"

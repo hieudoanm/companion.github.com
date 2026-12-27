@@ -1,5 +1,5 @@
 use rune::{El, col, row, text};
-use rune_kit::Kit;
+use rune_kit::{Kit, TextInput};
 
 use super::common::{
     badge, card_children, faint, label, loading_or_error, open_button, scroll_page, status_badge,
@@ -100,33 +100,62 @@ fn concurrency_table(k: &Kit) -> El {
 }
 
 pub fn view(s: &State, k: &Kit) -> El {
+    let input = TextInput::new(&s.actions_filter)
+        .label("Search workflow runs")
+        .placeholder("Search repository, workflow, branch, event, runner…")
+        .clear_button()
+        .width(None)
+        .on_edit(|s: &mut State| &mut s.actions_filter)
+        .build(k);
     if let Some(state_view) = loading_or_error(s.actions_loading, &s.actions_error, None, k) {
-        return scroll_page(vec![state_view]);
+        return scroll_page(vec![input, state_view, concurrency_table(k)]);
     }
     let runs = s.actions.as_ref().map_or(&[][..], Vec::as_slice);
     if runs.is_empty() {
         return scroll_page(vec![
+            input,
             loading_or_error(false, "", Some("No queued or running workflow runs."), k)
                 .unwrap_or_else(col),
             concurrency_table(k),
         ]);
     }
 
-    let running = runs
+    let query = s.actions_filter.text.trim().to_lowercase();
+    let filtered: Vec<_> = runs
+        .iter()
+        .filter(|run| run.matches_search(&query))
+        .collect();
+    let running = filtered
         .iter()
         .filter(|run| run.status == "in_progress")
         .count();
-    let queued = runs.len().saturating_sub(running);
-    let macos_jobs: u64 = runs.iter().map(ActionRun::macos_jobs).sum();
-    scroll_page(vec![
-        text(format!(
-            "{running} running · {queued} queued · {macos_jobs} macOS jobs (free tier cap: 5)"
-        ))
-        .font(k.ty.small)
-        .color(k.c.text_muted)
-        .w_full()
-        .wrap(),
-        card_children(runs.iter().map(|run| run_row(run, k)).collect(), k),
-        concurrency_table(k),
-    ])
+    let queued = filtered.len().saturating_sub(running);
+    let macos_jobs: u64 = filtered.iter().map(|run| run.macos_jobs()).sum();
+    let mut summary =
+        format!("{running} running · {queued} queued · {macos_jobs} macOS jobs (free tier cap: 5)");
+    if !query.is_empty() {
+        summary.push_str(&format!(" · {} of {} shown", filtered.len(), runs.len()));
+    }
+
+    let mut children = vec![
+        input,
+        text(summary)
+            .font(k.ty.small)
+            .color(k.c.text_muted)
+            .w_full()
+            .wrap(),
+    ];
+    if filtered.is_empty() {
+        children.push(faint(
+            format!("No workflow runs match “{}”.", s.actions_filter.text.trim()),
+            k,
+        ));
+    } else {
+        children.push(card_children(
+            filtered.iter().map(|run| run_row(run, k)).collect(),
+            k,
+        ));
+    }
+    children.push(concurrency_table(k));
+    scroll_page(children)
 }

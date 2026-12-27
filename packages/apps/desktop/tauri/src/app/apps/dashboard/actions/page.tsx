@@ -1,9 +1,10 @@
 'use client';
 
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
 import DashboardTabs from '@/components/DashboardTabs';
 import GitHubGate from '@/components/GitHubGate';
+import SearchInput from '@/components/SearchInput';
 import { clearGithubCache, clearToken, ghRest } from '@/lib/github';
 
 interface UserRepo {
@@ -95,6 +96,7 @@ const ActionsPage: FC = () => {
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -170,10 +172,30 @@ const ActionsPage: FC = () => {
     setRefreshKey((k) => k + 1);
   };
 
-  const running = runs?.filter((r) => r.status === 'in_progress').length ?? 0;
-  const queued = runs?.filter((r) => r.status !== 'in_progress').length ?? 0;
+  const filteredRuns = useMemo(() => {
+    if (!runs) return null;
+    const q = query.trim().toLowerCase();
+    if (!q) return runs;
+    return runs.filter((run) =>
+      [
+        run.repo,
+        run.name,
+        run.display_title,
+        run.head_branch,
+        run.event,
+        run.status,
+        statusLabel(run.status),
+        ...Object.keys(run.runners),
+      ].some((value) => value.toLowerCase().includes(q))
+    );
+  }, [runs, query]);
+
+  const running =
+    filteredRuns?.filter((r) => r.status === 'in_progress').length ?? 0;
+  const queued =
+    filteredRuns?.filter((r) => r.status !== 'in_progress').length ?? 0;
   const macosJobs =
-    runs?.reduce(
+    filteredRuns?.reduce(
       (sum, r) =>
         sum +
         Object.entries(r.runners).reduce(
@@ -214,6 +236,13 @@ const ActionsPage: FC = () => {
           Queued and running workflow runs across repositories you own
         </p>
 
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          label="Search workflow runs"
+          placeholder="Search repository, workflow, branch, event, runner…"
+        />
+
         {error && <div className="alert alert-error alert-sm">{error}</div>}
         {!runs && !error && <ActionsSkeleton />}
         {runs?.length === 0 && (
@@ -221,15 +250,20 @@ const ActionsPage: FC = () => {
             No queued or running workflow runs.
           </p>
         )}
+        {runs && runs.length > 0 && filteredRuns?.length === 0 && (
+          <p className="text-base-content/60 text-sm">
+            No workflow runs match “{query}”.
+          </p>
+        )}
 
-        {runs && runs.length > 0 && (
+        {filteredRuns && filteredRuns.length > 0 && (
           <>
             <p className="text-base-content/50 text-xs">
               {running} running · {queued} queued · {macosJobs} macOS job
               {macosJobs === 1 ? '' : 's'} (free tier cap: 5)
             </p>
             <div className="space-y-1.5">
-              {runs.map((run) => (
+              {filteredRuns.map((run) => (
                 <a
                   key={`${run.repo}-${run.id}`}
                   href={run.html_url}

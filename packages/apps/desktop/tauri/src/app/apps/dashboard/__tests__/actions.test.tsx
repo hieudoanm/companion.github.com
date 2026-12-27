@@ -125,6 +125,30 @@ describe('ActionsPage', () => {
     );
   });
 
+  it('filters workflow runs by repository, status, branch, and runner', async () => {
+    installRestMock();
+    render(<ActionsPage />);
+    expect(await screen.findByText('Workflow 1')).toBeInTheDocument();
+    const search = screen.getByLabelText('Search workflow runs');
+
+    fireEvent.change(search, { target: { value: 'me/two' } });
+    expect(screen.queryByText('Workflow 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Workflow 3')).toBeInTheDocument();
+    expect(screen.getByText('Workflow 4')).toBeInTheDocument();
+    expect(screen.getByText(/free tier cap/)).toHaveTextContent(
+      '0 running · 2 queued · 2 macOS jobs (free tier cap: 5)'
+    );
+
+    fireEvent.change(search, { target: { value: 'running' } });
+    expect(screen.getByText('Workflow 1')).toBeInTheDocument();
+    expect(screen.queryByText('Workflow 3')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'windows-latest' } });
+    expect(
+      screen.getByText('No workflow runs match “windows-latest”.')
+    ).toBeInTheDocument();
+  });
+
   it('sorts newest runs first', async () => {
     installRestMock();
     render(<ActionsPage />);

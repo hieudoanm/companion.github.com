@@ -1,15 +1,19 @@
 use rune::{El, col, row, text};
-use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
+use rune_kit::{Button, ButtonVariant, ControlSize, Kit, TextInput};
 
-use super::common::{badge, loading_or_error, open_button, scroll_page};
+use super::common::{badge, faint, loading_or_error, open_button, scroll_page};
 use crate::api;
 use crate::models::Issue;
 use crate::state::State;
 use crate::theme;
 
-pub(crate) fn group_issue_indexes(issues: &[Issue]) -> Vec<(&str, Vec<usize>)> {
+pub(crate) fn group_issue_indexes<'a>(
+    issues: &'a [Issue],
+    indexes: &[usize],
+) -> Vec<(&'a str, Vec<usize>)> {
     let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
-    for (index, issue) in issues.iter().enumerate() {
+    for &index in indexes {
+        let issue = &issues[index];
         let repository = if issue.repository.is_empty() {
             "(unknown repository)"
         } else {
@@ -128,17 +132,32 @@ fn issue_row(index: usize, issue: &Issue, s: &State, k: &Kit) -> El {
 }
 
 pub fn view(s: &State, k: &Kit) -> El {
+    let input = TextInput::new(&s.issues_filter)
+        .label("Search issues")
+        .placeholder("Search title, repository, author, label…")
+        .clear_button()
+        .width(None)
+        .on_edit(|s: &mut State| &mut s.issues_filter)
+        .build(k);
     if let Some(state_view) = loading_or_error(s.issues_loading, &s.issues_error, None, k) {
-        return scroll_page(vec![state_view]);
+        return scroll_page(vec![input, state_view]);
     }
     let issues = s.issues.as_ref().map_or(&[][..], Vec::as_slice);
     if issues.is_empty() {
         return scroll_page(vec![
+            input,
             loading_or_error(false, "", Some("No open issues."), k).unwrap_or_else(col),
         ]);
     }
 
-    let groups = group_issue_indexes(issues);
+    let query = s.issues_filter.text.trim().to_lowercase();
+    let visible_indexes: Vec<usize> = issues
+        .iter()
+        .enumerate()
+        .filter(|(_, issue)| issue.matches_search(&query))
+        .map(|(index, _)| index)
+        .collect();
+    let groups = group_issue_indexes(issues, &visible_indexes);
     let mut rows = Vec::new();
     for (repository, indexes) in groups {
         rows.push(
@@ -160,39 +179,51 @@ pub fn view(s: &State, k: &Kit) -> El {
         );
     }
 
-    scroll_page(vec![
-        row()
-            .w_full()
-            .items_center()
-            .gap(8.0)
-            .child(
-                text(format!(
-                    "{} open issues · page {} · close actions use the GitHub REST API",
-                    s.issues_total,
-                    s.issues_page + 1
-                ))
-                .font(k.ty.small)
-                .color(k.c.text_muted),
-            )
-            .child(rune::el().grow(1.0))
-            .child(
-                Button::new("‹ Previous")
-                    .variant(ButtonVariant::Outline)
-                    .control_size(ControlSize::Small)
-                    .disabled(s.issues_page == 0 || s.issues_loading)
-                    .on_press(|s: &mut State| api::previous_issue_page(s))
-                    .build(k),
-            )
-            .child(
-                Button::new("Next ›")
-                    .variant(ButtonVariant::Outline)
-                    .control_size(ControlSize::Small)
-                    .disabled(!s.issues_has_next || s.issues_loading)
-                    .on_press(|s: &mut State| api::next_issue_page(s))
-                    .build(k),
-            ),
-        super::common::card_children(rows, k),
-    ])
+    let mut summary = format!(
+        "{} open issues · page {} · close actions use the GitHub REST API",
+        s.issues_total,
+        s.issues_page + 1
+    );
+    if !query.is_empty() {
+        summary.push_str(&format!(
+            " · {} of {} shown",
+            visible_indexes.len(),
+            issues.len()
+        ));
+    }
+    let pagination = row()
+        .w_full()
+        .items_center()
+        .gap(8.0)
+        .child(text(summary).font(k.ty.small).color(k.c.text_muted))
+        .child(rune::el().grow(1.0))
+        .child(
+            Button::new("‹ Previous")
+                .variant(ButtonVariant::Outline)
+                .control_size(ControlSize::Small)
+                .disabled(s.issues_page == 0 || s.issues_loading)
+                .on_press(|s: &mut State| api::previous_issue_page(s))
+                .build(k),
+        )
+        .child(
+            Button::new("Next ›")
+                .variant(ButtonVariant::Outline)
+                .control_size(ControlSize::Small)
+                .disabled(!s.issues_has_next || s.issues_loading)
+                .on_press(|s: &mut State| api::next_issue_page(s))
+                .build(k),
+        );
+
+    let mut children = vec![input, pagination];
+    if visible_indexes.is_empty() {
+        children.push(faint(
+            format!("No issues match “{}”.", s.issues_filter.text.trim()),
+            k,
+        ));
+    } else {
+        children.push(super::common::card_children(rows, k));
+    }
+    scroll_page(children)
 }
 
 #[cfg(test)]
@@ -216,7 +247,8 @@ mod tests {
             issue("", 4),
         ];
 
-        let groups = group_issue_indexes(&issues);
+        let indexes: Vec<usize> = (0..issues.len()).collect();
+        let groups = group_issue_indexes(&issues, &indexes);
 
         assert_eq!(
             groups,

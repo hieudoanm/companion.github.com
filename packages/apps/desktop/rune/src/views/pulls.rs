@@ -1,15 +1,19 @@
 use rune::{El, col, row, text};
-use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
+use rune_kit::{Button, ButtonVariant, ControlSize, Kit, TextInput};
 
-use super::common::{badge, ci_badge, loading_or_error, open_button, scroll_page};
+use super::common::{badge, ci_badge, faint, loading_or_error, open_button, scroll_page};
 use crate::api;
 use crate::models::PullRequest;
 use crate::state::State;
 use crate::theme;
 
-pub(crate) fn group_pull_indexes(pulls: &[PullRequest]) -> Vec<(&str, Vec<usize>)> {
+pub(crate) fn group_pull_indexes<'a>(
+    pulls: &'a [PullRequest],
+    indexes: &[usize],
+) -> Vec<(&'a str, Vec<usize>)> {
     let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
-    for (index, pull) in pulls.iter().enumerate() {
+    for &index in indexes {
+        let pull = &pulls[index];
         let branch = if pull.head_ref.is_empty() {
             "(unknown branch)"
         } else {
@@ -112,17 +116,32 @@ fn pull_row(index: usize, pull: &PullRequest, s: &State, k: &Kit) -> El {
 }
 
 pub fn view(s: &State, k: &Kit) -> El {
+    let input = TextInput::new(&s.pulls_filter)
+        .label("Search pull requests")
+        .placeholder("Search title, repository, branch, author…")
+        .clear_button()
+        .width(None)
+        .on_edit(|s: &mut State| &mut s.pulls_filter)
+        .build(k);
     if let Some(state_view) = loading_or_error(s.pulls_loading, &s.pulls_error, None, k) {
-        return scroll_page(vec![state_view]);
+        return scroll_page(vec![input, state_view]);
     }
     let pulls = s.pulls.as_ref().map_or(&[][..], Vec::as_slice);
     if pulls.is_empty() {
         return scroll_page(vec![
+            input,
             loading_or_error(false, "", Some("No open pull requests."), k).unwrap_or_else(col),
         ]);
     }
 
-    let groups = group_pull_indexes(pulls);
+    let query = s.pulls_filter.text.trim().to_lowercase();
+    let visible_indexes: Vec<usize> = pulls
+        .iter()
+        .enumerate()
+        .filter(|(_, pull)| pull.matches_search(&query))
+        .map(|(index, _)| index)
+        .collect();
+    let groups = group_pull_indexes(pulls, &visible_indexes);
     let mut rows = Vec::new();
     for (branch, indexes) in groups {
         rows.push(
@@ -144,39 +163,51 @@ pub fn view(s: &State, k: &Kit) -> El {
         );
     }
 
-    scroll_page(vec![
-        row()
-            .w_full()
-            .items_center()
-            .gap(8.0)
-            .child(
-                text(format!(
-                    "{} open pull requests · page {} · squash merge uses the GitHub REST API",
-                    s.pulls_total,
-                    s.pulls_page + 1
-                ))
-                .font(k.ty.small)
-                .color(k.c.text_muted),
-            )
-            .child(rune::el().grow(1.0))
-            .child(
-                Button::new("‹ Previous")
-                    .variant(ButtonVariant::Outline)
-                    .control_size(ControlSize::Small)
-                    .disabled(s.pulls_page == 0 || s.pulls_loading)
-                    .on_press(|s: &mut State| api::previous_pull_page(s))
-                    .build(k),
-            )
-            .child(
-                Button::new("Next ›")
-                    .variant(ButtonVariant::Outline)
-                    .control_size(ControlSize::Small)
-                    .disabled(!s.pulls_has_next || s.pulls_loading)
-                    .on_press(|s: &mut State| api::next_pull_page(s))
-                    .build(k),
-            ),
-        super::common::card_children(rows, k),
-    ])
+    let mut summary = format!(
+        "{} open pull requests · page {} · squash merge uses the GitHub REST API",
+        s.pulls_total,
+        s.pulls_page + 1
+    );
+    if !query.is_empty() {
+        summary.push_str(&format!(
+            " · {} of {} shown",
+            visible_indexes.len(),
+            pulls.len()
+        ));
+    }
+    let pagination = row()
+        .w_full()
+        .items_center()
+        .gap(8.0)
+        .child(text(summary).font(k.ty.small).color(k.c.text_muted))
+        .child(rune::el().grow(1.0))
+        .child(
+            Button::new("‹ Previous")
+                .variant(ButtonVariant::Outline)
+                .control_size(ControlSize::Small)
+                .disabled(s.pulls_page == 0 || s.pulls_loading)
+                .on_press(|s: &mut State| api::previous_pull_page(s))
+                .build(k),
+        )
+        .child(
+            Button::new("Next ›")
+                .variant(ButtonVariant::Outline)
+                .control_size(ControlSize::Small)
+                .disabled(!s.pulls_has_next || s.pulls_loading)
+                .on_press(|s: &mut State| api::next_pull_page(s))
+                .build(k),
+        );
+
+    let mut children = vec![input, pagination];
+    if visible_indexes.is_empty() {
+        children.push(faint(
+            format!("No pull requests match “{}”.", s.pulls_filter.text.trim()),
+            k,
+        ));
+    } else {
+        children.push(super::common::card_children(rows, k));
+    }
+    scroll_page(children)
 }
 
 #[cfg(test)]
@@ -201,7 +232,8 @@ mod tests {
             pull("beta", "owner/middle", 4),
         ];
 
-        let groups = group_pull_indexes(&pulls);
+        let indexes: Vec<usize> = (0..pulls.len()).collect();
+        let groups = group_pull_indexes(&pulls, &indexes);
 
         assert_eq!(
             groups,
@@ -213,7 +245,8 @@ mod tests {
     fn empty_branch_sorts_as_unknown_group() {
         let pulls = vec![pull("", "owner/zed", 1), pull("alpha", "owner/alpha", 2)];
 
-        let groups = group_pull_indexes(&pulls);
+        let indexes: Vec<usize> = (0..pulls.len()).collect();
+        let groups = group_pull_indexes(&pulls, &indexes);
 
         assert_eq!(groups[0].0, "(unknown branch)");
         assert_eq!(groups[1].0, "alpha");

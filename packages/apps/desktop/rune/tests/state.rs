@@ -19,6 +19,10 @@ fn reset_token_clears_remote_data() {
     state.issues = Some(Vec::new());
     state.actions = Some(Vec::new());
     state.wrapped = Some(Default::default());
+    state.repos_filter.text = "repo".into();
+    state.pulls_filter.text = "pull".into();
+    state.issues_filter.text = "issue".into();
+    state.actions_filter.text = "action".into();
     state.reset_token();
     assert_eq!(state.screen, Screen::Connect);
     assert!(state.token.is_empty());
@@ -28,4 +32,8 @@ fn reset_token_clears_remote_data() {
     assert!(state.issues.is_none());
     assert!(state.actions.is_none());
     assert!(state.wrapped.is_none());
+    assert!(state.repos_filter.text.is_empty());
+    assert!(state.pulls_filter.text.is_empty());
+    assert!(state.issues_filter.text.is_empty());
+    assert!(state.actions_filter.text.is_empty());
 }

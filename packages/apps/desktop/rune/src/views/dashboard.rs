@@ -1,8 +1,8 @@
 use rune::{Align, El, col, row, text};
-use rune_kit::Kit;
+use rune_kit::{Kit, TextInput};
 
 use super::common::{
-    card_children, ci_badge, loading_or_error, open_button, right_cell, scroll_page,
+    card_children, ci_badge, faint, loading_or_error, open_button, right_cell, scroll_page,
 };
 use crate::models::Repository;
 use crate::state::State;
@@ -83,25 +83,51 @@ fn repo_row(repo: &Repository, k: &Kit) -> El {
 }
 
 pub fn view(s: &State, k: &Kit) -> El {
+    let input = TextInput::new(&s.repos_filter)
+        .label("Search repositories")
+        .placeholder("Search repositories, sites, visibility…")
+        .clear_button()
+        .width(None)
+        .on_edit(|s: &mut State| &mut s.repos_filter)
+        .build(k);
     if let Some(state_view) = loading_or_error(s.repos_loading, &s.repos_error, None, k) {
-        return scroll_page(vec![state_view]);
+        return scroll_page(vec![input, state_view]);
     }
     let repos = s.repos.as_ref().map_or(&[][..], Vec::as_slice);
     if repos.is_empty() {
         return scroll_page(vec![
+            input,
             loading_or_error(false, "", Some("No repositories found."), k).unwrap_or_else(col),
         ]);
     }
 
-    let mut rows = vec![dashboard_header(k)];
-    rows.extend(repos.iter().map(|repo| repo_row(repo, k)));
+    let query = s.repos_filter.text.trim().to_lowercase();
+    let filtered: Vec<_> = repos
+        .iter()
+        .filter(|repo| repo.matches_search(&query))
+        .collect();
+    let summary = if query.is_empty() {
+        format!("{} repositories", repos.len())
+    } else {
+        format!("{} of {} repositories", filtered.len(), repos.len())
+    };
+    let summary = row()
+        .w_full()
+        .items_center()
+        .child(text(summary).font(k.ty.small).color(k.c.text_muted));
+    if filtered.is_empty() {
+        return scroll_page(vec![
+            input,
+            summary,
+            faint(
+                format!("No repositories match “{}”.", s.repos_filter.text.trim()),
+                k,
+            ),
+        ]);
+    }
 
-    scroll_page(vec![
-        row().w_full().items_center().child(
-            text(format!("{} repositories", repos.len()))
-                .font(k.ty.small)
-                .color(k.c.text_muted),
-        ),
-        card_children(rows, k),
-    ])
+    let mut rows = vec![dashboard_header(k)];
+    rows.extend(filtered.iter().map(|repo| repo_row(repo, k)));
+
+    scroll_page(vec![input, summary, card_children(rows, k)])
 }

@@ -130,6 +130,44 @@ describe('PullsPage', () => {
     expect(await screen.findByText(/of 3/)).toBeInTheDocument();
   });
 
+  it('filters pull requests by title, repository, branch, and author', async () => {
+    graphql.mockResolvedValue(
+      payload([
+        pr(1, {
+          title: 'Fix login',
+          headRefName: 'fix-login',
+          author: { login: 'alice' },
+        }),
+        pr(2, {
+          title: 'Add docs',
+          repository: { nameWithOwner: 'me/docs' },
+          headRefName: 'docs',
+        }),
+      ])
+    );
+    render(<PullsPage />);
+    expect(await screen.findByText('Fix login')).toBeInTheDocument();
+    const search = screen.getByLabelText('Search pull requests');
+
+    fireEvent.change(search, { target: { value: 'me/docs' } });
+    expect(screen.queryByText('Fix login')).not.toBeInTheDocument();
+    expect(screen.getByText('Add docs')).toBeInTheDocument();
+    expect(screen.getByText(/1 of 2\s+PRs/)).toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'alice' } });
+    expect(screen.getByText('Fix login')).toBeInTheDocument();
+    expect(screen.queryByText('Add docs')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: '#1' } });
+    expect(screen.getByText('Fix login')).toBeInTheDocument();
+    expect(screen.queryByText('Add docs')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'missing' } });
+    expect(
+      screen.getByText('No pull requests match “missing”.')
+    ).toBeInTheDocument();
+  });
+
   it('squash-merges a pull request and animates it out of the list', async () => {
     graphql.mockResolvedValue(payload([pr(1)]));
     rest.mockImplementation((path: string) => {

@@ -138,6 +138,10 @@ pub struct State {
     pub wrapped_request: u64,
     pub story_index: usize,
     pub cron_input: TextEdit,
+    pub repos_filter: TextEdit,
+    pub pulls_filter: TextEdit,
+    pub issues_filter: TextEdit,
+    pub actions_filter: TextEdit,
     pub following_filter: TextEdit,
     pub merging: Option<String>,
     pub merge_results: HashMap<String, MergeResult>,
@@ -202,6 +206,10 @@ impl State {
             cron_input: TextEdit::new(
                 std::env::var("GITHUB_COMPANION_CRON").unwrap_or_else(|_| "0 9 * * 1-5".to_owned()),
             ),
+            repos_filter: TextEdit::default(),
+            pulls_filter: TextEdit::default(),
+            issues_filter: TextEdit::default(),
+            actions_filter: TextEdit::default(),
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
@@ -257,6 +265,10 @@ impl State {
             cron_input: TextEdit::new(
                 std::env::var("GITHUB_COMPANION_CRON").unwrap_or_else(|_| "0 9 * * 1-5".to_owned()),
             ),
+            repos_filter: TextEdit::default(),
+            pulls_filter: TextEdit::default(),
+            issues_filter: TextEdit::default(),
+            actions_filter: TextEdit::default(),
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
@@ -305,6 +317,10 @@ impl State {
         self.issues_total = 0;
         self.actions = None;
         self.wrapped = None;
+        self.repos_filter.text.clear();
+        self.pulls_filter.text.clear();
+        self.issues_filter.text.clear();
+        self.actions_filter.text.clear();
         self.merge_results.clear();
         self.merging = None;
         self.issue_results.clear();

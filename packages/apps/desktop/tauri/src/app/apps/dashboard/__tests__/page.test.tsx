@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import DashboardPage from '@/app/apps/dashboard/page';
@@ -84,6 +84,34 @@ describe('DashboardPage', () => {
     expect(screen.getAllByText('—').length).toBeGreaterThan(0);
   });
 
+  it('filters repository rows by name, homepage, and visibility', async () => {
+    graphql.mockResolvedValue(
+      payload([
+        repo('me/alpha', {
+          homepageUrl: 'https://alpha.example',
+          isPrivate: true,
+        }),
+        repo('me/zed'),
+      ])
+    );
+    render(<DashboardPage />);
+    expect(await screen.findByText('me/alpha')).toBeInTheDocument();
+    const search = screen.getByLabelText('Search repositories');
+
+    fireEvent.change(search, { target: { value: 'alpha.example' } });
+    expect(screen.getByText('me/alpha')).toBeInTheDocument();
+    expect(screen.queryByText('me/zed')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'private' } });
+    expect(screen.getByText('me/alpha')).toBeInTheDocument();
+    expect(screen.queryByText('me/zed')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'missing' } });
+    expect(
+      screen.getByText('No repositories match “missing”.')
+    ).toBeInTheDocument();
+  });
+
   it('shows GraphQL error messages', async () => {
     graphql.mockResolvedValue({ errors: [{ message: 'rate limited' }] });
     render(<DashboardPage />);
@@ -96,10 +124,10 @@ describe('DashboardPage', () => {
     expect(await screen.findByText('network exploded')).toBeInTheDocument();
   });
 
-  it('handles missing data as an empty repository table', async () => {
+  it('handles missing data as an empty repository state', async () => {
     graphql.mockResolvedValue({});
     render(<DashboardPage />);
-    await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+    expect(await screen.findByText('No repositories.')).toBeInTheDocument();
     expect(screen.queryByText('me/zed')).not.toBeInTheDocument();
   });
 

@@ -105,6 +105,42 @@ describe('IssuesPage', () => {
     expect(await screen.findByText(/of 2/)).toBeInTheDocument();
   });
 
+  it('filters issues by title, repository, author, and label', async () => {
+    graphql.mockResolvedValue(
+      payload([
+        issue(1, {
+          title: 'Fix crash',
+          author: { login: 'alice' },
+          labels: { nodes: [{ name: 'bug', color: 'd73a4a' }] },
+        }),
+        issue(2, {
+          title: 'Improve docs',
+          repository: { nameWithOwner: 'me/docs' },
+          labels: { nodes: [{ name: 'documentation', color: '0075ca' }] },
+        }),
+      ])
+    );
+    render(<IssuesPage />);
+    expect(await screen.findByText('Fix crash')).toBeInTheDocument();
+    const search = screen.getByLabelText('Search issues');
+
+    fireEvent.change(search, { target: { value: 'documentation' } });
+    expect(screen.queryByText('Fix crash')).not.toBeInTheDocument();
+    expect(screen.getByText('Improve docs')).toBeInTheDocument();
+    expect(screen.getByText(/1 of 2\s+issues/)).toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'alice' } });
+    expect(screen.getByText('Fix crash')).toBeInTheDocument();
+    expect(screen.queryByText('Improve docs')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: '#1' } });
+    expect(screen.getByText('Fix crash')).toBeInTheDocument();
+    expect(screen.queryByText('Improve docs')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'missing' } });
+    expect(screen.getByText('No issues match “missing”.')).toBeInTheDocument();
+  });
+
   it('closes an issue as completed and animates it out of the list', async () => {
     graphql.mockResolvedValue(payload([issue(1)]));
     rest.mockImplementation((path: string) => {
