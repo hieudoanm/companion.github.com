@@ -106,6 +106,10 @@ describe('ArtifactsPage', () => {
     expect(await screen.findByText('coverage-report')).toBeInTheDocument();
     expect(screen.getByText('old-build')).toBeInTheDocument();
     expect(screen.getByText('desktop-bundle')).toBeInTheDocument();
+    expect(screen.getByText('me/one')).toBeInTheDocument();
+    expect(screen.getByText('me/two')).toBeInTheDocument();
+    expect(screen.getByText('2 artifacts')).toBeInTheDocument();
+    expect(screen.getByText('1 artifact')).toBeInTheDocument();
     expect(screen.getAllByText('active').length).toBeGreaterThan(0);
     expect(screen.getByText('expired')).toBeInTheDocument();
     expect(screen.getByText(/active storage/)).toHaveTextContent(

@@ -8,6 +8,36 @@ use crate::models::ActionRun;
 use crate::state::State;
 use crate::theme;
 
+pub fn group_action_runs<'a>(runs: &[&'a ActionRun]) -> Vec<(&'a str, Vec<&'a ActionRun>)> {
+    let mut groups: Vec<(&str, Vec<&ActionRun>)> = Vec::new();
+    for run in runs {
+        let repository = if run.repo.is_empty() {
+            "(unknown repository)"
+        } else {
+            run.repo.as_str()
+        };
+        if let Some((_, grouped)) = groups.iter_mut().find(|(name, _)| *name == repository) {
+            grouped.push(*run);
+        } else {
+            groups.push((repository, vec![*run]));
+        }
+    }
+    groups.sort_by(|(left, _), (right, _)| {
+        left.to_lowercase()
+            .cmp(&right.to_lowercase())
+            .then_with(|| left.cmp(right))
+    });
+    for (_, grouped) in &mut groups {
+        grouped.sort_by(|left, right| {
+            right
+                .created_at
+                .cmp(&left.created_at)
+                .then_with(|| left.id.cmp(&right.id))
+        });
+    }
+    groups
+}
+
 fn run_row(run: &ActionRun, k: &Kit) -> El {
     let mut runner_badges = row().w_full().items_center().gap(4.0).flex_wrap();
     for (label, count) in &run.runners {
@@ -37,7 +67,7 @@ fn run_row(run: &ActionRun, k: &Kit) -> El {
         .min_w(0.0)
         .gap(3.0)
         .child(
-            text(format!("{} · {} · {}", run.repo, run.name, run.title))
+            text(format!("{} · {}", run.name, run.title))
                 .font(k.ty.small_medium)
                 .color(k.c.text_base)
                 .truncate(),
@@ -151,10 +181,23 @@ pub fn view(s: &State, k: &Kit) -> El {
             k,
         ));
     } else {
-        children.push(card_children(
-            filtered.iter().map(|run| run_row(run, k)).collect(),
-            k,
-        ));
+        let mut rows = Vec::new();
+        for (repository, grouped) in group_action_runs(&filtered) {
+            rows.push(
+                text(format!(
+                    "{repository} · {} workflow run{}",
+                    grouped.len(),
+                    if grouped.len() == 1 { "" } else { "s" }
+                ))
+                .font(k.ty.caption().tracking(0.7))
+                .color(k.c.text_faint)
+                .w_full()
+                .truncate()
+                .pt(8.0),
+            );
+            rows.extend(grouped.into_iter().map(|run| run_row(run, k)));
+        }
+        children.push(card_children(rows, k));
     }
     children.push(concurrency_table(k));
     scroll_page(children)

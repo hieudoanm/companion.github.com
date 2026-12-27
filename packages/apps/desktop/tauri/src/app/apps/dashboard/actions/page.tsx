@@ -190,6 +190,17 @@ const ActionsPage: FC = () => {
     );
   }, [runs, query]);
 
+  const runGroups = useMemo(() => {
+    const groups = new Map<string, RunEntry[]>();
+    for (const run of filteredRuns ?? []) {
+      const repo = run.repo || '(unknown repository)';
+      groups.set(repo, [...(groups.get(repo) ?? []), run]);
+    }
+    return [...groups.entries()].sort(([left], [right]) =>
+      left.localeCompare(right)
+    );
+  }, [filteredRuns]);
+
   const running =
     filteredRuns?.filter((r) => r.status === 'in_progress').length ?? 0;
   const queued =
@@ -262,53 +273,66 @@ const ActionsPage: FC = () => {
               {running} running · {queued} queued · {macosJobs} macOS job
               {macosJobs === 1 ? '' : 's'} (free tier cap: 5)
             </p>
-            <div className="space-y-1.5">
-              {filteredRuns.map((run) => (
-                <a
-                  key={`${run.repo}-${run.id}`}
-                  href={run.html_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-box border-base-300 bg-base-100 hover:border-primary/50 flex items-center gap-3 border px-3 py-2 transition-colors">
-                  <span className={`badge badge-sm ${statusBadge(run.status)}`}>
-                    {run.status === 'in_progress' && (
-                      <span className="mr-1 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-current" />
-                    )}
-                    {statusLabel(run.status)}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-sm">
-                    <span className="text-base-content/50">{run.repo}</span>{' '}
-                    {run.name}
-                    <span className="text-base-content/60">
-                      {' '}
-                      · {run.display_title}
+            <div className="space-y-4">
+              {runGroups.map(([repo, repoRuns]) => (
+                <div key={repo} className="space-y-1.5">
+                  <div className="text-base-content/50 flex items-center gap-2 px-1 pt-2 text-xs font-medium">
+                    <span className="truncate font-mono">{repo}</span>
+                    <span className="badge badge-ghost badge-xs">
+                      {repoRuns.length} run{repoRuns.length === 1 ? '' : 's'}
                     </span>
-                  </span>
-                  <span className="text-base-content/50 hidden text-xs sm:inline">
-                    {run.head_branch} · {run.event}
-                    {run.run_attempt > 1 && ` · attempt ${run.run_attempt}`}
-                  </span>
-                  <span className="hidden items-center gap-1 md:flex">
-                    {Object.entries(run.runners)
-                      .sort(([a], [b]) => a.localeCompare(b))
-                      .map(([label, count]) => (
+                  </div>
+                  <div className="border-base-300 ml-3 space-y-1.5 border-l-2 pl-3">
+                    {repoRuns.map((run) => (
+                      <a
+                        key={`${run.repo}-${run.id}`}
+                        href={run.html_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-box border-base-300 bg-base-100 hover:border-primary/50 flex items-center gap-3 border px-3 py-2 transition-colors">
                         <span
-                          key={label}
-                          className={`badge badge-xs ${
-                            label.startsWith('macos')
-                              ? 'badge-secondary'
-                              : 'badge-ghost'
-                          }`}
-                          title={`${count} job(s) on ${label}`}>
-                          {label.replace('-latest', '')}
-                          {count > 1 && ` ×${count}`}
+                          className={`badge badge-sm ${statusBadge(run.status)}`}>
+                          {run.status === 'in_progress' && (
+                            <span className="mr-1 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-current" />
+                          )}
+                          {statusLabel(run.status)}
                         </span>
-                      ))}
-                  </span>
-                  <span className="text-base-content/50 text-xs">
-                    {timeAgo(run.created_at)}
-                  </span>
-                </a>
+                        <span className="min-w-0 flex-1 truncate text-sm">
+                          {run.name}
+                          <span className="text-base-content/60">
+                            {' '}
+                            · {run.display_title}
+                          </span>
+                        </span>
+                        <span className="text-base-content/50 hidden text-xs sm:inline">
+                          {run.head_branch} · {run.event}
+                          {run.run_attempt > 1 &&
+                            ` · attempt ${run.run_attempt}`}
+                        </span>
+                        <span className="hidden items-center gap-1 md:flex">
+                          {Object.entries(run.runners)
+                            .sort(([a], [b]) => a.localeCompare(b))
+                            .map(([label, count]) => (
+                              <span
+                                key={label}
+                                className={`badge badge-xs ${
+                                  label.startsWith('macos')
+                                    ? 'badge-secondary'
+                                    : 'badge-ghost'
+                                }`}
+                                title={`${count} job(s) on ${label}`}>
+                                {label.replace('-latest', '')}
+                                {count > 1 && ` ×${count}`}
+                              </span>
+                            ))}
+                        </span>
+                        <span className="text-base-content/50 text-xs">
+                          {timeAgo(run.created_at)}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </>

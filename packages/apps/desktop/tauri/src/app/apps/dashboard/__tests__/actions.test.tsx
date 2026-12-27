@@ -94,6 +94,10 @@ describe('ActionsPage', () => {
     expect(await screen.findByText('Workflow 1')).toBeInTheDocument();
     expect(screen.getByText('Workflow 5')).toBeInTheDocument();
     expect(screen.queryByText('Workflow 99')).not.toBeInTheDocument();
+    expect(screen.getByText('me/one')).toBeInTheDocument();
+    expect(screen.getByText('me/two')).toBeInTheDocument();
+    expect(screen.getByText('3 runs')).toBeInTheDocument();
+    expect(screen.getByText('2 runs')).toBeInTheDocument();
     expect(screen.getByText(/free tier cap/)).toHaveTextContent(
       '1 running · 4 queued · 8 macOS jobs (free tier cap: 5)'
     );

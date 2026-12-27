@@ -206,6 +206,17 @@ const ArtifactsPage: FC = () => {
     );
   }, [artifacts, query]);
 
+  const artifactGroups = useMemo(() => {
+    const groups = new Map<string, ArtifactEntry[]>();
+    for (const artifact of filteredArtifacts ?? []) {
+      const repo = artifact.repo || '(unknown repository)';
+      groups.set(repo, [...(groups.get(repo) ?? []), artifact]);
+    }
+    return [...groups.entries()].sort(([left], [right]) =>
+      left.localeCompare(right)
+    );
+  }, [filteredArtifacts]);
+
   const active =
     filteredArtifacts?.filter((artifact) => !artifact.expired).length ?? 0;
   const expired = (filteredArtifacts?.length ?? 0) - active;
@@ -274,7 +285,6 @@ const ArtifactsPage: FC = () => {
           target="_blank"
           rel="noreferrer"
           className="link link-hover min-w-0 flex-1 truncate text-sm">
-          <span className="text-base-content/50">{artifact.repo}</span>{' '}
           {artifact.name}
         </a>
         <span className="text-base-content/50 hidden text-xs lg:inline">
@@ -382,8 +392,21 @@ const ArtifactsPage: FC = () => {
               {query.trim() &&
                 ` · ${filteredArtifacts.length} of ${artifacts?.length ?? 0} shown`}
             </p>
-            <div className="space-y-1.5">
-              {filteredArtifacts.map(renderArtifact)}
+            <div className="space-y-4">
+              {artifactGroups.map(([repo, repoArtifacts]) => (
+                <div key={repo} className="space-y-1.5">
+                  <div className="text-base-content/50 flex items-center gap-2 px-1 pt-2 text-xs font-medium">
+                    <span className="truncate font-mono">{repo}</span>
+                    <span className="badge badge-ghost badge-xs">
+                      {repoArtifacts.length} artifact
+                      {repoArtifacts.length === 1 ? '' : 's'}
+                    </span>
+                  </div>
+                  <div className="border-base-300 ml-3 space-y-1.5 border-l-2 pl-3">
+                    {repoArtifacts.map(renderArtifact)}
+                  </div>
+                </div>
+              ))}
             </div>
           </>
         )}

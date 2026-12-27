@@ -9,6 +9,40 @@ use crate::models::{Artifact, format_bytes, time_ago_now, time_until_now};
 use crate::state::State;
 use crate::theme;
 
+pub fn group_artifact_indexes<'a>(
+    artifacts: &'a [Artifact],
+    indexes: &[usize],
+) -> Vec<(&'a str, Vec<usize>)> {
+    let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
+    for &index in indexes {
+        let artifact = &artifacts[index];
+        let repository = if artifact.repo.is_empty() {
+            "(unknown repository)"
+        } else {
+            artifact.repo.as_str()
+        };
+        if let Some((_, grouped)) = groups.iter_mut().find(|(name, _)| *name == repository) {
+            grouped.push(index);
+        } else {
+            groups.push((repository, vec![index]));
+        }
+    }
+    groups.sort_by(|(left, _), (right, _)| {
+        left.to_lowercase()
+            .cmp(&right.to_lowercase())
+            .then_with(|| left.cmp(right))
+    });
+    for (_, grouped) in &mut groups {
+        grouped.sort_by(|left, right| {
+            artifacts[*right]
+                .created_at
+                .cmp(&artifacts[*left].created_at)
+                .then_with(|| artifacts[*left].id.cmp(&artifacts[*right].id))
+        });
+    }
+    groups
+}
+
 fn artifact_row(index: usize, artifact: &Artifact, s: &State, k: &Kit) -> El {
     let key = artifact.key();
     let result = s.artifact_results.get(&key);
@@ -93,7 +127,7 @@ fn artifact_row(index: usize, artifact: &Artifact, s: &State, k: &Kit) -> El {
                 .min_w(0.0)
                 .gap(2.0)
                 .child(
-                    text(format!("{} · {}", artifact.repo, artifact.name))
+                    text(artifact.name.clone())
                         .font(k.ty.small_medium)
                         .color(k.c.text_base)
                         .truncate(),
@@ -214,13 +248,27 @@ pub fn view(s: &State, k: &Kit) -> El {
             k,
         ));
     } else {
-        children.push(card_children(
-            visible_indexes
-                .into_iter()
-                .map(|index| artifact_row(index, &artifacts[index], s, k))
-                .collect(),
-            k,
-        ));
+        let mut rows = Vec::new();
+        for (repository, grouped) in group_artifact_indexes(artifacts, &visible_indexes) {
+            rows.push(
+                text(format!(
+                    "{repository} · {} artifact{}",
+                    grouped.len(),
+                    if grouped.len() == 1 { "" } else { "s" }
+                ))
+                .font(k.ty.caption().tracking(0.7))
+                .color(k.c.text_faint)
+                .w_full()
+                .truncate()
+                .pt(8.0),
+            );
+            rows.extend(
+                grouped
+                    .into_iter()
+                    .map(|index| artifact_row(index, &artifacts[index], s, k)),
+            );
+        }
+        children.push(card_children(rows, k));
     }
     children.push(retention_card(k));
     scroll_page(children)
