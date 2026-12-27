@@ -9,6 +9,7 @@ import { kvGet, kvSet } from '@/shared/kv';
 import {
   githubUrlFromAnchor,
   isGitHubUrl,
+  isGitHubWidgetUrl,
 } from '@/features/open-in-new-tab/links';
 import {
   ownerRepositoriesUrl,
@@ -27,6 +28,7 @@ import type {
 } from '@/features/floating-widget/widget';
 
 const log = createLogger('content');
+const showGitHubUi = (): boolean => isGitHubWidgetUrl(location.href);
 
 let enabled = true;
 let widget: FloatingWidgetController | null = null;
@@ -282,7 +284,7 @@ const removeRepoEnhancements = (): void => {
 };
 
 const onPageReady = (): void => {
-  if (!enabled) {
+  if (!enabled || !showGitHubUi()) {
     return;
   }
   enhanceRepoPage();
@@ -319,30 +321,33 @@ const updateWidgetSetting = (
 
 const boot = async (): Promise<void> => {
   enabled = await isEnabled();
-  widget = mountFloatingWidget(
-    { updateSetting: updateWidgetSetting },
-    { enabled }
-  );
+  widget = showGitHubUi()
+    ? mountFloatingWidget({ updateSetting: updateWidgetSetting }, { enabled })
+    : null;
 
   document.addEventListener('click', intercept, true);
   if (enabled) {
     onPageReady();
   }
-  window.addEventListener('pageshow', onPageReady);
-  // GitHub navigates via Turbo — the content script survives, the DOM does not.
-  document.addEventListener('turbo:load', onPageReady);
+  if (showGitHubUi()) {
+    window.addEventListener('pageshow', onPageReady);
+    // GitHub navigates via Turbo — the content script survives, the DOM does not.
+    document.addEventListener('turbo:load', onPageReady);
+  }
   onEnabledChanged((value) => applyEnabledState(value, true));
 
-  let timer: number | undefined;
-  new MutationObserver(() => {
-    if (!enabled || timer !== undefined) {
-      return;
-    }
-    timer = window.setTimeout(() => {
-      timer = undefined;
-      enhanceProfileRepos();
-    }, 400);
-  }).observe(document.body, { childList: true, subtree: true });
+  if (showGitHubUi()) {
+    let timer: number | undefined;
+    new MutationObserver(() => {
+      if (!enabled || !showGitHubUi() || timer !== undefined) {
+        return;
+      }
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        enhanceProfileRepos();
+      }, 400);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 };
 
 void boot();

@@ -27,10 +27,11 @@ The extension is dependency-free TypeScript compiled per-variant by webpack:
 - `src/content/index.ts` — click interceptor plus the repo-page and profile-list
   enhancers
 - `src/features/open-in-new-tab/links.ts` — pure `isGitHubUrl` /
-  `githubUrlFromAnchor` classification, unit-tested
+  `isGitHubWidgetUrl` / `githubUrlFromAnchor` classification, unit-tested
 - `src/features/repo-tools/` — repo URL parsing and CI badge state
 - `src/features/floating-widget/` — in-page enable/disable controls persisted in
-  `storage.sync`; there is no toolbar popup
+  `storage.sync`, visible only on `github.com`, `github.io`, and
+  `githubusercontent.com` hosts; there is no toolbar popup
 
 Two artifacts come out of one build: `dist/v3` (MV3, Chrome/Edge/Firefox ≥ 109)
 and `dist/v2` (MV2, legacy browsers). Packaged as

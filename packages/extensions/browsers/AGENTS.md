@@ -15,7 +15,7 @@ mutations). Ships as **two variants**: MV3 (`dist/v3`, Chrome/Edge/Firefox ≥ 1
 | ------------------------------- | ------------------------------------------------------------------ |
 | `src/content/index.ts`          | Widget bootstrap, click interceptor, repo/profile enhancers        |
 | `src/features/floating-widget/` | Shadow DOM in-page controls; there is no toolbar popup             |
-| `src/features/open-in-new-tab/` | `links.ts` — `isGitHubUrl` / `githubUrlFromAnchor`, pure           |
+| `src/features/open-in-new-tab/` | `links.ts` — link/widget host classification, pure                 |
 | `src/features/repo-tools/`      | `repo.ts` URL parsing + `ci.ts` badge state, pure                  |
 | `src/settings/storage.ts`       | `isEnabled`/`setEnabled`/`onEnabledChanged` over extension storage |
 | `src/shared/`                   | cross-browser storage helpers, `kv.ts` cache, `logger.ts`          |
@@ -49,7 +49,10 @@ make package     # build + zip + xpi + crx → download/
   Extension APIs; keep it that way (no analytics, no telemetry).
 - There is no toolbar popup. Controls belong in
   `src/features/floating-widget/widget.ts`, which mirrors the companion
-  browser-extension floating-widget pattern and uses Shadow DOM.
+  browser-extension floating-widget pattern and uses Shadow DOM. The widget and
+  visual GitHub UI mount only on `github.com`, `github.io`, and
+  `githubusercontent.com` hosts (including subdomains); the content script stays
+  on `<all_urls>` so external-site link interception still works.
 - Interception rules live in `src/content/index.ts`; URL classification lives
   in `src/features/open-in-new-tab/links.ts` — keep the lib pure so it stays
   unit-testable under vitest/jsdom.

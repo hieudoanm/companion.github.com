@@ -12,7 +12,8 @@ repository links plus live CI status badges.
   GitHub-owned hosts
 - Ctrl/Cmd/Shift/Alt-click keeps native browser behaviour
 - Links already targeting `_blank` are untouched
-- Floating in-page widget near the top-right of every page:
+- Floating in-page widget near the top-right of `github.com`, `github.io`, and
+  `githubusercontent.com` tabs (including subdomains):
   - expands on hover, focus, or its launcher button
   - **Back to Top** and **Refresh** quick actions
   - enable/disable toggle persisted in `storage.sync`
@@ -54,8 +55,8 @@ Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
 - `src/content/index.ts` — bootstraps the floating widget, click interceptor,
   repo-page enhancer, and profile repositories-list badge injector
 - `src/features/floating-widget/widget.ts` — Shadow DOM floating controls
-- `src/features/open-in-new-tab/links.ts` — GitHub host detection (pure,
-  unit-tested)
+- `src/features/open-in-new-tab/links.ts` — GitHub link and widget-host
+  detection (pure, unit-tested)
 - `src/features/repo-tools/repo.ts` — path parsing (`/{owner}/{repo}`,
   profile/org repos tab) + URL builders (pure)
 - `src/features/repo-tools/ci.ts` — workflow-run → badge-state mapping (pure)

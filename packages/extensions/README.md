@@ -15,7 +15,9 @@ details.
   navigations and DOM mutations).
 - **Floating widget** — in-page Shadow DOM controls with quick actions, an
   enable/disable toggle persisted in `storage.sync`, status text, and usage
-  notes. There is no toolbar popup.
+  notes. It appears only on `github.com`, `github.io`, and
+  `githubusercontent.com` tabs (including subdomains); there is no toolbar
+  popup.
 
 ## Layout
 

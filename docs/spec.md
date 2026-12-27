@@ -18,6 +18,9 @@ current tab away, losing scroll position and context.
   a new tab.
 - The feature can be disabled from the in-page floating widget; the flag
   persists in `storage.sync` under `enabled` (default: on).
+- The floating widget and other visual GitHub UI mount only on `github.com`,
+  `github.io`, and `githubusercontent.com` hosts (including subdomains).
+  External sites still get click interception without any visible widget.
 
 ## Non-goals
 

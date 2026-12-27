@@ -26,7 +26,8 @@
 - Ctrl/Cmd/Shift/Alt-click keeps the browser's native behaviour.
 - Links already targeting `_blank` are left alone.
 - Enable/disable toggle in the in-page floating widget (persisted via
-  `storage.sync`).
+  `storage.sync`). The widget appears only on `github.com`, `github.io`, and
+  `githubusercontent.com` tabs, including subdomains.
 
 **Repository tools**
 

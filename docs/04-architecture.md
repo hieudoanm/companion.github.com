@@ -3,11 +3,11 @@
 - **`src/content/index.ts`** — capture-phase click interceptor on `<all_urls>`;
   routes GitHub-link clicks to new tabs and bootstraps GitHub repo enhancers.
 - **`src/features/open-in-new-tab/links.ts`** — pure URL classification
-  (`isGitHubUrl`, `githubUrlFromAnchor`); unit-tested.
+  (`isGitHubUrl`, `isGitHubWidgetUrl`, `githubUrlFromAnchor`); unit-tested.
 - **`src/settings/storage.ts`** — `isEnabled`/`setEnabled`/`onEnabledChanged`
   over `storage.sync['enabled']`.
-- **`src/features/floating-widget/widget.ts`** — in-page Shadow DOM controls:
-  toggle, quick actions, status, and explainer copy.
+- **`src/features/floating-widget/widget.ts`** — in-page Shadow DOM controls on
+  GitHub-hosted surfaces: toggle, quick actions, status, and explainer copy.
 - **`src/shared/logger.ts`** — debug logging, stripped to warn/error in
   production.
 - **`public/manifest/v2|v3/`** — per-variant manifests.

@@ -8,8 +8,9 @@
   `target="_blank"` anchors — the browser already handles those.
 - **FR-3** `enabled` toggle in `storage.sync` (default on; `isEnabled()` treats
   anything but explicit `false` as enabled).
-- **FR-4** Floating-widget UI: toggle, quick actions, status line, and explainer
-  copy.
+- **FR-4** Floating-widget UI on `github.com`, `github.io`, and
+  `githubusercontent.com` hosts (including subdomains): toggle, quick actions,
+  status line, and explainer copy. No visible widget on unrelated sites.
 - **FR-5** Dual builds: MV3 (`dist/v3`, Chrome/Edge/Firefox ≥109) and MV2
   (`dist/v2`, Firefox legacy / older Chrome).
 - **FR-6** Content script matches `<all_urls>`; permissions: `storage` (v3) /

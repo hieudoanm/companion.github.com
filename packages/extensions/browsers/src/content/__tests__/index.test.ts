@@ -164,7 +164,7 @@ describe('content entrypoint', () => {
   it('mounts the floating widget even when disabled and skips enhancements', async () => {
     const harness = await setupContent({
       enabled: false,
-      path: '/hieudoanm/companion.github.com',
+      href: 'https://github.com/hieudoanm/companion.github.com',
     });
     renderRepoPage();
     document.body.insertAdjacentHTML(
@@ -184,8 +184,8 @@ describe('content entrypoint', () => {
     expect(document.body.textContent).not.toContain('Repositories');
   });
 
-  it('opens plain GitHub-link clicks in a new tab on external sites', async () => {
-    await setupContent();
+  it('opens plain GitHub-link clicks in a new tab on external sites without mounting the widget', async () => {
+    const harness = await setupContent({ href: 'https://example.com/article' });
     document.body.innerHTML =
       '<a href="https://github.com/hieudoanm/companion.github.com"><span>repo</span></a>';
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
@@ -201,6 +201,41 @@ describe('content entrypoint', () => {
       '_blank',
       'noopener,noreferrer'
     );
+    expect(harness.mountFloatingWidget).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    'https://github.com/hieudoanm/companion.github.com',
+    'https://gist.github.com/hieudoanm/abc123',
+    'https://hieudoanm.github.io/companion.github.com/',
+    'https://raw.githubusercontent.com/hieudoanm/companion.github.com/master/README.md',
+  ])('mounts the floating widget on %s', async (href) => {
+    const harness = await setupContent({ href });
+
+    expect(harness.mountFloatingWidget).toHaveBeenCalledWith(
+      { updateSetting: expect.any(Function) },
+      { enabled: true }
+    );
+  });
+
+  it('does not mount the widget or apply enhancements on unrelated sites', async () => {
+    const harness = await setupContent({
+      href: 'https://example.com/hieudoanm/companion.github.com?tab=repositories',
+    });
+    renderRepoPage();
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<a href="/hieudoanm/companion.github.com">companion.github.com</a>'
+    );
+
+    window.dispatchEvent(new Event('pageshow'));
+    document.dispatchEvent(new Event('turbo:load'));
+    await flush();
+
+    expect(harness.mountFloatingWidget).not.toHaveBeenCalled();
+    expect(document.querySelector('[data-ghc-repo-tools]')).toBeNull();
+    expect(document.querySelector('[data-ghc-ci-wrap]')).toBeNull();
+    expect(harness.fetchMock).not.toHaveBeenCalled();
   });
 
   it('keeps GitHub-internal navigation in the same tab', async () => {
@@ -224,7 +259,7 @@ describe('content entrypoint', () => {
   });
 
   it('leaves modifier, non-GitHub, target-blank, and non-element clicks alone', async () => {
-    await setupContent();
+    await setupContent({ href: 'https://example.com/article' });
     document.body.innerHTML = `
       <a id="plain" href="https://github.com/hieudoanm/companion.github.com">repo</a>
       <a id="blank" target="_blank" href="https://github.com/hieudoanm/companion.github.com">blank</a>
@@ -258,7 +293,7 @@ describe('content entrypoint', () => {
 
   it('injects repository tools and updates the CI pill from workflow runs', async () => {
     const harness = await setupContent({
-      path: '/hieudoanm/companion.github.com',
+      href: 'https://github.com/hieudoanm/companion.github.com',
     });
     renderRepoPage();
     harness.fetchMock.mockResolvedValue(
@@ -288,7 +323,7 @@ describe('content entrypoint', () => {
 
   it('uses a fresh cached CI state without fetching', async () => {
     const harness = await setupContent({
-      path: '/hieudoanm/companion.github.com',
+      href: 'https://github.com/hieudoanm/companion.github.com',
       cached: { ts: Date.now(), state: 'passing', failed: false },
     });
     renderRepoPage();
@@ -302,7 +337,7 @@ describe('content entrypoint', () => {
 
   it('injects CI pills into profile repository lists', async () => {
     const harness = await setupContent({
-      path: '/hieudoanm?tab=repositories',
+      href: 'https://github.com/hieudoanm?tab=repositories',
     });
     renderProfilePage();
     harness.fetchMock.mockResolvedValue(
@@ -327,7 +362,7 @@ describe('content entrypoint', () => {
 
   it('widget toggle persists and applies disabled and enabled states', async () => {
     const harness = await setupContent({
-      path: '/hieudoanm/companion.github.com',
+      href: 'https://github.com/hieudoanm/companion.github.com',
       cached: { ts: Date.now(), state: 'passing' },
     });
     renderRepoPage();
@@ -360,7 +395,10 @@ describe('content entrypoint', () => {
   });
 
   it('syncs enabled state changes from extension storage', async () => {
-    const harness = await setupContent({ enabled: true });
+    const harness = await setupContent({
+      enabled: true,
+      href: 'https://github.com/hieudoanm/companion.github.com',
+    });
 
     harness.enabledListener?.(false);
     expect(harness.controller.updateSettings).toHaveBeenCalledWith({

@@ -19,7 +19,8 @@
   github.com itself links navigate normally. Modifier clicks
   (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target `_blank`
   are untouched. A floating in-page widget provides quick actions and the
-  persisted enable/disable toggle — there is no toolbar popup. Ships as MV3
+  persisted enable/disable toggle on `github.com`, `github.io`, and
+  `githubusercontent.com` tabs — there is no toolbar popup. Ships as MV3
   (Chrome/Edge/Firefox ≥ 109) and MV2 (Firefox legacy).
 - **Desktop apps** (`packages/apps/desktop/tauri`, `packages/apps/desktop/rune`)
   — local-first repository dashboard, pull/issue/action views, GitHub Wrapped,
