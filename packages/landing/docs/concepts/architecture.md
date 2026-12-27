@@ -11,14 +11,14 @@ workspace alongside it. Everything is local-first: the extension and apps call
 
 ## Repository layout
 
-| Path                           | Contents                                                             |
-| ------------------------------ | -------------------------------------------------------------------- |
-| `packages/extensions/browsers` | `@github.com/browser` — GitHub Companion, dual MV2/MV3 webpack build |
-| `packages/landing`             | `@github.com/landing` — Next.js 16 static export → GitHub Pages      |
-| `crates/github-core`           | GitHub API client (REST + GraphQL), models, doc templates            |
-| `crates/github-cli`            | `github` binary: dashboard TUI, repos, pulls, merge, docs, languages |
-| `scripts/`                     | `install.sh` / `install-local.sh` release and local installers       |
-| `assets/`                      | Branding SVG sources                                                 |
+| Path                           | Contents                                                                   |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| `packages/extensions/browsers` | `@github-companion/browser` — GitHub Companion, dual MV2/MV3 webpack build |
+| `packages/landing`             | `@github-companion/landing` — Next.js 16 static export → GitHub Pages      |
+| `crates/github-core`           | GitHub API client (REST + GraphQL), models, doc templates                  |
+| `crates/github-cli`            | `github` binary: dashboard TUI, repos, pulls, merge, docs, languages       |
+| `scripts/`                     | `install.sh` / `install-local.sh` release and local installers             |
+| `assets/`                      | Branding SVG sources                                                       |
 
 ## Extension pipeline
 
@@ -29,7 +29,8 @@ The extension is dependency-free TypeScript compiled per-variant by webpack:
 - `src/features/open-in-new-tab/links.ts` — pure `isGitHubUrl` /
   `githubUrlFromAnchor` classification, unit-tested
 - `src/features/repo-tools/` — repo URL parsing and CI badge state
-- `src/popup/` — enable/disable toggle persisted in `storage.sync`
+- `src/features/floating-widget/` — in-page enable/disable controls persisted in
+  `storage.sync`; there is no toolbar popup
 
 Two artifacts come out of one build: `dist/v3` (MV3, Chrome/Edge/Firefox ≥ 109)
 and `dist/v2` (MV2, legacy browsers). Packaged as

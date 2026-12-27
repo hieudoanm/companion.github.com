@@ -32,8 +32,10 @@ build: zip xpi crx
 zip:
 	mkdir -p $(ARTIFACTS_DIR_V2)
 	mkdir -p $(ARTIFACTS_DIR_V3)
-	cd $(SOURCE_DIR_V2) && zip -r $(ZIP_FILE_V2) .
-	cd $(SOURCE_DIR_V3) && zip -r $(ZIP_FILE_V3) .
+	@tmp="$(ZIP_FILE_V2).tmp"; rm -f "$$tmp"; \
+	cd $(SOURCE_DIR_V2) && zip -r "$$tmp" . >/dev/null && mv "$$tmp" "$(ZIP_FILE_V2)"
+	@tmp="$(ZIP_FILE_V3).tmp"; rm -f "$$tmp"; \
+	cd $(SOURCE_DIR_V3) && zip -r "$$tmp" . >/dev/null && mv "$$tmp" "$(ZIP_FILE_V3)"
 
 xpi:
 	mkdir -p $(ARTIFACTS_DIR_V2)

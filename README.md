@@ -16,14 +16,15 @@
 
 - **New tab links** (`packages/extensions/browsers`) — click any github.com link
   on another site and it opens in a new tab instead of navigating away; on
-  github.com itself links navigate normally. Modifier
-  clicks (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target
-  `_blank` are untouched. Ships as MV3 (Chrome/Edge/Firefox ≥ 109) and MV2
-  (Firefox legacy).
-- **Desktop apps** (`packages/apps/desktop/tauri`,
-  `packages/apps/desktop/rune`) — local-first repository dashboard,
-  pull/issue/action views, GitHub Wrapped, and a following directory, available
-  as a Next.js/Tauri shell and as a native Rust/Rune app.
+  github.com itself links navigate normally. Modifier clicks
+  (Ctrl/Cmd/Shift/Alt) keep native behaviour; links that already target `_blank`
+  are untouched. A floating in-page widget provides quick actions and the
+  persisted enable/disable toggle — there is no toolbar popup. Ships as MV3
+  (Chrome/Edge/Firefox ≥ 109) and MV2 (Firefox legacy).
+- **Desktop apps** (`packages/apps/desktop/tauri`, `packages/apps/desktop/rune`)
+  — local-first repository dashboard, pull/issue/action views, GitHub Wrapped,
+  and a following directory, available as a Next.js/Tauri shell and as a native
+  Rust/Rune app.
 
 ## Screenshots
 
@@ -33,7 +34,8 @@
 | **Pull requests**                                                                                                  | **Issues**                                                                                                           |
 | ![Pull request list with squash-and-merge actions](packages/apps/desktop/tauri/screenshots/02-dashboard-pulls.png) | ![Issue list with complete and not-planned actions](packages/apps/desktop/tauri/screenshots/03-dashboard-issues.png) |
 
-More desktop screens: [Actions](packages/apps/desktop/tauri/screenshots/04-dashboard-actions.png),
+More desktop screens:
+[Actions](packages/apps/desktop/tauri/screenshots/04-dashboard-actions.png),
 [GitHub Wrapped](packages/apps/desktop/tauri/screenshots/05-wrapped.png),
 [Wrapped story](packages/apps/desktop/tauri/screenshots/06-wrapped-story.png),
 and [Following](packages/apps/desktop/tauri/screenshots/07-following.png).
@@ -85,11 +87,11 @@ Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 
 Desktop apps live in `packages/apps/desktop/tauri` (repository dashboard,
 pulls/issues/actions, GitHub Wrapped, following directory) and
-`packages/apps/desktop/rune` (the same surfaces as a native Rust/Rune app).
-Run the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or
-in its desktop shell with `pnpm --filter @github-companion/desktop-tauri
-tauri:dev`; run the native app with `cd packages/apps/desktop/rune && cargo
-run`. The installed apps coexist as `GitHub Companion.app` (Rune) and
+`packages/apps/desktop/rune` (the same surfaces as a native Rust/Rune app). Run
+the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or in its
+desktop shell with `pnpm --filter @github-companion/desktop-tauri tauri:dev`;
+run the native app with `cd packages/apps/desktop/rune && cargo run`. The
+installed apps coexist as `GitHub Companion.app` (Rune) and
 `GitHub Companion (Tauri).app`.
 
 ## Validation

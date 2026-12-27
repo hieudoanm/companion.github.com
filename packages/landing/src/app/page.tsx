@@ -190,8 +190,8 @@ const HomePage: NextPage = () => (
             Open source, hackable
           </h3>
           <p className="text-base-content/60 mx-auto mb-4 max-w-md text-sm">
-            TypeScript end to end — content script, popup, and a pure URL
-            classifier with unit tests. Issues and pull requests welcome.
+            TypeScript end to end — content script, floating widget, and a pure
+            URL classifier with unit tests. Issues and pull requests welcome.
           </p>
           <a
             href={EXTENSION}

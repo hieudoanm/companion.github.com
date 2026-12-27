@@ -1,34 +1,20 @@
-type StorageArea = {
-  get: (key: string, cb: (items: Record<string, unknown>) => void) => void;
-  set: (items: Record<string, unknown>, cb?: () => void) => void;
+import { extensionApi, storageGet, storageSet } from '@/shared/extension-api';
+
+const area = () => extensionApi().storage?.local;
+
+export const kvGet = async (key: string): Promise<unknown> => {
+  const store = area();
+  if (!store) {
+    return undefined;
+  }
+  const items = await storageGet(store, key);
+  return items[key];
 };
 
-type ExtensionApi = { storage?: { local?: StorageArea } };
-
-const api = (): ExtensionApi => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const g = globalThis as any;
-  return (g.browser ?? g.chrome ?? {}) as ExtensionApi;
+export const kvSet = async (key: string, value: unknown): Promise<void> => {
+  const store = area();
+  if (!store) {
+    return;
+  }
+  await storageSet(store, { [key]: value });
 };
-
-const area = (): StorageArea | undefined => api().storage?.local;
-
-export const kvGet = (key: string): Promise<unknown> =>
-  new Promise((resolve) => {
-    const store = area();
-    if (!store) {
-      resolve(undefined);
-      return;
-    }
-    store.get(key, (items) => resolve(items[key]));
-  });
-
-export const kvSet = (key: string, value: unknown): Promise<void> =>
-  new Promise((resolve) => {
-    const store = area();
-    if (!store) {
-      resolve();
-      return;
-    }
-    store.set({ [key]: value }, () => resolve());
-  });

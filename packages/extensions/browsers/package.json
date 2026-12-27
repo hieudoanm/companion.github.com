@@ -2,7 +2,7 @@
   "name": "@github-companion/browser",
   "version": "0.0.1",
   "private": true,
-  "description": "GitHub Companion browser extension - always open github.com links in a new tab.",
+  "description": "GitHub Companion browser extension — open GitHub links in a new tab and add repository CI tools.",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github-companion/hieudoanm/companion.github.com.git"
@@ -23,12 +23,10 @@
   },
   "scripts": {
     "clean": "rimraf dist && rimraf download",
-    "prebuild": "pnpm run lint && pnpm run format",
-    "build": "webpack --config webpack.config.ts",
-    "postbuild": "make build",
+    "build": "pnpm run lint && pnpm run format && webpack --config webpack.config.ts && make build",
     "package": "pnpm build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "lint:check": "eslint \"{src,apps,libs,test}/**/*.ts\"",
     "format": "prettier --cache --write .",
@@ -41,6 +39,7 @@
     "@types/chrome": "0.3.10",
     "@types/firefox-webext-browser": "143.0.1",
     "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "copy-webpack-plugin": "14.0.0",
     "css-loader": "7.1.5",
     "eslint": "10.17.0",

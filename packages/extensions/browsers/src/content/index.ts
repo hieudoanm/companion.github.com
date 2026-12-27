@@ -3,30 +3,41 @@ import {
   pickRun,
   stateFromRun,
   workflowRunsUrl,
-} from '../features/repo-tools/ci';
-import type { CiState, WorkflowRun } from '../features/repo-tools/ci';
-import { kvGet, kvSet } from '../shared/kv';
+} from '@/features/repo-tools/ci';
+import type { CiState, WorkflowRun } from '@/features/repo-tools/ci';
+import { kvGet, kvSet } from '@/shared/kv';
 import {
   githubUrlFromAnchor,
   isGitHubUrl,
-} from '../features/open-in-new-tab/links';
+} from '@/features/open-in-new-tab/links';
 import {
   ownerRepositoriesUrl,
   profileOwnerFromPath,
   repoActionsUrl,
   repoFromPath,
   repoNameFromListPath,
-} from '../features/repo-tools/repo';
-import type { RepoRef } from '../features/repo-tools/repo';
-import { isEnabled } from '../settings/storage';
-import { createLogger } from '../shared/logger';
+} from '@/features/repo-tools/repo';
+import type { RepoRef } from '@/features/repo-tools/repo';
+import { isEnabled, onEnabledChanged, setEnabled } from '@/settings/storage';
+import { createLogger } from '@/shared/logger';
+import { mountFloatingWidget } from '@/features/floating-widget/widget';
+import type {
+  FloatingWidgetController,
+  FloatingWidgetSettings,
+} from '@/features/floating-widget/widget';
 
 const log = createLogger('content');
+
+let enabled = true;
+let widget: FloatingWidgetController | null = null;
 
 const hasModifier = (event: MouseEvent): boolean =>
   event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 
 const intercept = (event: MouseEvent): void => {
+  if (!enabled) {
+    return;
+  }
   if (event.button !== 0 || event.defaultPrevented || hasModifier(event)) {
     return;
   }
@@ -57,6 +68,7 @@ const intercept = (event: MouseEvent): void => {
 
 const VISIBILITY = new Set(['Public', 'Private']);
 const WRAP_ATTR = 'data-ghc-repo-tools';
+const PROFILE_WRAP_ATTR = 'data-ghc-ci-wrap';
 // Successful lookups are cached for 30 min; failures (e.g. rate limiting)
 // for 5 min so repeated page views don't keep hitting the API.
 const CI_TTL_MS = 30 * 60 * 1000;
@@ -93,7 +105,7 @@ const setPill = (pill: HTMLElement, state: CiState): void => {
   pill.style.background = meta.color;
 };
 
-const fetchCiState = async (
+export const fetchCiState = async (
   ref: RepoRef,
   branch?: string | null
 ): Promise<CiState> => {
@@ -233,6 +245,7 @@ const enhanceProfileRepos = (): void => {
     anchor.dataset.ghcCi = '1';
 
     const wrap = document.createElement('span');
+    wrap.setAttribute(PROFILE_WRAP_ATTR, '');
     wrap.style.cssText =
       'display:inline-flex;align-items:center;gap:6px;margin-left:8px;' +
       'vertical-align:middle;white-space:nowrap;';
@@ -257,23 +270,72 @@ const enhanceProfileRepos = (): void => {
   }
 };
 
+const removeRepoEnhancements = (): void => {
+  for (const el of document.querySelectorAll(
+    `[${WRAP_ATTR}], [${PROFILE_WRAP_ATTR}]`
+  )) {
+    el.remove();
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('[data-ghc-ci]')) {
+    delete el.dataset.ghcCi;
+  }
+};
+
 const onPageReady = (): void => {
+  if (!enabled) {
+    return;
+  }
   enhanceRepoPage();
   enhanceProfileRepos();
 };
 
-const boot = async (): Promise<void> => {
-  if (!(await isEnabled())) {
+const applyEnabledState = (value: boolean, announce = false): void => {
+  enabled = value;
+  widget?.updateSettings({ enabled });
+  if (enabled) {
+    onPageReady();
+  } else {
+    removeRepoEnhancements();
+  }
+  if (announce) {
+    widget?.setStatus(
+      enabled
+        ? 'GitHub links open in new tabs; repo badges on.'
+        : 'Disabled — links behave normally.'
+    );
+  }
+};
+
+const updateWidgetSetting = (
+  key: keyof FloatingWidgetSettings,
+  value: boolean
+): void => {
+  if (key !== 'enabled') {
     return;
   }
+  applyEnabledState(value, true);
+  void setEnabled(value);
+};
+
+const boot = async (): Promise<void> => {
+  enabled = await isEnabled();
+  widget = mountFloatingWidget(
+    { updateSetting: updateWidgetSetting },
+    { enabled }
+  );
+
   document.addEventListener('click', intercept, true);
-  onPageReady();
+  if (enabled) {
+    onPageReady();
+  }
   window.addEventListener('pageshow', onPageReady);
   // GitHub navigates via Turbo — the content script survives, the DOM does not.
   document.addEventListener('turbo:load', onPageReady);
+  onEnabledChanged((value) => applyEnabledState(value, true));
+
   let timer: number | undefined;
   new MutationObserver(() => {
-    if (timer !== undefined) {
+    if (!enabled || timer !== undefined) {
       return;
     }
     timer = window.setTimeout(() => {

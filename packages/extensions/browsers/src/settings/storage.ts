@@ -1,38 +1,65 @@
-type StorageArea = {
-  get: (
-    keys: string | string[],
-    cb: (items: Record<string, unknown>) => void
+import { extensionApi, storageGet, storageSet } from '@/shared/extension-api';
+import type { StorageArea } from '@/shared/extension-api';
+
+type StorageChange = { newValue?: unknown };
+type StorageChangedEvent = {
+  addListener: (
+    cb: (changes: Record<string, StorageChange>, areaName: string) => void
   ) => void;
-  set: (items: Record<string, unknown>, cb?: () => void) => void;
+  removeListener?: (
+    cb: (changes: Record<string, StorageChange>, areaName: string) => void
+  ) => void;
 };
 
-type ExtensionApi = { storage?: { sync?: StorageArea; local?: StorageArea } };
-
-const api = (): ExtensionApi => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const g = globalThis as any;
-  return (g.browser ?? g.chrome ?? {}) as ExtensionApi;
+type SettingsApi = {
+  storage?: {
+    sync?: StorageArea;
+    local?: StorageArea;
+    onChanged?: StorageChangedEvent;
+  };
 };
 
-const area = (): StorageArea | undefined =>
-  api().storage?.sync ?? api().storage?.local;
+const api = (): SettingsApi => extensionApi() as SettingsApi;
 
-export const isEnabled = (): Promise<boolean> =>
-  new Promise((resolve) => {
-    const store = area();
-    if (!store) {
-      resolve(true);
+const syncFirst = (): 'sync' | 'local' =>
+  api().storage?.sync ? 'sync' : 'local';
+
+const area = (): StorageArea | undefined => api().storage?.[syncFirst()];
+
+export const isEnabled = async (): Promise<boolean> => {
+  const store = area();
+  if (!store) {
+    return true;
+  }
+  const items = await storageGet(store, ['enabled']);
+  return items.enabled !== false;
+};
+
+export const setEnabled = async (value: boolean): Promise<void> => {
+  const store = area();
+  if (!store) {
+    return;
+  }
+  await storageSet(store, { enabled: value });
+};
+
+export const onEnabledChanged = (
+  callback: (enabled: boolean) => void
+): (() => void) => {
+  const events = api().storage?.onChanged;
+  if (!events) {
+    return () => undefined;
+  }
+  const watchedArea = syncFirst();
+  const listener = (
+    changes: Record<string, StorageChange>,
+    areaName: string
+  ): void => {
+    if (areaName !== watchedArea || !('enabled' in changes)) {
       return;
     }
-    store.get(['enabled'], (items) => resolve(items.enabled !== false));
-  });
-
-export const setEnabled = (value: boolean): Promise<void> =>
-  new Promise((resolve) => {
-    const store = area();
-    if (!store) {
-      resolve();
-      return;
-    }
-    store.set({ enabled: value }, () => resolve());
-  });
+    callback(changes.enabled?.newValue !== false);
+  };
+  events.addListener(listener);
+  return () => events.removeListener?.(listener);
+};

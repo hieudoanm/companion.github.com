@@ -14,10 +14,10 @@ current tab away, losing scroll position and context.
 - If the anchor's URL is `http(s)` on `github.com` or a subdomain
   (`gist.github.com`, `*.githubusercontent.com`, …), the default navigation is
   cancelled and `window.open(url, '_blank', 'noopener,noreferrer')` runs.
-- Anchors with `target="_blank"` are skipped — the browser already opens them
-  in a new tab.
-- The feature can be disabled from the popup; the flag persists in
-  `storage.sync` under `enabled` (default: on).
+- Anchors with `target="_blank"` are skipped — the browser already opens them in
+  a new tab.
+- The feature can be disabled from the in-page floating widget; the flag
+  persists in `storage.sync` under `enabled` (default: on).
 
 ## Non-goals
 
@@ -29,4 +29,5 @@ current tab away, losing scroll position and context.
 
 - MV3 (`dist/v3`): Chrome, Edge, Chromium, Firefox ≥ 109.
 - MV2 (`dist/v2`): Firefox legacy / older Chrome.
-- Popup (`popup.html` + `popup.js`): enable toggle and explainer copy.
+- Floating widget (`src/features/floating-widget/widget.ts`): enable toggle,
+  quick actions, status, and explainer copy. There is no toolbar popup.

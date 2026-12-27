@@ -33,12 +33,12 @@ type(scope): subject
 ```
 
 Examples: `feat(extension): open github links in new tab`,
-`fix(popup): persist enabled state`, `docs: update install instructions`.
+`fix(widget): persist enabled state`, `docs: update install instructions`.
 
 ## Ground rules
 
 - Keep changes focused; no unrelated formatting churn.
 - The extension must stay dependency-free at runtime — no remote code, no
   analytics, no telemetry.
-- Content scripts run on `<all_urls>`; keep them fast and silent in
-  production builds.
+- Content scripts run on `<all_urls>`; keep them fast and silent in production
+  builds.

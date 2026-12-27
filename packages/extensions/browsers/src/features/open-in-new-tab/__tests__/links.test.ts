@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { githubUrlFromAnchor, isGitHubUrl } from './links';
+import {
+  githubUrlFromAnchor,
+  isGitHubUrl,
+} from '@/features/open-in-new-tab/links';
 
 describe('isGitHubUrl', () => {
   it('accepts github.com and subdomains', () => {

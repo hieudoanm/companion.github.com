@@ -7,7 +7,7 @@ import {
   repoCommitsUrl,
   repoFromPath,
   repoNameFromListPath,
-} from './repo';
+} from '@/features/repo-tools/repo';
 
 describe('repoFromPath', () => {
   it('parses owner/repo paths including subpages', () => {

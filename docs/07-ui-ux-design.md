@@ -1,8 +1,9 @@
 # 07 — UI/UX Design
 
-- **Popup** — minimal toolbar popup: enabled toggle + status line
-  (`popup.html`/`popup.css`).
-- **Interception** — invisible: capture-phase click handling, no UI on
-  github.com pages.
-- **Branding** — canonical mark in `assets/branding/svg`; synced PNGs
-  for extension icons.
+- **Floating widget** — minimal in-page Shadow DOM control: launcher, enabled
+  toggle, quick actions, status line, and explainer copy. There is no toolbar
+  popup.
+- **Interception** — capture-phase click handling with no page rewriting beyond
+  the floating widget and repository badges.
+- **Branding** — canonical mark in `assets/branding/svg`; synced PNGs for
+  extension icons.

@@ -1,4 +1,4 @@
-import type { RepoRef } from './repo';
+import type { RepoRef } from '@/features/repo-tools/repo';
 
 export type CiState =
   'passing' | 'failing' | 'running' | 'neutral' | 'none' | 'unknown';

@@ -52,8 +52,8 @@ cd packages/apps/desktop/rune && cargo test      # native Rune app
 
 ## Conventions
 
-- Runtime code stays dependency-free — content scripts and popup use only Web
-  Extension APIs; no remote code, analytics, or telemetry.
+- Runtime code stays dependency-free — content scripts use only Web Extension
+  APIs; no remote code, analytics, or telemetry.
 - pnpm workspace + Turborepo; commit messages are Conventional Commits
   (commitlint enforced).
 - Release assets are named `github-companion-v{2,3}.{zip,xpi,crx}`,

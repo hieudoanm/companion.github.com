@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { badgeMeta, pickRun, stateFromRun, workflowRunsUrl } from './ci';
-import type { WorkflowRun } from './ci';
+import {
+  badgeMeta,
+  pickRun,
+  stateFromRun,
+  workflowRunsUrl,
+} from '@/features/repo-tools/ci';
+import type { WorkflowRun } from '@/features/repo-tools/ci';
 
 describe('stateFromRun', () => {
   it('maps completed runs by conclusion', () => {

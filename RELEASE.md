@@ -25,7 +25,8 @@
 - On GitHub pages, internal navigation stays in the same tab.
 - Ctrl/Cmd/Shift/Alt-click keeps the browser's native behaviour.
 - Links already targeting `_blank` are left alone.
-- Enable/disable toggle in the extension popup (persisted via `storage.sync`).
+- Enable/disable toggle in the in-page floating widget (persisted via
+  `storage.sync`).
 
 **Repository tools**
 
