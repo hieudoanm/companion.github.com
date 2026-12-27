@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use rune::{AppHandle, TextEdit, Tx};
 
-use crate::models::{ActionRun, Artifact, Issue, PullRequest, Repository, WrappedStats};
+use crate::models::{ActionRun, Artifact, Issue, PullRequest, Release, Repository, WrappedStats};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Screen {
@@ -61,13 +61,14 @@ pub enum View {
     Issues,
     Actions,
     Artifacts,
+    Releases,
     Cron,
     Wrapped,
     Following,
 }
 
 impl View {
-    /// `GITHUB_COMPANION_VIEW=overview|repositories|pulls|issues|actions|artifacts|wrapped|following`
+    /// `GITHUB_COMPANION_VIEW=overview|repositories|pulls|issues|actions|artifacts|releases|wrapped|following`
     /// deep-links into a tab (used by e2e captures).
     pub fn from_env() -> Option<Self> {
         match std::env::var("GITHUB_COMPANION_VIEW").as_deref() {
@@ -76,6 +77,7 @@ impl View {
             Ok("issues") => Some(Self::Issues),
             Ok("actions") => Some(Self::Actions),
             Ok("artifacts") => Some(Self::Artifacts),
+            Ok("releases") => Some(Self::Releases),
             Ok("cron") => Some(Self::Cron),
             Ok("wrapped") => Some(Self::Wrapped),
             Ok("following") => Some(Self::Following),
@@ -91,6 +93,7 @@ impl View {
             Self::Issues => "Issues",
             Self::Actions => "Actions",
             Self::Artifacts => "Artifacts",
+            Self::Releases => "Releases",
             Self::Cron => "Cron schedules",
             Self::Wrapped => "GitHub Wrapped",
             Self::Following => "My Following",
@@ -139,6 +142,10 @@ pub struct State {
     pub artifacts_loading: bool,
     pub artifacts_error: String,
     pub artifacts_request: u64,
+    pub releases: Option<Vec<Release>>,
+    pub releases_loading: bool,
+    pub releases_error: String,
+    pub releases_request: u64,
     pub wrapped: Option<WrappedStats>,
     pub wrapped_loading: bool,
     pub wrapped_error: String,
@@ -150,6 +157,7 @@ pub struct State {
     pub issues_filter: TextEdit,
     pub actions_filter: TextEdit,
     pub artifacts_filter: TextEdit,
+    pub releases_filter: TextEdit,
     pub following_filter: TextEdit,
     pub merging: Option<String>,
     pub merge_results: HashMap<String, MergeResult>,
@@ -158,6 +166,9 @@ pub struct State {
     pub deleting_artifact: Option<String>,
     pub artifact_results: HashMap<String, MergeResult>,
     pub artifact_delete_confirmation: Option<String>,
+    pub deleting_release: Option<String>,
+    pub release_results: HashMap<String, MergeResult>,
+    pub release_delete_confirmation: Option<String>,
     pub theme: ThemeMode,
 }
 
@@ -213,6 +224,10 @@ impl State {
             artifacts_loading: false,
             artifacts_error: String::new(),
             artifacts_request: 0,
+            releases: None,
+            releases_loading: false,
+            releases_error: String::new(),
+            releases_request: 0,
             wrapped: None,
             wrapped_loading: false,
             wrapped_error: String::new(),
@@ -226,6 +241,7 @@ impl State {
             issues_filter: TextEdit::default(),
             actions_filter: TextEdit::default(),
             artifacts_filter: TextEdit::default(),
+            releases_filter: TextEdit::default(),
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
@@ -234,6 +250,9 @@ impl State {
             deleting_artifact: None,
             artifact_results: HashMap::new(),
             artifact_delete_confirmation: None,
+            deleting_release: None,
+            release_results: HashMap::new(),
+            release_delete_confirmation: None,
             theme: ThemeMode::from_env(),
         }
     }
@@ -280,6 +299,10 @@ impl State {
             artifacts_loading: false,
             artifacts_error: String::new(),
             artifacts_request: 0,
+            releases: None,
+            releases_loading: false,
+            releases_error: String::new(),
+            releases_request: 0,
             wrapped: None,
             wrapped_loading: false,
             wrapped_error: String::new(),
@@ -293,6 +316,7 @@ impl State {
             issues_filter: TextEdit::default(),
             actions_filter: TextEdit::default(),
             artifacts_filter: TextEdit::default(),
+            releases_filter: TextEdit::default(),
             following_filter: TextEdit::default(),
             merging: None,
             merge_results: HashMap::new(),
@@ -301,6 +325,9 @@ impl State {
             deleting_artifact: None,
             artifact_results: HashMap::new(),
             artifact_delete_confirmation: None,
+            deleting_release: None,
+            release_results: HashMap::new(),
+            release_delete_confirmation: None,
             theme: ThemeMode::from_env(),
         }
     }
@@ -312,6 +339,7 @@ impl State {
             || self.issues_loading
             || self.actions_loading
             || self.artifacts_loading
+            || self.releases_loading
             || self.wrapped_loading
         {
             tx.wake_after(Duration::from_millis(250));
@@ -345,12 +373,14 @@ impl State {
         self.issues_total = 0;
         self.actions = None;
         self.artifacts = None;
+        self.releases = None;
         self.wrapped = None;
         self.repos_filter.text.clear();
         self.pulls_filter.text.clear();
         self.issues_filter.text.clear();
         self.actions_filter.text.clear();
         self.artifacts_filter.text.clear();
+        self.releases_filter.text.clear();
         self.merge_results.clear();
         self.merging = None;
         self.issue_results.clear();
@@ -358,5 +388,8 @@ impl State {
         self.artifact_results.clear();
         self.deleting_artifact = None;
         self.artifact_delete_confirmation = None;
+        self.release_results.clear();
+        self.deleting_release = None;
+        self.release_delete_confirmation = None;
     }
 }

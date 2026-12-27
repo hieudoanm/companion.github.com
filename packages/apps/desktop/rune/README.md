@@ -7,6 +7,8 @@ It mirrors the Tauri app's main surfaces without a webview:
 - open pull requests and squash-merge actions
 - open issues and close-as-completed/not-planned actions
 - active GitHub Actions runs and runner labels
+- workflow artifact retention and deletion
+- release asset metadata and deletion
 - cron schedule explainer (crontab.guru-style, GitHub Actions conventions)
 - GitHub Wrapped statistics, heatmap, highlights, languages, and story cards
 - categorized following directory

@@ -77,6 +77,11 @@ const PAGES = [
     ready: 'coverage-report',
   },
   {
+    path: '/apps/dashboard/releases/',
+    name: 'dashboard-releases',
+    ready: 'GitHub Companion v1.2',
+  },
+  {
     path: '/apps/wrapped/',
     name: 'wrapped',
     ready: 'Total contributions',

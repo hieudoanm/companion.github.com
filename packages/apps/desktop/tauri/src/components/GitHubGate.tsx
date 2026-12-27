@@ -72,8 +72,9 @@ const GitHubGate: FC<{ children: ReactNode }> = ({ children }) => {
           </p>
           <p className="text-base-content/50 text-xs">
             Needs <code>repo</code> scope for private repos, squash-merging PRs,
-            closing issues, and deleting artifacts. Fine-grained tokens need
-            Actions read for artifact lists and Actions write for deletion.
+            closing issues, deleting artifacts, and managing releases.
+            Fine-grained tokens need Actions read/write for artifacts and
+            Contents read/write for releases.
           </p>
           <input
             type="password"

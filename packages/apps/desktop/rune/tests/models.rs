@@ -1,7 +1,7 @@
 use github_companion_rune::models::{
-    ActionRun, Artifact, ContributionDay, Issue, PullRequest, Repository, compute_wrapped,
+    ActionRun, Artifact, ContributionDay, Issue, PullRequest, Release, Repository, compute_wrapped,
     epoch_day, format_bytes, format_compact, parse_artifacts, parse_issues, parse_pull_requests,
-    parse_repositories, streaks, time_ago, time_until,
+    parse_releases, parse_repositories, streaks, time_ago, time_until,
 };
 use serde_json::json;
 
@@ -132,6 +132,37 @@ fn parses_artifacts_with_run_metadata() {
 }
 
 #[test]
+fn parses_releases_with_asset_metadata() {
+    let data = json!([{
+        "id": 321,
+        "tag_name": "v1.2.0",
+        "name": "Desktop v1.2",
+        "html_url": "https://github.com/me/a/releases/tag/v1.2.0",
+        "draft": false,
+        "prerelease": true,
+        "created_at": "2026-01-01T03:04:05Z",
+        "published_at": "2026-01-02T03:04:05Z",
+        "target_commitish": "release/1.2",
+        "author": { "login": "octocat" },
+        "assets": [
+            { "size": 1_048_576, "download_count": 20 },
+            { "size": 524_288, "download_count": 7 }
+        ]
+    }, null]);
+    let releases = parse_releases(&data, "me/a");
+    assert_eq!(releases.len(), 1);
+    assert_eq!(releases[0].key(), "me/a#321");
+    assert_eq!(releases[0].title(), "Desktop v1.2");
+    assert_eq!(releases[0].status(), "prerelease");
+    assert_eq!(releases[0].sort_timestamp(), "2026-01-02T03:04:05Z");
+    assert_eq!(releases[0].target_commitish, "release/1.2");
+    assert_eq!(releases[0].author, "octocat");
+    assert_eq!(releases[0].asset_count, 2);
+    assert_eq!(releases[0].asset_bytes, 1_572_864);
+    assert_eq!(releases[0].download_count, 27);
+}
+
+#[test]
 fn search_matching_covers_each_dashboard_surface() {
     let repo = Repository {
         name_with_owner: "me/Companion".into(),
@@ -204,6 +235,27 @@ fn search_matching_covers_each_dashboard_surface() {
     assert!(artifact.matches_search("active"));
     assert!(artifact.matches_search("sha256"));
     assert!(!artifact.matches_search("missing"));
+
+    let release = Release {
+        id: 321,
+        repo: "me/companion".into(),
+        tag_name: "v1.2.0".into(),
+        name: "Desktop release".into(),
+        target_commitish: "release/1.2".into(),
+        author: "octocat".into(),
+        prerelease: true,
+        asset_count: 2,
+        asset_bytes: 1_572_864,
+        download_count: 27,
+        ..Release::default()
+    };
+    assert!(release.matches_search("desktop"));
+    assert!(release.matches_search("v1.2"));
+    assert!(release.matches_search("#321"));
+    assert!(release.matches_search("release/1.2"));
+    assert!(release.matches_search("prerelease"));
+    assert!(release.matches_search("1.5 MB"));
+    assert!(!release.matches_search("missing"));
 }
 
 #[test]

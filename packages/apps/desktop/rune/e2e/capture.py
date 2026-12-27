@@ -38,9 +38,10 @@ SCENARIOS = [
     ("05-issues", "issues"),
     ("06-actions", "actions"),
     ("07-artifacts", "artifacts"),
-    ("08-cron", "cron"),
-    ("09-wrapped", "wrapped"),
-    ("10-following", "following"),
+    ("08-releases", "releases"),
+    ("09-cron", "cron"),
+    ("10-wrapped", "wrapped"),
+    ("11-following", "following"),
 ]
 
 SIZE = "1240x800"  # AppSpec window size (main.rs)
@@ -126,6 +127,12 @@ def main() -> int:
             mock.kill()
 
     ok = all(results)
+    if ok and not args.scenario:
+        expected = {f"{name}.png" for name, _ in SCENARIOS}
+        for theme in themes:
+            for path in (SHOTS / theme).glob("*.png"):
+                if path.name not in expected:
+                    path.unlink()
     print(f"\n{'PASS' if ok else 'FAIL'}: {sum(results)}/{len(results)} scenarios")
     return 0 if ok else 1
 

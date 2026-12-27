@@ -11,8 +11,8 @@
   tab. Repository pages also gain an owner-repositories link and a live CI
   badge; profile repository lists gain per-repo CI pills.
 - **Desktop apps** — local-first dashboards for repositories, pull requests,
-  issues, Actions, workflow artifacts, GitHub Wrapped, and a categorized
-  following directory.
+  issues, Actions, workflow artifacts, releases, GitHub Wrapped, and a
+  categorized following directory.
 - **CLI** — terminal dashboard plus repository, pull request, merge, cron,
   documentation, and language-bar utilities.
 
@@ -89,15 +89,18 @@ Token resolution uses `GITHUB_TOKEN`/`GH_TOKEN` or `gh auth token`.
 
 ## Desktop apps (macOS, Apple Silicon)
 
-Desktop apps — repositories, pull requests, issues, Actions, artifacts, Wrapped,
-and the following directory. Token is entered on first run and kept locally. The
-two flavors coexist as separate `GitHub Companion` and
+Desktop apps — repositories, pull requests, issues, Actions, artifacts,
+releases, Wrapped, and the following directory. Token is entered on first run
+and kept locally. The two flavors coexist as separate `GitHub Companion` and
 `GitHub Companion (Tauri)` apps.
 
-- Repository, pull request, issue, Actions, and artifact lists include local
-  search filters.
+- Repository, pull request, issue, Actions, artifact, and release lists include
+  local search filters.
 - Artifacts show active/expired state, retention time, size, branch, and source
   workflow run; deletion requires an inline confirmation and is permanent.
+- Releases show draft/prerelease/stable state, tag target, asset count/size, and
+  download counts; deletion requires an inline confirmation and does not delete
+  the underlying Git tag.
 
 | App              | Platform    | DMG                                      | Checksum                                        |
 | ---------------- | ----------- | ---------------------------------------- | ----------------------------------------------- |

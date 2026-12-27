@@ -4,8 +4,8 @@ use serde_json::json;
 
 use crate::github::{Client, ISSUES_QUERY, PULLS_QUERY, REPOS_QUERY, WRAPPED_QUERY};
 use crate::models::{
-    ActionRun, Artifact, compute_wrapped, parse_artifacts, parse_issues, parse_pull_requests,
-    parse_repositories,
+    ActionRun, Artifact, Release, compute_wrapped, parse_artifacts, parse_issues,
+    parse_pull_requests, parse_releases, parse_repositories,
 };
 use crate::state::{MergeResult, Screen, State};
 
@@ -53,6 +53,7 @@ pub fn load_all(state: &mut State) {
     fetch_issues(state);
     fetch_actions(state);
     fetch_artifacts(state);
+    fetch_releases(state);
     fetch_wrapped(state);
 }
 
@@ -475,6 +476,94 @@ pub fn fetch_artifacts(state: &mut State) {
     });
 }
 
+fn repo_releases(token: &str, repo: &str) -> Vec<Release> {
+    let client = Client::new(token);
+    let mut releases = Vec::new();
+    for page in 1..=10 {
+        let path = format!("/repos/{repo}/releases?per_page=100&page={page}");
+        let Ok(value) = client.rest("GET", &path, None) else {
+            break;
+        };
+        let page_releases = parse_releases(&value, repo);
+        let count = page_releases.len();
+        releases.extend(page_releases);
+        if count < 100 {
+            break;
+        }
+    }
+    releases
+}
+
+fn fetch_releases_sync(token: &str) -> Result<Vec<Release>, String> {
+    let client = Client::new(token);
+    let repos_value = client.rest(
+        "GET",
+        "/user/repos?per_page=100&sort=pushed&direction=desc&affiliation=owner",
+        None,
+    )?;
+    let repos: Vec<String> = repos_value
+        .as_array()
+        .map(|repos| {
+            repos
+                .iter()
+                .filter_map(|repo| repo["full_name"].as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let mut releases = Vec::new();
+    for batch in repos.chunks(8) {
+        let mut batched = thread::scope(|scope| {
+            let handles: Vec<_> = batch
+                .iter()
+                .map(|repo| {
+                    let token = token.to_string();
+                    let repo = repo.clone();
+                    scope.spawn(move || repo_releases(&token, &repo))
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|handle| handle.join().unwrap_or_default())
+                .collect::<Vec<_>>()
+        });
+        for repo_releases in batched.drain(..) {
+            releases.extend(repo_releases);
+        }
+    }
+    releases.sort_by(|a, b| b.sort_timestamp().cmp(a.sort_timestamp()));
+    Ok(releases)
+}
+
+pub fn fetch_releases(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.releases_request = state.releases_request.wrapping_add(1);
+    let request = state.releases_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.releases_loading = true;
+    state.releases_error.clear();
+    let _ = rune::task::spawn("github releases", move || {
+        let result = fetch_releases_sync(&token);
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.releases_request != request {
+                return false;
+            }
+            state.releases_loading = false;
+            match result {
+                Ok(releases) => state.releases = Some(releases),
+                Err(error) => state.releases_error = error,
+            }
+            true
+        });
+    });
+}
+
 pub fn fetch_wrapped(state: &mut State) {
     if state.token.is_empty() {
         return;
@@ -513,6 +602,7 @@ pub fn refresh_current(state: &mut State) {
         crate::state::View::Issues => refresh_issues(state),
         crate::state::View::Actions => fetch_actions(state),
         crate::state::View::Artifacts => fetch_artifacts(state),
+        crate::state::View::Releases => fetch_releases(state),
         crate::state::View::Wrapped => fetch_wrapped(state),
         crate::state::View::Overview => load_all(state),
         crate::state::View::Following | crate::state::View::Cron => {}
@@ -700,6 +790,62 @@ pub fn delete_artifact(state: &mut State, index: usize) {
                 }
                 Err(error) => {
                     state.artifact_results.insert(
+                        key.clone(),
+                        MergeResult {
+                            ok: false,
+                            message: error.clone(),
+                        },
+                    );
+                    state.notice = format!("{key}: {error}");
+                }
+            }
+            true
+        });
+    });
+}
+
+pub fn delete_release(state: &mut State, index: usize) {
+    let Some(release) = state
+        .releases
+        .as_ref()
+        .and_then(|releases| releases.get(index))
+        .cloned()
+    else {
+        return;
+    };
+    let key = release.key();
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.release_delete_confirmation = None;
+    state.deleting_release = Some(key.clone());
+    state.release_results.insert(
+        key.clone(),
+        MergeResult {
+            ok: false,
+            message: "deleting…".into(),
+        },
+    );
+    let _ = rune::task::spawn("github release delete", move || {
+        let path = format!("/repos/{}/releases/{}", release.repo, release.id);
+        let result = Client::new(token).rest("DELETE", &path, None);
+        handle.update_if(move |state, _| {
+            if state.session_id != session {
+                return false;
+            }
+            state.deleting_release = None;
+            match result {
+                Ok(_) => {
+                    if let Some(releases) = &mut state.releases {
+                        releases.retain(|item| item.key() != key);
+                    }
+                    state.release_results.remove(&key);
+                    state.notice = format!("Deleted release {key}");
+                }
+                Err(error) => {
+                    state.release_results.insert(
                         key.clone(),
                         MergeResult {
                             ok: false,

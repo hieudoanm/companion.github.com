@@ -8,4 +8,5 @@ pub mod following;
 pub mod issues;
 pub mod overview;
 pub mod pulls;
+pub mod releases;
 pub mod wrapped;

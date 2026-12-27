@@ -1,5 +1,5 @@
 use github_companion_rune::models::{
-    ActionRun, Artifact, ContributionDay, Issue, LanguageBytes, PullRequest, Repository,
+    ActionRun, Artifact, ContributionDay, Issue, LanguageBytes, PullRequest, Release, Repository,
     WrappedRepo, WrappedStats,
 };
 use github_companion_rune::state::{Screen, State, View};
@@ -78,6 +78,22 @@ fn long_state() -> State {
         digest: long.into(),
         ..Artifact::default()
     }]);
+    state.releases = Some(vec![Release {
+        id: 321,
+        repo: format!("{long}/{long}"),
+        tag_name: long.into(),
+        name: long.into(),
+        url: "https://github.com/octocat/companion/releases/tag/long".into(),
+        prerelease: true,
+        created_at: "2026-01-01T03:04:05Z".into(),
+        published_at: "2026-01-02T03:04:05Z".into(),
+        target_commitish: long.into(),
+        author: long.into(),
+        asset_count: 2,
+        asset_bytes: 1_572_864,
+        download_count: 27,
+        ..Release::default()
+    }]);
     state.wrapped = Some(WrappedStats {
         login: long.into(),
         name: Some(long.into()),
@@ -119,6 +135,7 @@ fn main_views_keep_long_content_within_parent_bounds() {
         View::Issues,
         View::Actions,
         View::Artifacts,
+        View::Releases,
         View::Cron,
         View::Wrapped,
         View::Following,

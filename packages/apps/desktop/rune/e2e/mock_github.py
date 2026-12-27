@@ -8,6 +8,8 @@ Serves the REST + GraphQL surface the Rune app consumes:
   - GET  /repos/{o}/{r}/actions/runs[/{id}/jobs] -> canned workflow runs
   - GET  /repos/{o}/{r}/actions/artifacts       -> canned workflow artifacts
   - DELETE /repos/{o}/{r}/actions/artifacts/{id} -> deleted ack
+  - GET  /repos/{o}/{r}/releases                  -> canned releases
+  - DELETE /repos/{o}/{r}/releases/{id}            -> deleted ack
   - PUT  /repos/{o}/{r}/pulls/{n}/merge         -> merged ack
   - PATCH /repos/{o}/{r}/issues/{n}              -> closed ack
 
@@ -109,6 +111,39 @@ ARTIFACTS_BY_REPO = {
          "expired": False, "created_at": "2026-02-13T08:05:00Z", "expires_at": iso_days_from_now(17),
          "updated_at": "2026-02-13T08:06:00Z", "digest": "sha256:601contract",
          "workflow_run": {"id": 101, "head_branch": "feature/artifacts", "head_sha": "fedcba9876543210"}},
+    ],
+}
+
+
+RELEASES_BY_REPO = {
+    "mockdev/open-sandbox": [
+        {"id": 701, "tag_name": "v1.2.0", "name": "Open Sandbox v1.2",
+         "html_url": "https://github.com/mockdev/open-sandbox/releases/tag/v1.2.0",
+         "draft": False, "prerelease": False, "created_at": iso_days_from_now(-8),
+         "published_at": iso_days_from_now(-7), "target_commitish": "main",
+         "author": {"login": "mockdev"},
+         "assets": [
+             {"name": "open-sandbox-macos.zip", "size": 4_718_592, "download_count": 128,
+              "browser_download_url": "https://github.com/mockdev/open-sandbox/releases/download/v1.2.0/open-sandbox-macos.zip"},
+             {"name": "checksums.txt", "size": 2_048, "download_count": 96,
+              "browser_download_url": "https://github.com/mockdev/open-sandbox/releases/download/v1.2.0/checksums.txt"},
+         ]},
+        {"id": 702, "tag_name": "v1.3.0-beta", "name": "Open Sandbox v1.3 beta",
+         "html_url": "https://github.com/mockdev/open-sandbox/releases/tag/v1.3.0-beta",
+         "draft": False, "prerelease": True, "created_at": iso_days_from_now(-2),
+         "published_at": iso_days_from_now(-1), "target_commitish": "release/1.3",
+         "author": {"login": "mockdev"},
+         "assets": [
+             {"name": "open-sandbox-beta.zip", "size": 5_242_880, "download_count": 18,
+              "browser_download_url": "https://github.com/mockdev/open-sandbox/releases/download/v1.3.0-beta/open-sandbox-beta.zip"},
+         ]},
+    ],
+    "mockdev/api-playground": [
+        {"id": 801, "tag_name": "v0.9.0-rc.1", "name": "API playground release candidate",
+         "html_url": "https://github.com/mockdev/api-playground/releases/tag/v0.9.0-rc.1",
+         "draft": True, "prerelease": True, "created_at": iso_days_from_now(-1),
+         "published_at": None, "target_commitish": "main",
+         "author": {"login": "contributor"}, "assets": []},
     ],
 }
 
@@ -247,6 +282,9 @@ class Handler(BaseHTTPRequestHandler):
             repo = "/".join(path.split("/")[2:4])
             artifacts = ARTIFACTS_BY_REPO.get(repo, [])
             self._json({"total_count": len(artifacts), "artifacts": artifacts})
+        elif re.fullmatch(r"/repos/[^/]+/[^/]+/releases", path):
+            repo = "/".join(path.split("/")[2:4])
+            self._json(RELEASES_BY_REPO.get(repo, []))
         elif re.fullmatch(r"/repos/[^/]+/[^/]+/actions/runs/\d+/jobs", path):
             self._json({"jobs": [{"labels": ["macos-latest", "ubuntu-latest"]}]})
         elif re.fullmatch(r"/repos/[^/]+/[^/]+/actions/runs", path):
@@ -285,7 +323,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_DELETE(self):  # noqa: N802
         path = self.path.split("?")[0].rstrip("/")
-        if re.fullmatch(r"/repos/[^/]+/[^/]+/actions/artifacts/\d+", path):
+        if re.fullmatch(r"/repos/[^/]+/[^/]+/actions/artifacts/\d+", path) or re.fullmatch(
+            r"/repos/[^/]+/[^/]+/releases/\d+", path
+        ):
             self.send_response(204)
             self.end_headers()
         else:

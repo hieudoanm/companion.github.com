@@ -3,8 +3,8 @@
  *
  * Install with `await installGitHubMocks(page)` before navigating. The data
  * covers repository CI states, grouped pull requests, grouped issues, active
- * Actions runs, workflow artifacts, Wrapped contribution/statistics shape, and
- * token validation without network access or a real GitHub token.
+ * Actions runs, workflow artifacts, releases, Wrapped contribution/statistics
+ * shape, and token validation without network access or a real GitHub token.
  */
 
 const now = Date.now();
@@ -315,6 +315,99 @@ const ARTIFACTS_BY_REPO = {
   ],
 };
 
+const release = (id, repoName, tagName, name, options = {}) => ({
+  id,
+  tag_name: tagName,
+  name,
+  draft: options.draft ?? false,
+  prerelease: options.prerelease ?? false,
+  html_url: `https://github.com/${repoName}/releases/tag/${tagName}`,
+  target_commitish: options.target ?? 'master',
+  created_at: isoDaysAgo(options.createdDays ?? 8, 10),
+  published_at:
+    options.publishedAt === null
+      ? null
+      : isoDaysAgo(options.publishedDays ?? 7, 10),
+  author: { login: options.author ?? 'hieudoanm' },
+  assets: options.assets ?? [
+    {
+      name: `${tagName}-desktop.zip`,
+      size: 4_718_592,
+      download_count: 128,
+      browser_download_url: `https://github.com/${repoName}/releases/download/${tagName}/desktop.zip`,
+    },
+    {
+      name: 'checksums.txt',
+      size: 2_048,
+      download_count: 96,
+      browser_download_url: `https://github.com/${repoName}/releases/download/${tagName}/checksums.txt`,
+    },
+  ],
+});
+
+const RELEASES_BY_REPO = {
+  'hieudoanm/companion.github.com': [
+    release(
+      9100001,
+      'hieudoanm/companion.github.com',
+      'v1.2.0',
+      'GitHub Companion v1.2',
+      { createdDays: 8, publishedDays: 7 }
+    ),
+    release(
+      9100002,
+      'hieudoanm/companion.github.com',
+      'v1.3.0-beta',
+      'GitHub Companion v1.3 beta',
+      {
+        prerelease: true,
+        target: 'release/1.3',
+        createdDays: 2,
+        publishedDays: 1,
+        assets: [
+          {
+            name: 'github-companion-beta.dmg',
+            size: 5_242_880,
+            download_count: 18,
+            browser_download_url:
+              'https://github.com/hieudoanm/companion.github.com/releases/download/v1.3.0-beta/github-companion-beta.dmg',
+          },
+        ],
+      }
+    ),
+  ],
+  'hieudoanm/obrian': [
+    release(
+      8200001,
+      'hieudoanm/obrian',
+      'v0.9.0-rc.1',
+      'Obrian release candidate',
+      {
+        draft: true,
+        prerelease: true,
+        publishedAt: null,
+        author: 'contributor',
+        assets: [],
+      }
+    ),
+  ],
+  'hieudoanm/open.deck': [
+    release(7300001, 'hieudoanm/open.deck', 'v2.1.0', 'Open Deck v2.1', {
+      createdDays: 21,
+      publishedDays: 20,
+      assets: [
+        {
+          name: 'open-deck-macos.zip',
+          size: 10_485_760,
+          download_count: 240,
+          browser_download_url:
+            'https://github.com/hieudoanm/open.deck/releases/download/v2.1.0/open-deck-macos.zip',
+        },
+      ],
+    }),
+  ],
+};
+
 const pseudo = (n) => {
   const x = Math.sin(n * 999.37) * 10_000;
   return x - Math.floor(x);
@@ -532,7 +625,8 @@ export const installGitHubMocks = async (page) => {
     }
     if (
       request.method() === 'DELETE' &&
-      /^\/repos\/[^/]+\/[^/]+\/actions\/artifacts\/\d+$/.test(path)
+      (/^\/repos\/[^/]+\/[^/]+\/actions\/artifacts\/\d+$/.test(path) ||
+        /^\/repos\/[^/]+\/[^/]+\/releases\/\d+$/.test(path))
     ) {
       return route.fulfill({ status: 204, body: '' });
     }
@@ -545,6 +639,10 @@ export const installGitHubMocks = async (page) => {
         total_count: artifacts.length,
         artifacts,
       });
+    }
+    const releaseMatch = path.match(/^\/repos\/([^/]+\/[^/]+)\/releases$/);
+    if (releaseMatch) {
+      return json(route, RELEASES_BY_REPO[releaseMatch[1]] ?? []);
     }
     if (path.includes('/actions/runs/') && path.endsWith('/jobs')) {
       const id = Number(path.split('/actions/runs/')[1].split('/')[0]);

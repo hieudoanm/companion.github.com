@@ -1,8 +1,8 @@
 # GitHub Companion Desktop
 
-Desktop app for the GitHub Companion web apps: repository/pull-request
-dashboard, GitHub Actions overview, GitHub Wrapped, and the categorized
-following list.
+Desktop app for the GitHub Companion web apps: repository dashboard, pull
+requests, issues, GitHub Actions, workflow artifacts, releases, GitHub Wrapped,
+and the categorized following list.
 
 The frontend is Next.js 16 + React 19 + Tailwind CSS 4 + daisyUI 5, exported
 statically to `out/` and packaged by a Tauri 2 shell in `src-tauri/`.

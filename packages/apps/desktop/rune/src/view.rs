@@ -6,7 +6,8 @@ use crate::api;
 use crate::state::{Screen, State, View};
 use crate::theme;
 use crate::views::{
-    actions, artifacts, connect, cron, dashboard, following, issues, overview, pulls, wrapped,
+    actions, artifacts, connect, cron, dashboard, following, issues, overview, pulls, releases,
+    wrapped,
 };
 
 fn nav_row(view: View, label: &'static str, current: View, k: &Kit) -> El {
@@ -38,6 +39,7 @@ fn sidebar(s: &State, k: &Kit) -> El {
         (View::Issues, "Issues"),
         (View::Actions, "Actions"),
         (View::Artifacts, "Artifacts"),
+        (View::Releases, "Releases"),
         (View::Cron, "Cron"),
     ];
     let insights = [(View::Wrapped, "Wrapped"), (View::Following, "Following")];
@@ -120,6 +122,7 @@ fn content(s: &State, k: &Kit) -> El {
         View::Issues => issues::view(s, k),
         View::Actions => actions::view(s, k),
         View::Artifacts => artifacts::view(s, k),
+        View::Releases => releases::view(s, k),
         View::Cron => cron::view(s, k),
         View::Wrapped => wrapped::view(s, k),
         View::Following => following::view(s, k),
@@ -143,6 +146,7 @@ fn shell(s: &State, k: &Kit) -> El {
         || s.issues_loading
         || s.actions_loading
         || s.artifacts_loading
+        || s.releases_loading
         || s.wrapped_loading;
     let header = row()
         .w_full()

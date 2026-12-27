@@ -217,6 +217,87 @@ impl Artifact {
     }
 }
 
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Release {
+    pub id: u64,
+    pub repo: String,
+    pub tag_name: String,
+    pub name: String,
+    pub url: String,
+    pub draft: bool,
+    pub prerelease: bool,
+    pub created_at: String,
+    pub published_at: String,
+    pub target_commitish: String,
+    pub author: String,
+    pub asset_count: u64,
+    pub asset_bytes: u64,
+    pub download_count: u64,
+}
+
+impl Release {
+    pub fn key(&self) -> String {
+        format!("{}#{}", self.repo, self.id)
+    }
+
+    pub fn title(&self) -> &str {
+        let name = self.name.trim();
+        if name.is_empty() {
+            self.tag_name.as_str()
+        } else {
+            name
+        }
+    }
+
+    pub fn status(&self) -> &'static str {
+        if self.draft {
+            "draft"
+        } else if self.prerelease {
+            "prerelease"
+        } else {
+            "stable"
+        }
+    }
+
+    pub fn sort_timestamp(&self) -> &str {
+        if self.published_at.is_empty() {
+            self.created_at.as_str()
+        } else {
+            self.published_at.as_str()
+        }
+    }
+
+    pub fn matches_search(&self, query: &str) -> bool {
+        let query = query.trim().to_lowercase();
+        let id = self.id.to_string();
+        let hash_id = format!("#{}", self.id);
+        let asset_bytes = format_bytes(self.asset_bytes);
+        let downloads = self.download_count.to_string();
+        let asset_count = self.asset_count.to_string();
+        query.is_empty()
+            || [
+                self.repo.as_str(),
+                self.title(),
+                self.tag_name.as_str(),
+                id.as_str(),
+                hash_id.as_str(),
+                self.target_commitish.as_str(),
+                self.author.as_str(),
+                self.status(),
+                if self.status() == "stable" {
+                    "release"
+                } else {
+                    ""
+                },
+                asset_count.as_str(),
+                asset_bytes.as_str(),
+                downloads.as_str(),
+            ]
+            .iter()
+            .any(|part| part.to_lowercase().contains(&query))
+    }
+}
+
 pub fn format_bytes(bytes: u64) -> String {
     if bytes < 1024 {
         return format!("{bytes} B");
@@ -425,6 +506,42 @@ pub fn parse_artifacts(data: &Value, repo: &str) -> Vec<Artifact> {
                             .unwrap_or_default()
                             .into(),
                         digest: value_string(node, "digest"),
+                    }
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+pub fn parse_releases(data: &Value, repo: &str) -> Vec<Release> {
+    data.as_array()
+        .map(|releases| {
+            releases
+                .iter()
+                .filter(|node| !node.is_null() && node["id"].as_u64().is_some())
+                .map(|node| {
+                    let assets = node["assets"].as_array().cloned().unwrap_or_default();
+                    Release {
+                        id: value_u64(node, "id"),
+                        repo: repo.into(),
+                        tag_name: value_string(node, "tag_name"),
+                        name: value_string(node, "name"),
+                        url: value_string(node, "html_url"),
+                        draft: node["draft"].as_bool().unwrap_or(false),
+                        prerelease: node["prerelease"].as_bool().unwrap_or(false),
+                        created_at: value_string(node, "created_at"),
+                        published_at: value_string(node, "published_at"),
+                        target_commitish: value_string(node, "target_commitish"),
+                        author: node["author"]["login"].as_str().unwrap_or("unknown").into(),
+                        asset_count: assets.len() as u64,
+                        asset_bytes: assets
+                            .iter()
+                            .map(|asset| asset["size"].as_u64().unwrap_or(0))
+                            .sum(),
+                        download_count: assets
+                            .iter()
+                            .map(|asset| asset["download_count"].as_u64().unwrap_or(0))
+                            .sum(),
                     }
                 })
                 .collect()

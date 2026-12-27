@@ -1,5 +1,5 @@
 use github_companion_rune::models::{
-    ActionRun, Artifact, Issue, PullRequest, Repository, WrappedStats,
+    ActionRun, Artifact, Issue, PullRequest, Release, Repository, WrappedStats,
 };
 use github_companion_rune::state::{Screen, State, View};
 use github_companion_rune::{theme, view};
@@ -67,6 +67,22 @@ fn main_state() -> State {
         digest: "sha256:abcdef".into(),
         ..Artifact::default()
     }]);
+    state.releases = Some(vec![Release {
+        id: 21,
+        repo: "octocat/companion".into(),
+        tag_name: "v1.2.0".into(),
+        name: "Companion v1.2".into(),
+        url: "https://github.com/octocat/companion/releases/tag/v1.2.0".into(),
+        prerelease: true,
+        created_at: "2026-01-01T03:04:05Z".into(),
+        published_at: "2026-01-02T03:04:05Z".into(),
+        target_commitish: "release/1.2".into(),
+        author: "octocat".into(),
+        asset_count: 2,
+        asset_bytes: 1_572_864,
+        download_count: 27,
+        ..Release::default()
+    }]);
     state.wrapped = Some(WrappedStats {
         login: "octocat".into(),
         total_contributions: 100,
@@ -104,6 +120,7 @@ fn every_main_view_builds_in_both_modes() {
         View::Issues,
         View::Actions,
         View::Artifacts,
+        View::Releases,
         View::Cron,
         View::Wrapped,
         View::Following,
@@ -126,6 +143,7 @@ fn filtered_dashboard_views_build_with_matches_and_empty_results() {
             View::Issues,
             View::Actions,
             View::Artifacts,
+            View::Releases,
         ] {
             let mut state = main_state();
             state.view = app_view;
@@ -135,6 +153,7 @@ fn filtered_dashboard_views_build_with_matches_and_empty_results() {
                 View::Issues => state.issues_filter.text = query.into(),
                 View::Actions => state.actions_filter.text = query.into(),
                 View::Artifacts => state.artifacts_filter.text = query.into(),
+                View::Releases => state.releases_filter.text = query.into(),
                 _ => {}
             }
             let kit = theme::github_kit(true);

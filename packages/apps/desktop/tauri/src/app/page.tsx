@@ -21,7 +21,7 @@ const APPS: AppCard[] = [
     href: '/apps/dashboard/',
     title: 'Dashboard',
     description:
-      'Repositories, open pull requests, issue triage, Actions runs, artifact retention, CI state, and close/merge controls.',
+      'Repositories, open pull requests, issue triage, Actions runs, artifact retention, releases, CI state, and close/merge/delete controls.',
     icon: PiGitPullRequest,
   },
   {
