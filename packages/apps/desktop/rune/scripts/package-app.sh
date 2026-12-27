@@ -12,7 +12,7 @@ DIST="$APP_DIR/target/dist"
 APP_NAME="GitHub Companion"
 BIN="github-companion"
 BUNDLE_ID="io.github.hieudoanm.companion.github"
-ICON_PNG="$REPO_ROOT/assets/branding/png/square.png"
+ICON_PNG="$REPO_ROOT/assets/branding/png/app-icon.png"
 
 usage() {
   cat <<'USAGE'

@@ -17,6 +17,7 @@ pnpm test:coverage  # Vitest with 80% coverage thresholds
 pnpm e2e:screenshots  # regenerate mocked UI screenshots from out/
 pnpm tauri:dev    # desktop shell
 pnpm tauri:build  # desktop bundles
+./scripts/generate-icons.sh   # regenerate src-tauri/icons from assets/branding/svg/app-icon.svg
 ./scripts/package-dmg.sh      # normalized macOS DMG + SHA-256 release artifact
 ./scripts/install-local.sh    # build/install GitHub Companion (Tauri).app locally
 ```
