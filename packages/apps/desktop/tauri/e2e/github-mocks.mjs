@@ -3,8 +3,8 @@
  *
  * Install with `await installGitHubMocks(page)` before navigating. The data
  * covers repository CI states, grouped pull requests, grouped issues, active
- * Actions runs, Wrapped contribution/statistics shape, and token validation without network
- * access or a real GitHub token.
+ * Actions runs, workflow artifacts, Wrapped contribution/statistics shape, and
+ * token validation without network access or a real GitHub token.
  */
 
 const now = Date.now();
@@ -258,6 +258,63 @@ const JOBS_BY_RUN = {
   73001: ['ubuntu-latest'],
 };
 
+const artifact = (
+  id,
+  repoName,
+  name,
+  sizeInBytes,
+  runId,
+  branch,
+  options = {}
+) => ({
+  id,
+  name,
+  size_in_bytes: sizeInBytes,
+  url: `https://api.github.com/repos/${repoName}/actions/artifacts/${id}`,
+  archive_download_url: `https://api.github.com/repos/${repoName}/actions/artifacts/${id}/zip`,
+  expired: options.expired ?? false,
+  created_at: isoDaysAgo(options.createdDays ?? 1, 9),
+  expires_at: options.expired
+    ? isoDaysAgo(1, 9)
+    : new Date(now + (options.expiresInDays ?? 28) * 86_400_000).toISOString(),
+  updated_at: isoDaysAgo(options.createdDays ?? 1, 9),
+  digest: `sha256:${id}`,
+  workflow_run: { id: runId, head_branch: branch, head_sha: `sha-${runId}` },
+});
+
+const ARTIFACTS_BY_REPO = {
+  'hieudoanm/companion.github.com': [
+    artifact(
+      91001001,
+      'hieudoanm/companion.github.com',
+      'coverage-report',
+      1_572_864,
+      91001,
+      'master'
+    ),
+    artifact(
+      91001002,
+      'hieudoanm/companion.github.com',
+      'desktop-smoke-video',
+      10_485_760,
+      91002,
+      'renovate/next',
+      { expired: true, createdDays: 21 }
+    ),
+  ],
+  'hieudoanm/obrian': [
+    artifact(
+      82001001,
+      'hieudoanm/obrian',
+      'qt-test-results',
+      262_144,
+      82001,
+      'feature/batch-contract',
+      { expiresInDays: 17 }
+    ),
+  ],
+};
+
 const pseudo = (n) => {
   const x = Math.sin(n * 999.37) * 10_000;
   return x - Math.floor(x);
@@ -471,6 +528,22 @@ export const installGitHubMocks = async (page) => {
       return json(route, {
         state: 'closed',
         state_reason: body.state_reason ?? 'completed',
+      });
+    }
+    if (
+      request.method() === 'DELETE' &&
+      /^\/repos\/[^/]+\/[^/]+\/actions\/artifacts\/\d+$/.test(path)
+    ) {
+      return route.fulfill({ status: 204, body: '' });
+    }
+    const artifactMatch = path.match(
+      /^\/repos\/([^/]+\/[^/]+)\/actions\/artifacts$/
+    );
+    if (artifactMatch) {
+      const artifacts = ARTIFACTS_BY_REPO[artifactMatch[1]] ?? [];
+      return json(route, {
+        total_count: artifacts.length,
+        artifacts,
       });
     }
     if (path.includes('/actions/runs/') && path.endsWith('/jobs')) {

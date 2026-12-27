@@ -116,6 +116,13 @@ describe('REST and GraphQL requests', () => {
     });
   });
 
+  it('returns null for empty successful REST responses', async () => {
+    fetchMock().mockResolvedValue(response('', { status: 204 }));
+    await expect(
+      ghRest<null>('/repos/me/repo/actions/artifacts/1', { method: 'DELETE' })
+    ).resolves.toBeNull();
+  });
+
   it('clears invalid tokens on 401 responses', async () => {
     fetchMock().mockResolvedValue(response('', { ok: false, status: 401 }));
     await expect(ghRest('/user')).rejects.toThrow('Token invalid or expired');

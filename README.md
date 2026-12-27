@@ -9,7 +9,7 @@
     <a href="https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml?query=branch%3Amaster"><img src="https://github.com/hieudoanm/companion.github.com/actions/workflows/ci-browsers-extensions.yaml/badge.svg?branch=master" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
   </p>
-  <img src="assets/demo/gif/desktop.gif" width="900" alt="Animated tour of the GitHub Companion desktop dashboard, pull requests, issues, and actions" />
+  <img src="assets/demo/gif/desktop.gif" width="900" alt="Animated tour of the GitHub Companion desktop dashboard, pull requests, issues, actions, and artifacts" />
 </div>
 
 ## Features
@@ -23,23 +23,24 @@
   `githubusercontent.com` tabs — there is no toolbar popup. Ships as MV3
   (Chrome/Edge/Firefox ≥ 109) and MV2 (Firefox legacy).
 - **Desktop apps** (`packages/apps/desktop/tauri`, `packages/apps/desktop/rune`)
-  — local-first repository dashboard, pull/issue/action views, GitHub Wrapped,
-  and a following directory, available as a Next.js/Tauri shell and as a native
-  Rust/Rune app.
+  — local-first repository dashboard, pull/issue/action/artifact views, GitHub
+  Wrapped, and a following directory, available as a Next.js/Tauri shell and as
+  a native Rust/Rune app.
 
 ## Screenshots
 
-| Browser extension                                                                                                  | Desktop dashboard                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| ![Terminal install and browser extension behavior](assets/demo/png/terminal.png)                                   | ![Repository dashboard with CI status](packages/apps/desktop/tauri/screenshots/01-dashboard-repositories.png)        |
-| **Pull requests**                                                                                                  | **Issues**                                                                                                           |
-| ![Pull request list with squash-and-merge actions](packages/apps/desktop/tauri/screenshots/02-dashboard-pulls.png) | ![Issue list with complete and not-planned actions](packages/apps/desktop/tauri/screenshots/03-dashboard-issues.png) |
+| Browser extension                                                                                                  | Desktop dashboard                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![Terminal install and browser extension behavior](assets/demo/png/terminal.png)                                   | ![Repository dashboard with CI status](packages/apps/desktop/tauri/screenshots/01-dashboard-repositories.png)                |
+| **Pull requests**                                                                                                  | **Issues**                                                                                                                   |
+| ![Pull request list with squash-and-merge actions](packages/apps/desktop/tauri/screenshots/02-dashboard-pulls.png) | ![Issue list with complete and not-planned actions](packages/apps/desktop/tauri/screenshots/03-dashboard-issues.png)         |
+| **Actions**                                                                                                        | **Artifacts**                                                                                                                |
+| ![Workflow runs with runner and status details](packages/apps/desktop/tauri/screenshots/04-dashboard-actions.png)  | ![Workflow artifacts with retention and delete controls](packages/apps/desktop/tauri/screenshots/05-dashboard-artifacts.png) |
 
 More desktop screens:
-[Actions](packages/apps/desktop/tauri/screenshots/04-dashboard-actions.png),
-[GitHub Wrapped](packages/apps/desktop/tauri/screenshots/05-wrapped.png),
-[Wrapped story](packages/apps/desktop/tauri/screenshots/06-wrapped-story.png),
-and [Following](packages/apps/desktop/tauri/screenshots/07-following.png).
+[GitHub Wrapped](packages/apps/desktop/tauri/screenshots/06-wrapped.png),
+[Wrapped story](packages/apps/desktop/tauri/screenshots/07-wrapped-story.png),
+and [Following](packages/apps/desktop/tauri/screenshots/08-following.png).
 
 ## Repository layout
 
@@ -87,7 +88,7 @@ Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 `/downloads/` for the extension artifacts.
 
 Desktop apps live in `packages/apps/desktop/tauri` (repository dashboard,
-pulls/issues/actions, GitHub Wrapped, following directory) and
+pulls/issues/actions/artifacts, GitHub Wrapped, following directory) and
 `packages/apps/desktop/rune` (the same surfaces as a native Rust/Rune app). Run
 the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or in its
 desktop shell with `pnpm --filter @github-companion/desktop-tauri tauri:dev`;

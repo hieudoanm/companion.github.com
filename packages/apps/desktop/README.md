@@ -1,7 +1,8 @@
 # packages/apps/desktop — GitHub Companion desktop apps
 
 Two desktop implementations of the GitHub Companion dashboards (repositories,
-pull requests, issues, Actions, Wrapped, categorized following directory):
+pull requests, issues, Actions, artifacts, Wrapped, categorized following
+directory):
 
 - `tauri/` (`@github-companion/desktop-tauri`) — Next.js 16 + React 19 +
   Tailwind CSS 4 + daisyUI 5 static export packaged with Tauri 2
@@ -35,9 +36,9 @@ cargo test
 
 ## Conventions
 
-- The Rune crate is standalone — excluded from the root workspace, own
-  committed `Cargo.lock`; Rune/rune-kit pinned to the same git revision and
-  updated together.
+- The Rune crate is standalone — excluded from the root workspace, own committed
+  `Cargo.lock`; Rune/rune-kit pinned to the same git revision and updated
+  together.
 - Networking must stay off the UI thread; stale responses are dropped via
   session ids.
 - `e2e/capture.py` in `rune/` writes numbered screenshots under

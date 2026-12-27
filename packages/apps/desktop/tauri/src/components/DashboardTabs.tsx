@@ -9,6 +9,7 @@ const TABS = [
   { href: '/apps/dashboard/pulls', label: 'Pull requests' },
   { href: '/apps/dashboard/issues', label: 'Issues' },
   { href: '/apps/dashboard/actions', label: 'Actions' },
+  { href: '/apps/dashboard/artifacts', label: 'Artifacts' },
 ];
 
 const DashboardTabs: FC = () => {

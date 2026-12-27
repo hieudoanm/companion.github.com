@@ -61,7 +61,10 @@ async function request<T>(
       `GitHub ${res.status}: ${body.slice(0, 200) || res.statusText}`
     );
   }
-  return res.json() as Promise<T>;
+  if (res.status === 204) return null as T;
+  const body = await res.text();
+  if (!body.trim()) return null as T;
+  return JSON.parse(body) as T;
 }
 
 export function ghRest<T>(path: string, init?: RequestInit): Promise<T> {

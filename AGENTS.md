@@ -13,11 +13,12 @@ badge.
 - `packages/extensions/browsers` — `@github-companion/browser`, dual MV2/MV3
   webpack build. See its `AGENTS.md`.
 - `packages/apps/desktop/tauri` — `@github-companion/desktop-tauri`, Next.js
-  static export + Tauri desktop shell for dashboard/pulls/issues/actions,
-  Wrapped, and following apps. See its `AGENTS.md`.
+  static export + Tauri desktop shell for
+  dashboard/pulls/issues/actions/artifacts, Wrapped, and following apps. See its
+  `AGENTS.md`.
 - `packages/apps/desktop/rune` — native Rust/Rune desktop implementation of the
-  same dashboard/pulls/issues/actions, Wrapped, and following surfaces;
-  standalone crate with its own lockfile. See its `AGENTS.md`.
+  same dashboard/pulls/issues/actions/artifacts, Wrapped, and following
+  surfaces; standalone crate with its own lockfile. See its `AGENTS.md`.
 - `packages/landing` — `@github-companion/landing`, Next.js static export under
   `basePath: /companion.github.com`, deployed to GitHub Pages. See its
   `AGENTS.md`.

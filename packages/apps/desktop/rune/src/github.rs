@@ -245,6 +245,14 @@ impl Client {
                 .header("User-Agent", "github-companion-rune")
                 .send(body_text.as_bytes())
                 .map_err(|error| error.to_string())?,
+            "DELETE" => agent
+                .delete(&url)
+                .header("Authorization", &auth)
+                .header("Accept", "application/vnd.github+json")
+                .header("X-GitHub-Api-Version", "2022-11-28")
+                .header("User-Agent", "github-companion-rune")
+                .call()
+                .map_err(|error| error.to_string())?,
             _ => return Err(format!("unsupported GitHub REST method {method}")),
         };
         let status = response.status().as_u16();

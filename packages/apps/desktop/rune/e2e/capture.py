@@ -3,10 +3,11 @@
 
 Launches `e2e/mock_github.py` (canned API data — no real GitHub data) and runs
 the debug binary headlessly: Rune's ``--snap`` renders the view tree offscreen
-to PNG at a virtual timestamp, so no window, no Screen Recording permission,
-and no real display are needed. Theme is forced with RUNE_THEME=light|dark,
-the tab is deep-linked with GITHUB_COMPANION_VIEW, the API is pointed at the
-mock via GITHUB_API_BASE and GITHUB_TOKEN is a dummy (see src/state.rs).
+to PNG, while ``--realtime`` gives the local mock API time to answer, so no
+window, Screen Recording permission, or real display is needed. Theme is forced
+with RUNE_THEME=light|dark, the tab is deep-linked with GITHUB_COMPANION_VIEW,
+the API is pointed at the mock via GITHUB_API_BASE, and GITHUB_TOKEN is a dummy
+(see src/state.rs).
 
     python3 e2e/capture.py
 
@@ -36,9 +37,10 @@ SCENARIOS = [
     ("04-pull-requests", "pulls"),
     ("05-issues", "issues"),
     ("06-actions", "actions"),
-    ("07-cron", "cron"),
-    ("08-wrapped", "wrapped"),
-    ("09-following", "following"),
+    ("07-artifacts", "artifacts"),
+    ("08-cron", "cron"),
+    ("09-wrapped", "wrapped"),
+    ("10-following", "following"),
 ]
 
 SIZE = "1240x800"  # AppSpec window size (main.rs)
@@ -65,6 +67,8 @@ def run(binary: Path, theme: str, name: str, view: str | None,
         "--at", str(at),
         "--size", SIZE,
         "--scale", SCALE,
+        "--settle",
+        "--realtime",
     ]
     proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=180)
     if proc.returncode != 0 or not out.exists():

@@ -1,4 +1,5 @@
 pub mod actions;
+pub mod artifacts;
 pub mod common;
 pub mod connect;
 pub mod cron;

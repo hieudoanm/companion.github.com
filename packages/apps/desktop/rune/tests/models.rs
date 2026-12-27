@@ -1,6 +1,7 @@
 use github_companion_rune::models::{
-    ActionRun, ContributionDay, Issue, PullRequest, Repository, compute_wrapped, epoch_day,
-    format_compact, parse_issues, parse_pull_requests, parse_repositories, streaks, time_ago,
+    ActionRun, Artifact, ContributionDay, Issue, PullRequest, Repository, compute_wrapped,
+    epoch_day, format_bytes, format_compact, parse_artifacts, parse_issues, parse_pull_requests,
+    parse_repositories, streaks, time_ago, time_until,
 };
 use serde_json::json;
 
@@ -98,6 +99,39 @@ fn parses_issues_with_labels_and_comment_counts() {
 }
 
 #[test]
+fn parses_artifacts_with_run_metadata() {
+    let data = json!({
+        "total_count": 2,
+        "artifacts": [{
+            "id": 123,
+            "name": "coverage-report",
+            "size_in_bytes": 1_572_864,
+            "url": "https://api.github.com/repos/me/a/actions/artifacts/123",
+            "expired": false,
+            "created_at": "2026-01-02T03:04:05Z",
+            "expires_at": "2026-02-01T03:04:05Z",
+            "digest": "sha256:abcdef",
+            "workflow_run": {
+                "id": 456,
+                "head_branch": "feature/tests"
+            }
+        }, null]
+    });
+    let artifacts = parse_artifacts(&data, "me/a");
+    assert_eq!(artifacts.len(), 1);
+    assert_eq!(artifacts[0].key(), "me/a#123");
+    assert_eq!(artifacts[0].name, "coverage-report");
+    assert_eq!(artifacts[0].size_in_bytes, 1_572_864);
+    assert_eq!(artifacts[0].run_id, 456);
+    assert_eq!(
+        artifacts[0].run_url,
+        "https://github.com/me/a/actions/runs/456"
+    );
+    assert_eq!(artifacts[0].branch, "feature/tests");
+    assert_eq!(artifacts[0].digest, "sha256:abcdef");
+}
+
+#[test]
 fn search_matching_covers_each_dashboard_surface() {
     let repo = Repository {
         name_with_owner: "me/Companion".into(),
@@ -152,6 +186,24 @@ fn search_matching_covers_each_dashboard_surface() {
     assert!(run.matches_search("macos"));
     assert!(run.matches_search("push"));
     assert!(!run.matches_search("missing"));
+
+    let artifact = Artifact {
+        id: 123,
+        repo: "me/companion".into(),
+        name: "coverage-report".into(),
+        size_in_bytes: 1_572_864,
+        run_id: 456,
+        branch: "main".into(),
+        digest: "sha256:abcdef".into(),
+        ..Artifact::default()
+    };
+    assert!(artifact.matches_search("coverage"));
+    assert!(artifact.matches_search("companion"));
+    assert!(artifact.matches_search("#123"));
+    assert!(artifact.matches_search("456"));
+    assert!(artifact.matches_search("active"));
+    assert!(artifact.matches_search("sha256"));
+    assert!(!artifact.matches_search("missing"));
 }
 
 #[test]
@@ -270,6 +322,9 @@ fn compact_format_is_stable() {
     assert_eq!(format_compact(999), "999");
     assert_eq!(format_compact(1_500), "1.5k");
     assert_eq!(format_compact(2_500_000), "2.5m");
+    assert_eq!(format_bytes(999), "999 B");
+    assert_eq!(format_bytes(1_536), "1.5 KB");
+    assert_eq!(format_bytes(1_572_864), "1.5 MB");
 }
 
 #[test]
@@ -280,4 +335,18 @@ fn time_ago_formats_github_timestamps() {
     assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 120), "2m ago");
     assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 7_200), "2h ago");
     assert_eq!(time_ago("2026-01-02T00:00:00Z", epoch + 172_800), "2d ago");
+    assert_eq!(time_until("not-a-date", 0), "not-a-date");
+    assert_eq!(time_until("2026-01-02T00:00:00Z", epoch), "expired");
+    assert_eq!(
+        time_until("2026-01-02T00:00:00Z", epoch - 120),
+        "expires in 2m"
+    );
+    assert_eq!(
+        time_until("2026-01-02T00:00:00Z", epoch - 7_200),
+        "expires in 2h"
+    );
+    assert_eq!(
+        time_until("2026-01-02T00:00:00Z", epoch - 172_800),
+        "expires in 2d"
+    );
 }

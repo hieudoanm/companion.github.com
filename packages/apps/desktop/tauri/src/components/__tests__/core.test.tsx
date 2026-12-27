@@ -72,6 +72,10 @@ describe('DashboardTabs', () => {
       'href',
       '/apps/dashboard/actions'
     );
+    expect(screen.getByRole('link', { name: 'Artifacts' })).toHaveAttribute(
+      'href',
+      '/apps/dashboard/artifacts'
+    );
   });
 });
 

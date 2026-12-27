@@ -1,4 +1,6 @@
-use github_companion_rune::models::{ActionRun, Issue, PullRequest, Repository, WrappedStats};
+use github_companion_rune::models::{
+    ActionRun, Artifact, Issue, PullRequest, Repository, WrappedStats,
+};
 use github_companion_rune::state::{Screen, State, View};
 use github_companion_rune::{theme, view};
 
@@ -51,6 +53,20 @@ fn main_state() -> State {
         runners: vec![("macos-latest".into(), 1)],
         ..ActionRun::default()
     }]);
+    state.artifacts = Some(vec![Artifact {
+        id: 9,
+        repo: "octocat/companion".into(),
+        name: "coverage-report".into(),
+        size_in_bytes: 1_572_864,
+        run_id: 1,
+        run_url: "https://github.com/octocat/companion/actions/runs/1".into(),
+        branch: "main".into(),
+        expired: false,
+        created_at: "2026-01-02T03:04:05Z".into(),
+        expires_at: "2026-02-01T03:04:05Z".into(),
+        digest: "sha256:abcdef".into(),
+        ..Artifact::default()
+    }]);
     state.wrapped = Some(WrappedStats {
         login: "octocat".into(),
         total_contributions: 100,
@@ -87,6 +103,7 @@ fn every_main_view_builds_in_both_modes() {
         View::PullRequests,
         View::Issues,
         View::Actions,
+        View::Artifacts,
         View::Cron,
         View::Wrapped,
         View::Following,
@@ -108,6 +125,7 @@ fn filtered_dashboard_views_build_with_matches_and_empty_results() {
             View::PullRequests,
             View::Issues,
             View::Actions,
+            View::Artifacts,
         ] {
             let mut state = main_state();
             state.view = app_view;
@@ -116,6 +134,7 @@ fn filtered_dashboard_views_build_with_matches_and_empty_results() {
                 View::PullRequests => state.pulls_filter.text = query.into(),
                 View::Issues => state.issues_filter.text = query.into(),
                 View::Actions => state.actions_filter.text = query.into(),
+                View::Artifacts => state.artifacts_filter.text = query.into(),
                 _ => {}
             }
             let kit = theme::github_kit(true);

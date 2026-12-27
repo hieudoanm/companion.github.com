@@ -4,7 +4,8 @@ use serde_json::json;
 
 use crate::github::{Client, ISSUES_QUERY, PULLS_QUERY, REPOS_QUERY, WRAPPED_QUERY};
 use crate::models::{
-    ActionRun, compute_wrapped, parse_issues, parse_pull_requests, parse_repositories,
+    ActionRun, Artifact, compute_wrapped, parse_artifacts, parse_issues, parse_pull_requests,
+    parse_repositories,
 };
 use crate::state::{MergeResult, Screen, State};
 
@@ -51,6 +52,7 @@ pub fn load_all(state: &mut State) {
     fetch_pull_requests(state);
     fetch_issues(state);
     fetch_actions(state);
+    fetch_artifacts(state);
     fetch_wrapped(state);
 }
 
@@ -376,6 +378,103 @@ pub fn fetch_actions(state: &mut State) {
     });
 }
 
+fn repo_artifacts(token: &str, repo: &str) -> Vec<Artifact> {
+    let client = Client::new(token);
+    let first_path = format!("/repos/{repo}/actions/artifacts?per_page=100&page=1");
+    let Ok(first) = client.rest("GET", &first_path, None) else {
+        return Vec::new();
+    };
+    let mut artifacts = parse_artifacts(&first, repo);
+    let total = first["total_count"]
+        .as_u64()
+        .unwrap_or(artifacts.len() as u64)
+        .max(artifacts.len() as u64);
+    let pages = total.saturating_add(99) / 100;
+    for page in 2..=pages {
+        let path = format!("/repos/{repo}/actions/artifacts?per_page=100&page={page}");
+        let Ok(value) = client.rest("GET", &path, None) else {
+            break;
+        };
+        let page_artifacts = parse_artifacts(&value, repo);
+        let count = page_artifacts.len();
+        artifacts.extend(page_artifacts);
+        if count < 100 {
+            break;
+        }
+    }
+    artifacts
+}
+
+fn fetch_artifacts_sync(token: &str) -> Result<Vec<Artifact>, String> {
+    let client = Client::new(token);
+    let repos_value = client.rest(
+        "GET",
+        "/user/repos?per_page=100&sort=pushed&direction=desc&affiliation=owner",
+        None,
+    )?;
+    let repos: Vec<String> = repos_value
+        .as_array()
+        .map(|repos| {
+            repos
+                .iter()
+                .filter_map(|repo| repo["full_name"].as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let mut artifacts = Vec::new();
+    for batch in repos.chunks(8) {
+        let mut batched = thread::scope(|scope| {
+            let handles: Vec<_> = batch
+                .iter()
+                .map(|repo| {
+                    let token = token.to_string();
+                    let repo = repo.clone();
+                    scope.spawn(move || repo_artifacts(&token, &repo))
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|handle| handle.join().unwrap_or_default())
+                .collect::<Vec<_>>()
+        });
+        for repo_artifacts in batched.drain(..) {
+            artifacts.extend(repo_artifacts);
+        }
+    }
+    artifacts.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+    Ok(artifacts)
+}
+
+pub fn fetch_artifacts(state: &mut State) {
+    if state.token.is_empty() {
+        return;
+    }
+    state.artifacts_request = state.artifacts_request.wrapping_add(1);
+    let request = state.artifacts_request;
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.artifacts_loading = true;
+    state.artifacts_error.clear();
+    let _ = rune::task::spawn("github artifacts", move || {
+        let result = fetch_artifacts_sync(&token);
+        handle.update_if(move |state, _| {
+            if state.session_id != session || state.artifacts_request != request {
+                return false;
+            }
+            state.artifacts_loading = false;
+            match result {
+                Ok(artifacts) => state.artifacts = Some(artifacts),
+                Err(error) => state.artifacts_error = error,
+            }
+            true
+        });
+    });
+}
+
 pub fn fetch_wrapped(state: &mut State) {
     if state.token.is_empty() {
         return;
@@ -413,6 +512,7 @@ pub fn refresh_current(state: &mut State) {
         crate::state::View::PullRequests => refresh_pull_requests(state),
         crate::state::View::Issues => refresh_issues(state),
         crate::state::View::Actions => fetch_actions(state),
+        crate::state::View::Artifacts => fetch_artifacts(state),
         crate::state::View::Wrapped => fetch_wrapped(state),
         crate::state::View::Overview => load_all(state),
         crate::state::View::Following | crate::state::View::Cron => {}
@@ -552,6 +652,62 @@ pub fn close_issue(state: &mut State, index: usize, reason: &'static str) {
                 state.notice = format!("Closed {key}");
             } else {
                 state.notice = format!("{key}: {}", close.1);
+            }
+            true
+        });
+    });
+}
+
+pub fn delete_artifact(state: &mut State, index: usize) {
+    let Some(artifact) = state
+        .artifacts
+        .as_ref()
+        .and_then(|artifacts| artifacts.get(index))
+        .cloned()
+    else {
+        return;
+    };
+    let key = artifact.key();
+    let session = state.session_id;
+    let token = state.token.clone();
+    let Some(handle) = state.handle.clone() else {
+        return;
+    };
+    state.artifact_delete_confirmation = None;
+    state.deleting_artifact = Some(key.clone());
+    state.artifact_results.insert(
+        key.clone(),
+        MergeResult {
+            ok: false,
+            message: "deleting…".into(),
+        },
+    );
+    let _ = rune::task::spawn("github artifact delete", move || {
+        let path = format!("/repos/{}/actions/artifacts/{}", artifact.repo, artifact.id);
+        let result = Client::new(token).rest("DELETE", &path, None);
+        handle.update_if(move |state, _| {
+            if state.session_id != session {
+                return false;
+            }
+            state.deleting_artifact = None;
+            match result {
+                Ok(_) => {
+                    if let Some(artifacts) = &mut state.artifacts {
+                        artifacts.retain(|item| item.key() != key);
+                    }
+                    state.artifact_results.remove(&key);
+                    state.notice = format!("Deleted artifact {key}");
+                }
+                Err(error) => {
+                    state.artifact_results.insert(
+                        key.clone(),
+                        MergeResult {
+                            ok: false,
+                            message: error.clone(),
+                        },
+                    );
+                    state.notice = format!("{key}: {error}");
+                }
             }
             true
         });

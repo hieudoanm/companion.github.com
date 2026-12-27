@@ -72,6 +72,11 @@ const PAGES = [
     ready: 'macOS job',
   },
   {
+    path: '/apps/dashboard/artifacts/',
+    name: 'dashboard-artifacts',
+    ready: 'coverage-report',
+  },
+  {
     path: '/apps/wrapped/',
     name: 'wrapped',
     ready: 'Total contributions',

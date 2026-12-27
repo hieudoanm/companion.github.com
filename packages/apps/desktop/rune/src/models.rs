@@ -174,6 +174,72 @@ impl ActionRun {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct Artifact {
+    pub id: u64,
+    pub repo: String,
+    pub name: String,
+    pub size_in_bytes: u64,
+    pub url: String,
+    pub run_id: u64,
+    pub run_url: String,
+    pub expired: bool,
+    pub created_at: String,
+    pub expires_at: String,
+    pub branch: String,
+    pub digest: String,
+}
+
+impl Artifact {
+    pub fn key(&self) -> String {
+        format!("{}#{}", self.repo, self.id)
+    }
+
+    pub fn matches_search(&self, query: &str) -> bool {
+        let query = query.trim().to_lowercase();
+        let id = self.id.to_string();
+        let hash_id = format!("#{}", self.id);
+        let run_id = self.run_id.to_string();
+        let size = format_bytes(self.size_in_bytes);
+        query.is_empty()
+            || [
+                self.repo.as_str(),
+                self.name.as_str(),
+                id.as_str(),
+                hash_id.as_str(),
+                run_id.as_str(),
+                self.branch.as_str(),
+                if self.expired { "expired" } else { "active" },
+                self.digest.as_str(),
+                size.as_str(),
+            ]
+            .iter()
+            .any(|part| part.to_lowercase().contains(&query))
+    }
+}
+
+pub fn format_bytes(bytes: u64) -> String {
+    if bytes < 1024 {
+        return format!("{bytes} B");
+    }
+    let units = ["KB", "MB", "GB", "TB"];
+    let mut value = bytes as f64;
+    let mut unit = "B";
+    for next in units {
+        if value < 1024.0 {
+            break;
+        }
+        value /= 1024.0;
+        unit = next;
+    }
+    let formatted = if value >= 10.0 {
+        format!("{value:.0}")
+    } else {
+        format!("{value:.1}")
+    };
+    format!("{} {unit}", formatted.trim_end_matches(".0"))
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct ContributionDay {
     pub date: String,
     pub count: u64,
@@ -330,6 +396,42 @@ pub fn parse_issues(data: &Value) -> Vec<Issue> {
         .unwrap_or_default()
 }
 
+pub fn parse_artifacts(data: &Value, repo: &str) -> Vec<Artifact> {
+    data["artifacts"]
+        .as_array()
+        .map(|artifacts| {
+            artifacts
+                .iter()
+                .filter(|node| !node.is_null() && node["id"].as_u64().is_some())
+                .map(|node| {
+                    let run_id = node["workflow_run"]["id"].as_u64().unwrap_or(0);
+                    Artifact {
+                        id: value_u64(node, "id"),
+                        repo: repo.into(),
+                        name: value_string(node, "name"),
+                        size_in_bytes: value_u64(node, "size_in_bytes"),
+                        url: value_string(node, "url"),
+                        run_id,
+                        run_url: if run_id == 0 {
+                            format!("https://github.com/{repo}/actions")
+                        } else {
+                            format!("https://github.com/{repo}/actions/runs/{run_id}")
+                        },
+                        expired: node["expired"].as_bool().unwrap_or(false),
+                        created_at: value_string(node, "created_at"),
+                        expires_at: value_string(node, "expires_at"),
+                        branch: node["workflow_run"]["head_branch"]
+                            .as_str()
+                            .unwrap_or_default()
+                            .into(),
+                        digest: value_string(node, "digest"),
+                    }
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 fn days_from_civil(mut year: i64, month: i64, day: i64) -> i64 {
     year -= i64::from(month <= 2);
     let era = if year >= 0 { year } else { year - 399 } / 400;
@@ -377,6 +479,30 @@ pub fn time_ago_now(iso: &str) -> String {
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |duration| duration.as_secs());
     time_ago(iso, now)
+}
+
+pub fn time_until(iso: &str, now_epoch_seconds: u64) -> String {
+    let Some(then) = iso_epoch_seconds(iso) else {
+        return iso.to_string();
+    };
+    if then <= now_epoch_seconds {
+        return "expired".into();
+    }
+    let seconds = then - now_epoch_seconds;
+    if seconds < 3_600 {
+        format!("expires in {}m", (seconds / 60).max(1))
+    } else if seconds < 86_400 {
+        format!("expires in {}h", seconds / 3_600)
+    } else {
+        format!("expires in {}d", seconds / 86_400)
+    }
+}
+
+pub fn time_until_now(iso: &str) -> String {
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |duration| duration.as_secs());
+    time_until(iso, now)
 }
 
 pub fn streaks(days: &[ContributionDay]) -> (u64, u64) {

@@ -6,6 +6,8 @@ Serves the REST + GraphQL surface the Rune app consumes:
   - GET  /user               -> login for token validation
   - GET  /user/repos         -> repo list for the Actions sweep
   - GET  /repos/{o}/{r}/actions/runs[/{id}/jobs] -> canned workflow runs
+  - GET  /repos/{o}/{r}/actions/artifacts       -> canned workflow artifacts
+  - DELETE /repos/{o}/{r}/actions/artifacts/{id} -> deleted ack
   - PUT  /repos/{o}/{r}/pulls/{n}/merge         -> merged ack
   - PATCH /repos/{o}/{r}/issues/{n}              -> closed ack
 
@@ -16,7 +18,7 @@ import argparse
 import json
 import random
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOGIN = "mockdev"
@@ -79,6 +81,36 @@ ISSUES = [
      "labels": {"nodes": [{"name": "documentation", "color": "0075ca"}]}},
 ]
 
+
+def iso_days_from_now(days: int) -> str:
+    at = datetime.now(timezone.utc) + timedelta(days=days)
+    return at.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+ARTIFACTS_BY_REPO = {
+    "mockdev/open-sandbox": [
+        {"id": 501, "name": "coverage-report", "size_in_bytes": 1_572_864,
+         "url": "https://api.github.com/repos/mockdev/open-sandbox/actions/artifacts/501",
+         "archive_download_url": "https://api.github.com/repos/mockdev/open-sandbox/actions/artifacts/501/zip",
+         "expired": False, "created_at": "2026-02-14T08:05:00Z", "expires_at": iso_days_from_now(28),
+         "updated_at": "2026-02-14T08:06:00Z", "digest": "sha256:501coverage",
+         "workflow_run": {"id": 101, "head_branch": "main", "head_sha": "0123456789abcdef"}},
+        {"id": 502, "name": "desktop-smoke-video", "size_in_bytes": 10_485_760,
+         "url": "https://api.github.com/repos/mockdev/open-sandbox/actions/artifacts/502",
+         "archive_download_url": "https://api.github.com/repos/mockdev/open-sandbox/actions/artifacts/502/zip",
+         "expired": True, "created_at": "2026-01-20T08:05:00Z", "expires_at": "2026-02-14T08:05:00Z",
+         "updated_at": "2026-01-20T08:06:00Z", "digest": "sha256:502video",
+         "workflow_run": {"id": 102, "head_branch": "release/1.2", "head_sha": "abcdef0123456789"}},
+    ],
+    "mockdev/api-playground": [
+        {"id": 601, "name": "contract-results", "size_in_bytes": 262_144,
+         "url": "https://api.github.com/repos/mockdev/api-playground/actions/artifacts/601",
+         "archive_download_url": "https://api.github.com/repos/mockdev/api-playground/actions/artifacts/601/zip",
+         "expired": False, "created_at": "2026-02-13T08:05:00Z", "expires_at": iso_days_from_now(17),
+         "updated_at": "2026-02-13T08:06:00Z", "digest": "sha256:601contract",
+         "workflow_run": {"id": 101, "head_branch": "feature/artifacts", "head_sha": "fedcba9876543210"}},
+    ],
+}
 
 
 def contribution_calendar(weeks: int = 40):
@@ -153,7 +185,7 @@ def repos_data():
     nodes = []
     for r in REPOS:
         node = dict(r)
-        node["defaultBranchRef"] = {"target": {"statusCheckRollup": r.pop("statusCheckRollup")}}
+        node["defaultBranchRef"] = {"target": {"statusCheckRollup": r["statusCheckRollup"]}}
         nodes.append(node)
     return {"data": {"viewer": {"repositories": {"nodes": nodes}}}}
 
@@ -166,7 +198,7 @@ def pulls_data(body):
             "pageInfo": {"hasNextPage": False, "endCursor": None},
             "nodes": [
                 {k: v for k, v in p.items()} | {
-                    "commits": {"nodes": [{"commit": {"statusCheckRollup": p.pop("statusCheckRollup")}}]},
+                    "commits": {"nodes": [{"commit": {"statusCheckRollup": p["statusCheckRollup"]}}]},
                 }
                 for p in [dict(p) for p in PULLS]
             ],
@@ -211,6 +243,10 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"login": LOGIN, "id": 1, "name": "Mock Developer"})
         elif path == "/user/repos":
             self._json([{"full_name": r["nameWithOwner"]} for r in REPOS])
+        elif re.fullmatch(r"/repos/[^/]+/[^/]+/actions/artifacts", path):
+            repo = "/".join(path.split("/")[2:4])
+            artifacts = ARTIFACTS_BY_REPO.get(repo, [])
+            self._json({"total_count": len(artifacts), "artifacts": artifacts})
         elif re.fullmatch(r"/repos/[^/]+/[^/]+/actions/runs/\d+/jobs", path):
             self._json({"jobs": [{"labels": ["macos-latest", "ubuntu-latest"]}]})
         elif re.fullmatch(r"/repos/[^/]+/[^/]+/actions/runs", path):
@@ -246,6 +282,14 @@ class Handler(BaseHTTPRequestHandler):
         self.rfile.read(length)
         self._json({"merged": True, "message": "Pull Request successfully merged",
                     "sha": "0123456789abcdef0123456789abcdef01234567"})
+
+    def do_DELETE(self):  # noqa: N802
+        path = self.path.split("?")[0].rstrip("/")
+        if re.fullmatch(r"/repos/[^/]+/[^/]+/actions/artifacts/\d+", path):
+            self.send_response(204)
+            self.end_headers()
+        else:
+            self._json({"message": "Not Found"}, 404)
 
     def log_message(self, *args):
         pass
