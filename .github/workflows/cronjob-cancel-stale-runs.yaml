@@ -42,6 +42,11 @@ jobs:
           # enables the fleet-wide sweep. Without it the job falls back to
           # github.token, which can only cancel runs inside this repository.
           GH_TOKEN: ${{ secrets.FLEET_TOKEN || github.token }}
+          HAS_FLEET_TOKEN: ${{ secrets.FLEET_TOKEN != '' }}
           OWNER: hieudoanm
           DRY_RUN: ${{ inputs.dry-run || 'false' }}
-        run: jobs/cancel-stale-runs.sh
+        run: |
+          if [ "$HAS_FLEET_TOKEN" != "true" ]; then
+            export REPO="${GITHUB_REPOSITORY#*/}"
+          fi
+          jobs/cancel-stale-runs.sh

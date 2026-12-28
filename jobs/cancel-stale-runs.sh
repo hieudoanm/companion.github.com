@@ -13,12 +13,13 @@
 #
 # Optional env:
 #   OWNER    — user/org to scan (default: hieudoanm)
+#   REPO     — scan only this repository instead of the whole owner fleet
 #   DRY_RUN=1 — report without cancelling
 
 set -euo pipefail
 
 OWNER="${OWNER:-hieudoanm}"
-DRY_RUN="${DRY_RUN:-0}"
+case "${DRY_RUN:-0}" in 1|true) DRY_RUN=1 ;; *) DRY_RUN=0 ;; esac
 
 for tool in gh jq; do
   command -v "$tool" >/dev/null 2>&1 || {
@@ -44,10 +45,14 @@ cancel_run() {
   return 0
 }
 
-repos="$(
-  gh api "users/${OWNER}/repos?per_page=100" --paginate \
-    --jq '.[] | select(.fork == false and .private == false) | .name' | sort
-)"
+if [[ -n "${REPO:-}" ]]; then
+  repos="$REPO"
+else
+  repos="$(
+    gh api "users/${OWNER}/repos?per_page=100" --paginate \
+      --jq '.[] | select(.fork == false and .private == false) | .name' | sort
+  )"
+fi
 
 repo_count=$(grep -c . <<<"$repos" || true)
 
