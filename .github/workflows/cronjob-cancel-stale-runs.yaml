@@ -1,0 +1,47 @@
+name: Cronjob / Cancel Stale Runs
+
+on:
+  schedule:
+    # Hourly at minute 17 — off the top-of-hour congestion most cron jobs use.
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Report without cancelling
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: cronjob-cancel-stale-runs
+  cancel-in-progress: true
+
+jobs:
+  sweep:
+    name: Sweep stale runs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'node'
+
+      - name: Cancel stale runs
+        env:
+          # FLEET_TOKEN (a fine-grained PAT with actions:write on all repos)
+          # enables the fleet-wide sweep. Without it the job falls back to
+          # github.token, which can only cancel runs inside this repository.
+          GH_TOKEN: ${{ secrets.FLEET_TOKEN || github.token }}
+          OWNER: hieudoanm
+          DRY_RUN: ${{ inputs.dry-run || 'false' }}
+        run: jobs/cancel-stale-runs.sh
