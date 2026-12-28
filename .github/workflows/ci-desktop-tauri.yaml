@@ -90,7 +90,7 @@ jobs:
           librsvg2-dev libxdo-dev libssl-dev cmake
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@v2.91.11
+        uses: taiki-e/install-action@v2.91.12
         with:
           tool: cargo-llvm-cov
 
