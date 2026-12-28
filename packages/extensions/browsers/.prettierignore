@@ -1,8 +1,0 @@
-.next
-coverage
-node_modules
-public
-src-tauri
-
-# Generated Safari web-extension resources
-safari/Resources/

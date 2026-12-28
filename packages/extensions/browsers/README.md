@@ -36,36 +36,51 @@ surface.
 
 ## Development
 
+Run from this directory after installing workspace dependencies:
+
 ```bash
-pnpm install
-pnpm typecheck
-pnpm test             # vitest + v8 coverage; 80% thresholds
-pnpm lint:check
-pnpm format:check
-pnpm build            # → dist/v2 + dist/v3, then packaged artifacts
-make lint             # web-ext lint both builds
-make zip xpi crx      # → download/ artifacts
+make build           # webpack → typescript/dist/v2 + typescript/dist/v3
+make package         # + download/github-companion-v{2,3}.{zip,xpi,crx}
+make safari          # macOS: package the Swift/Safari wrapper
+make typecheck
+make test            # vitest + v8 coverage; 80% thresholds
+make lint-check
+make format-check
 ```
 
-Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
-`.zip` / `.xpi` / `.crx` from `download/`.
+Load `typescript/dist/v3` unpacked via `chrome://extensions`, or install the
+packaged `.zip` / `.xpi` / `.crx` from `download/`.
 
-## Layout
+### Layout
 
-- `src/content/index.ts` — bootstraps the floating widget, click interceptor,
-  repo-page enhancer, and profile repositories-list badge injector
-- `src/features/floating-widget/widget.ts` — Shadow DOM floating controls
-- `src/features/open-in-new-tab/links.ts` — GitHub link and widget-host
-  detection (pure, unit-tested)
-- `src/features/repo-tools/repo.ts` — path parsing (`/{owner}/{repo}`,
-  profile/org repos tab) + URL builders (pure)
-- `src/features/repo-tools/ci.ts` — workflow-run → badge-state mapping (pure)
-- `src/settings/storage.ts` — `storage.sync` `enabled` flag helpers and change
-  listener
-- `src/shared/extension-api.ts` — Chrome callback/Firefox promise storage
-  compatibility helpers
-- `src/shared/kv.ts` — `storage.local` get/set helpers for the CI cache
-- `src/shared/logger.ts` — production-aware prefixed logging
-- `src/**/__tests__/` — colocated Vitest/jsdom unit tests
-- `public/manifest/v2|v3` — per-variant manifests
-- `webpack.config.ts` — dual build → `dist/v2` + `dist/v3`
+```
+typescript/
+  Makefile               MV2/MV3 webpack build + zip/xpi/crx packaging
+  webpack.config.ts      dual build → dist/v2 + dist/v3
+  vitest.config.mts      80% coverage thresholds
+  public/manifest/{v2,v3}/manifest.json
+  public/icons/          PNG sizes + svg
+  src/
+    content/index.ts     click interceptor, repo/profile enhancers, widget boot
+    features/
+      floating-widget/   Shadow DOM in-page status/control panel
+      open-in-new-tab/   GitHub link and widget-host detection (pure)
+      repo-tools/        repo path parsing + CI badge state (pure)
+    settings/storage.ts  chrome.storage.sync enabled flag
+    shared/              cross-browser storage, cache, logger
+  dist/v2 dist/v3        built extensions (gitignored)
+swift/                   SwiftUI host app + Safari web-extension wrapper
+  Makefile               Safari .app/.appex packaging
+  project.yml            xcodegen source for the Xcode project
+  App/                   SwiftUI host app
+  Handler/               SafariWebExtensionHandler
+  Resources/             generated copy of typescript/dist/v3 — do not edit
+download/                final shared artifacts (gitignored)
+```
+
+Dependency direction is one-way and artifact-based:
+`typescript/src → typescript/dist/v3 → swift/Resources → Safari .appex/.app`.
+
+## License
+
+MIT

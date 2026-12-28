@@ -49,7 +49,9 @@ and [Following](packages/apps/desktop/tauri/screenshots/09-following.png).
 companion.github.com/
 ├── packages/
 │   ├── extensions/
-│   │   └── browsers/   # @github-companion/browser — the extension (MV2 + MV3)
+│   │   └── browsers/   # @github-companion/browser workspace
+│   │       ├── typescript/  # webpack extension (MV2 + MV3)
+│   │       └── swift/       # Safari wrapper
 │   ├── apps/
 │   │   └── desktop/
 │   │       ├── tauri/  # @github-companion/desktop-tauri — Next.js + Tauri apps
@@ -68,8 +70,8 @@ companion.github.com/
 
 ```bash
 pnpm install
-pnpm --filter @github-companion/browser build     # extension → dist/v2 + dist/v3
-pnpm --filter @github-companion/browser package   # + download/*.zip + *.xpi + *.crx
+pnpm --filter @github-companion/browser build     # extension → typescript/dist/v2 + dist/v3
+pnpm --filter @github-companion/browser package   # + download/github-companion-v*.{zip,xpi,crx}
 ```
 
 Install from a release instead:

@@ -7,7 +7,7 @@ See the package `AGENTS.md` for detailed conventions.
 - **Privacy invariant:** no remote code, analytics, or telemetry — content
   scripts use only Web Extension APIs.
 - **Production stripping:** debug logging self-strips to warn/error — keep
-  `src/shared/logger.ts` behaviour.
+  `typescript/src/shared/logger.ts` behaviour.
 - **Manifest sync:** keep name/version/description in sync across `manifest/v2`
   and `manifest/v3`.
 - **Cheap content script:** matches `<all_urls>` — interception must stay cheap
@@ -22,7 +22,7 @@ See the package `AGENTS.md` for detailed conventions.
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 pnpm --filter @github-companion/browser package   # dist + zip/xpi/crx
-cd packages/extensions/browsers && make lint     # web-ext lint dist/v2+v3
+cd packages/extensions/browsers/typescript && pnpm exec web-ext lint --source-dir dist/v2
 ```
 
 ## Install
@@ -35,7 +35,7 @@ cd packages/extensions/browsers && make lint     # web-ext lint dist/v2+v3
 ## Assets
 
 `assets/svg-to-png.sh` renders PNGs; `assets/sync-assets.sh` copies branding
-into consumers (extension `public/icons/`).
+into consumers (extension `typescript/public/icons/`).
 
 ## Debugging
 

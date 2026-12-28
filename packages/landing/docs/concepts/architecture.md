@@ -11,31 +11,34 @@ workspace alongside it. Everything is local-first: the extension and apps call
 
 ## Repository layout
 
-| Path                           | Contents                                                                   |
-| ------------------------------ | -------------------------------------------------------------------------- |
-| `packages/extensions/browsers` | `@github-companion/browser` — GitHub Companion, dual MV2/MV3 webpack build |
-| `packages/landing`             | `@github-companion/landing` — Next.js 16 static export → GitHub Pages      |
-| `crates/github-core`           | GitHub API client (REST + GraphQL), models, doc templates                  |
-| `crates/github-cli`            | `github` binary: dashboard TUI, repos, pulls, merge, docs, languages       |
-| `scripts/`                     | `install.sh` / `install-local.sh` release and local installers             |
-| `assets/`                      | Branding SVG sources                                                       |
+| Path                           | Contents                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| `packages/extensions/browsers` | `@github-companion/browser` — TypeScript extension + Swift Safari wrapper |
+| `packages/landing`             | `@github-companion/landing` — Next.js 16 static export → GitHub Pages     |
+| `crates/github-core`           | GitHub API client (REST + GraphQL), models, doc templates                 |
+| `crates/github-cli`            | `github` binary: dashboard TUI, repos, pulls, merge, docs, languages      |
+| `scripts/`                     | `install.sh` / `install-local.sh` release and local installers            |
+| `assets/`                      | Branding SVG sources                                                      |
 
 ## Extension pipeline
 
-The extension is dependency-free TypeScript compiled per-variant by webpack:
+The extension is dependency-free TypeScript compiled per-variant by webpack in
+`packages/extensions/browsers/typescript`:
 
-- `src/content/index.ts` — click interceptor plus the repo-page and profile-list
-  enhancers
-- `src/features/open-in-new-tab/links.ts` — pure `isGitHubUrl` /
+- `typescript/src/content/index.ts` — click interceptor plus the repo-page and
+  profile-list enhancers
+- `typescript/src/features/open-in-new-tab/links.ts` — pure `isGitHubUrl` /
   `isGitHubWidgetUrl` / `githubUrlFromAnchor` classification, unit-tested
-- `src/features/repo-tools/` — repo URL parsing and CI badge state
-- `src/features/floating-widget/` — in-page enable/disable controls persisted in
-  `storage.sync`, visible only on `github.com`, `github.io`, and
+- `typescript/src/features/repo-tools/` — repo URL parsing and CI badge state
+- `typescript/src/features/floating-widget/` — in-page enable/disable controls
+  persisted in `storage.sync`, visible only on `github.com`, `github.io`, and
   `githubusercontent.com` hosts; there is no toolbar popup
 
-Two artifacts come out of one build: `dist/v3` (MV3, Chrome/Edge/Firefox ≥ 109)
-and `dist/v2` (MV2, legacy browsers). Packaged as
-`github-companion-v{2,3}.{zip,xpi,crx}`.
+Two artifacts come out of one build: `typescript/dist/v3` (MV3,
+Chrome/Edge/Firefox ≥ 109) and `typescript/dist/v2` (MV2, legacy browsers). They
+are packaged as `github-companion-v{2,3}.{zip,xpi,crx}` in
+`packages/extensions/browsers/download`. The Swift wrapper in
+`packages/extensions/browsers/swift` consumes only the generated MV3 artifact.
 
 ## CLI
 

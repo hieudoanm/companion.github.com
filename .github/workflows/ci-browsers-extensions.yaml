@@ -13,7 +13,9 @@ permissions:
   workflow_dispatch:
 
 concurrency:
-  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-browsers-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,19 +42,19 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm typecheck
 
       - name: Lint
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm lint:check
 
       - name: Format check
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm format:check
 
       - name: Test
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm test
 
   extension-build:
@@ -78,35 +80,29 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build extension (webpack + zip/xpi/crx)
-        working-directory: packages/extensions/browsers
-        run: pnpm build
+      - name: Build extension (webpack)
+        working-directory: packages/extensions/browsers/typescript
+        run: make build
 
+      - name: Lint extension manifest (MV2)
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm exec web-ext lint --source-dir dist/v2
 
-      # Rename to github-companion-v{2,3}.<ext> — the names
-      # scripts/install.sh expects on the release.
-      - name: Stage release artifacts
-        run: |
-          mkdir -p release
-          for v in v2 v3; do
-            for ext in zip xpi crx; do
-              src="packages/extensions/browsers/download/$v/github-companion.$ext"
-              [ -f "$src" ] && cp "$src" "release/github-companion-$v.$ext"
-            done
-          done
-          ls -la release/
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make zip xpi crx
 
       - name: Upload extension build
         uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-extension
-          path: release/
+          path: packages/extensions/browsers/download
           if-no-files-found: error
           retention-days: 7
 
   safari-extension:
     name: Safari Extension
-    needs: extension-build
+    needs: extension-quality
     # macOS is required for the Safari .appex packaging step (xcodebuild).
     runs-on: macos-latest
     steps:
@@ -124,9 +120,9 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build extension (webpack + zip/xpi/crx)
-        working-directory: packages/extensions/browsers
-        run: pnpm build
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make package
       - name: Package Safari extension
         working-directory: packages/extensions/browsers
         run: make safari

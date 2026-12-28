@@ -30,7 +30,7 @@ usage() {
 Usage: install.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-tauri|--all] [DEST]
 
   --chrome     Download and unpack the MV3 extension
-               (v3/github-companion.zip) for
+               (github-companion-v3.zip) for
                Chrome/Edge/Chromium (default)
   --firefox    Download the MV3 extension (.xpi) for Firefox ≥ 109
   --legacy     Download the MV2 extension (.zip) for older browsers

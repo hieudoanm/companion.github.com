@@ -30,7 +30,7 @@ current tab away, losing scroll position and context.
 
 ## Surfaces
 
-- MV3 (`dist/v3`): Chrome, Edge, Chromium, Firefox ≥ 109.
-- MV2 (`dist/v2`): Firefox legacy / older Chrome.
-- Floating widget (`src/features/floating-widget/widget.ts`): enable toggle,
-  quick actions, status, and explainer copy. There is no toolbar popup.
+- MV3 (`typescript/dist/v3`): Chrome, Edge, Chromium, Firefox ≥ 109.
+- MV2 (`typescript/dist/v2`): Firefox legacy / older Chrome.
+- Floating widget (`typescript/src/features/floating-widget/widget.ts`): enable
+  toggle, quick actions, status, and explainer copy. There is no toolbar popup.

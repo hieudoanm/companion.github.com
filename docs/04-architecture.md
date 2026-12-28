@@ -1,46 +1,51 @@
 # 04 — Architecture
 
-- **`src/content/index.ts`** — capture-phase click interceptor on `<all_urls>`;
-  routes GitHub-link clicks to new tabs and bootstraps GitHub repo enhancers.
-- **`src/features/open-in-new-tab/links.ts`** — pure URL classification
-  (`isGitHubUrl`, `isGitHubWidgetUrl`, `githubUrlFromAnchor`); unit-tested.
-- **`src/settings/storage.ts`** — `isEnabled`/`setEnabled`/`onEnabledChanged`
-  over `storage.sync['enabled']`.
-- **`src/features/floating-widget/widget.ts`** — in-page Shadow DOM controls on
-  GitHub-hosted surfaces: toggle, quick actions, status, and explainer copy.
-- **`src/shared/logger.ts`** — debug logging, stripped to warn/error in
-  production.
-- **`public/manifest/v2|v3/`** — per-variant manifests.
-- **`webpack.config.ts`** — dual build → `dist/v2` + `dist/v3`; webpack emits
-  per-variant extension bundles.
-- **`Makefile`** — `build`/`package`/`zip`/`xpi`/`crx`/`lint` → `download/`
-  artifacts.
+- **`typescript/src/content/index.ts`** — capture-phase click interceptor on
+  `<all_urls>`; routes GitHub-link clicks to new tabs and bootstraps GitHub repo
+  enhancers.
+- **`typescript/src/features/open-in-new-tab/links.ts`** — pure URL
+  classification (`isGitHubUrl`, `isGitHubWidgetUrl`, `githubUrlFromAnchor`);
+  unit-tested.
+- **`typescript/src/settings/storage.ts`** — `isEnabled`/`setEnabled`/
+  `onEnabledChanged` over `storage.sync['enabled']`.
+- **`typescript/src/features/floating-widget/widget.ts`** — in-page Shadow DOM
+  controls on GitHub-hosted surfaces: toggle, quick actions, status, and
+  explainer copy.
+- **`typescript/src/shared/logger.ts`** — debug logging, stripped to warn/error
+  in production.
+- **`typescript/public/manifest/v2|v3/`** — per-variant manifests.
+- **`typescript/webpack.config.ts`** — dual build → `typescript/dist/v2` +
+  `typescript/dist/v3`; webpack emits per-variant extension bundles.
+- **`typescript/Makefile`** — TypeScript `build`/`package`/`zip`/`xpi`/`crx`
+  ownership → `download/` artifacts.
+- **`swift/Makefile`** — Safari wrapper packaging from the generated MV3 build.
 - **`assets/`** — branding SVGs; `svg-to-png.sh` + `sync-assets.sh`.
 
 ---
 
 ## Package
 
-`packages/extensions/browsers` — `@github-companion/browser`, dual MV2/MV3
-webpack build.
+`packages/extensions/browsers` — `@github-companion/browser` workspace. The
+TypeScript extension lives in `typescript/`; the Swift/Xcode Safari wrapper
+lives in `swift/` and consumes only the generated MV3 artifact.
 
 ## Modules
 
-| File                                     | Role                                           |
-| ---------------------------------------- | ---------------------------------------------- |
-| `src/content/index.ts`                   | Capture-phase click interceptor (`<all_urls>`) |
-| `src/features/open-in-new-tab/links.ts`  | Pure URL classification (unit-tested)          |
-| `src/settings/storage.ts`                | `enabled` over `storage.sync`                  |
-| `src/features/floating-widget/widget.ts` | In-page control widget                         |
-| `src/shared/logger.ts`                   | Debug logging (stripped in production)         |
-| `public/manifest/v2\|v3`                 | Per-variant manifests                          |
-| `webpack.config.ts`                      | Dual build → `dist/v2` + `dist/v3`             |
-| `Makefile`                               | build/package/zip/xpi/crx/lint                 |
+| File                                                | Role                                                     |
+| --------------------------------------------------- | -------------------------------------------------------- |
+| `typescript/src/content/index.ts`                   | Capture-phase click interceptor (`<all_urls>`)           |
+| `typescript/src/features/open-in-new-tab/links.ts`  | Pure URL classification (unit-tested)                    |
+| `typescript/src/settings/storage.ts`                | `enabled` over `storage.sync`                            |
+| `typescript/src/features/floating-widget/widget.ts` | In-page control widget                                   |
+| `typescript/src/shared/logger.ts`                   | Debug logging (stripped in production)                   |
+| `typescript/public/manifest/v2\|v3`                 | Per-variant manifests                                    |
+| `typescript/webpack.config.ts`                      | Dual build → `typescript/dist/v2` + `typescript/dist/v3` |
+| `typescript/Makefile` / `swift/Makefile`            | Split TypeScript/Safari build ownership                  |
 
 ## Data flow
 
 ```
-click anywhere ──► content/index.ts (capture phase)
+click anywhere ──► typescript/src/content/index.ts (capture phase)
                       │ isGitHubUrl(anchor)? && isEnabled()?
                       ▼
               open github.com link in new tab
@@ -53,7 +58,11 @@ click anywhere ──► content/index.ts (capture phase)
   telemetry.
 - **Pure feature libs:** URL parsing/classification and CI state mapping are
   side-effect-free for unit testing.
-- **Dual manifests:** one codebase → MV2 (`dist/v2`) + MV3 (`dist/v3`).
+- **Split build ownership:** `typescript/` owns the web-extension source,
+  webpack build, tests, manifests, and zip/xpi/crx artifacts; `swift/` owns the
+  Safari wrapper and consumes only `typescript/dist/v3`.
+- **Dual manifests:** one codebase → MV2 (`typescript/dist/v2`) + MV3
+  (`typescript/dist/v3`).
 - **Silent by default:** cheap content script; debug logs stripped in
   production.
 

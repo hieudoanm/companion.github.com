@@ -10,9 +10,9 @@ Product vision and scope for `companion.github.com` (GitHub Companion).
   new-tab keeps context, and local desktop surfaces make routine GitHub state
   easier to inspect without sending tokens to a backend.
 - **Surfaces:** `packages/extensions/browsers` (`@github-companion/browser`,
-  dual MV2/MV3 webpack build), `packages/apps/desktop/tauri`
-  (`@github-companion/desktop-tauri`, local-first desktop apps),
-  `packages/apps/desktop/rune` (native Rust/Rune desktop app),
+  split into a TypeScript/webpack extension and a Swift Safari wrapper),
+  `packages/apps/desktop/tauri` (`@github-companion/desktop-tauri`, local-first
+  desktop apps), `packages/apps/desktop/rune` (native Rust/Rune desktop app),
   `packages/landing` (marketing/downloads site), `assets/` branding,
   `scripts/install*.sh`.
 - **Scope boundary:** dependency-free — content scripts use only Web Extension

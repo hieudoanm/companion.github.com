@@ -21,28 +21,34 @@ details.
 
 ## Layout
 
-- `browsers/src/content/index.ts` — click interceptor, repo-page and
+- `browsers/typescript/src/content/index.ts` — click interceptor, repo-page and
   profile-list enhancers
-- `browsers/src/features/open-in-new-tab/` — `links.ts` pure URL helpers
-- `browsers/src/features/repo-tools/` — CI badge/repo-link injection
-- `browsers/src/features/floating-widget/` — in-page control widget
-- `browsers/src/{settings,shared}/` — settings storage, cross-browser storage
-  compatibility, cache, and logger
-- `browsers/dist/v2` + `dist/v3` — built bundles; `download/` — packaged
-  `github-companion-v{2,3}.{zip,xpi,crx}` artifacts
+- `browsers/typescript/src/features/open-in-new-tab/` — `links.ts` pure URL
+  helpers
+- `browsers/typescript/src/features/repo-tools/` — CI badge/repo-link injection
+- `browsers/typescript/src/features/floating-widget/` — in-page control widget
+- `browsers/typescript/src/{settings,shared}/` — settings storage, cross-browser
+  storage compatibility, cache, and logger
+- `browsers/typescript/dist/v2` + `browsers/typescript/dist/v3` — built bundles
+- `browsers/swift/` — Swift/Xcode Safari wrapper consuming only the generated
+  MV3 artifact
+- `browsers/download/` — packaged `github-companion-v{2,3}.{zip,xpi,crx}`
+  artifacts
 
 ## Commands
 
 Run inside `browsers/` (install from repo root first):
 
 ```bash
-pnpm typecheck && pnpm lint:check && pnpm test
-pnpm build            # lint/format + webpack -> dist/v2 + dist/v3 + artifacts
-make lint && make zip|xpi|crx   # web-ext lint + package artifacts
+make typecheck && make lint-check && make test
+make build            # webpack -> typescript/dist/v2 + typescript/dist/v3
+make package          # + download/github-companion-v{2,3}.{zip,xpi,crx}
+make safari           # macOS Swift/Xcode wrapper package
+(cd typescript && pnpm exec web-ext lint --source-dir dist/v2)
 ```
 
-Ships as **two variants**: MV3 (`dist/v3`, Chrome/Edge/Firefox ≥ 109) and MV2
-(`dist/v2`, Firefox legacy / older Chrome).
+Ships as **two variants**: MV3 (`typescript/dist/v3`, Chrome/Edge/Firefox ≥ 109)
+and MV2 (`typescript/dist/v2`, Firefox legacy / older Chrome).
 
 ## Conventions
 

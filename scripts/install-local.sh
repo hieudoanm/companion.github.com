@@ -18,6 +18,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BROWSER_DIR="$REPO_ROOT/packages/extensions/browsers"
+TYPESCRIPT_DIR="$BROWSER_DIR/typescript"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 
@@ -31,12 +32,12 @@ usage() {
 Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-tauri|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
-               download/v3/github-companion.zip for
+               download/github-companion-v3.zip for
                Chrome/Edge/Chromium (default)
   --firefox    Build the MV3 extension and install
-               download/v3/github-companion.xpi for Firefox ≥ 109
+               download/github-companion-v3.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
-               download/v2/github-companion.zip for older browsers
+               download/github-companion-v2.zip for older browsers
   --desktop-rune
                Build the native Rust/Rune app
                (packages/apps/desktop/rune) and install
@@ -86,11 +87,11 @@ build_extension() {
   log "Installing workspace dependencies (if needed)"
   (cd "$REPO_ROOT" && pnpm install --frozen-lockfile)
   log "Building extension package (webpack + dist + artifacts)"
-  # Add the package's node_modules/.bin to PATH so make can find tsc, webpack, etc.
-  (cd "$BROWSER_DIR" && PATH="$BROWSER_DIR/node_modules/.bin:$PATH" make package)
-  local xpi_v3="$BROWSER_DIR/download/v3/github-companion.xpi"
-  local zip_v3="$BROWSER_DIR/download/v3/github-companion.zip"
-  local zip_v2="$BROWSER_DIR/download/v2/github-companion.zip"
+  # Add the TypeScript package's node_modules/.bin to PATH so make can find tsc, webpack, etc.
+  (cd "$BROWSER_DIR" && PATH="$TYPESCRIPT_DIR/node_modules/.bin:$PATH" make package)
+  local xpi_v3="$BROWSER_DIR/download/github-companion-v3.xpi"
+  local zip_v3="$BROWSER_DIR/download/github-companion-v3.zip"
+  local zip_v2="$BROWSER_DIR/download/github-companion-v2.zip"
   [[ -f "$xpi_v3" ]] || die "Expected $xpi_v3 after make package"
   [[ -f "$zip_v3" ]] || die "Expected $zip_v3 after make package"
   [[ -f "$zip_v2" ]] || die "Expected $zip_v2 after make package"
@@ -102,7 +103,7 @@ install_chrome() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/.local/share/companion.github.com/chrome-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v3/github-companion.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/github-companion-v3.zip" -d "$dir"
   log "Unpacked extension to $dir"
   cat <<EOF
 
@@ -120,7 +121,7 @@ install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$BROWSER_DIR/download/v3/github-companion.xpi" \
+  cp "$BROWSER_DIR/download/github-companion-v3.xpi" \
     "$dir/github-companion-v3.xpi"
   log "Installed $dir/github-companion-v3.xpi"
   cat <<EOF
@@ -140,7 +141,7 @@ install_legacy() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/.local/share/companion.github.com/legacy-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v2/github-companion.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/github-companion-v2.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"
   cat <<EOF
 

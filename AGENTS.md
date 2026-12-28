@@ -10,8 +10,9 @@ badge.
 
 ## Structure
 
-- `packages/extensions/browsers` — `@github-companion/browser`, dual MV2/MV3
-  webpack build. See its `AGENTS.md`.
+- `packages/extensions/browsers` — `@github-companion/browser` workspace:
+  `typescript/` holds the dual MV2/MV3 webpack extension and `swift/` holds the
+  Safari wrapper. See its `AGENTS.md`.
 - `packages/apps/desktop/tauri` — `@github-companion/desktop-tauri`, Next.js
   static export + Tauri desktop shell for
   dashboard/pulls/issues/actions/artifacts/releases, Wrapped, and following
@@ -72,8 +73,10 @@ cd packages/apps/desktop/rune && cargo test      # native Rune app
 
 `pnpm typecheck` + `pnpm lint` + `pnpm test` + `pnpm build` green;
 `cargo fmt --check` + `cargo clippy --workspace --all-targets -- -D warnings`
-clean; `web-ext lint` clean on `dist/v2`; `make package` produces all artifacts.
-The Tauri desktop app additionally requires
+clean; `web-ext lint` clean on
+`packages/extensions/browsers/typescript/dist/v2`;
+`make -C packages/extensions/browsers package` produces all artifacts. The Tauri
+desktop app additionally requires
 `pnpm --filter @github-companion/desktop-tauri test:coverage` (80% thresholds)
 and, in its `src-tauri` directory,
 `cargo llvm-cov --lib --summary-only --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80`
