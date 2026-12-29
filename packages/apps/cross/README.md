@@ -1,4 +1,4 @@
-# packages/apps/desktop — GitHub Companion desktop apps
+# packages/apps/cross — GitHub Companion desktop apps
 
 Two desktop implementations of the GitHub Companion dashboards (repositories,
 pull requests, issues, Actions, artifacts, releases, Wrapped, categorized
