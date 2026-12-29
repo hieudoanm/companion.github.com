@@ -1,3 +1,5 @@
+mod figlet;
+
 mod cli;
 mod commands;
 mod docs;
@@ -11,6 +13,7 @@ use crate::cli::{Cli, Command};
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     match cli.command {
         Command::Dashboard => tui::dashboard().await,
