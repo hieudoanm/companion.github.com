@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "daisyui": "5.8.3",
-    "html-to-image": "2.3.64",
+    "html-to-image": "2.3.74",
     "marked": "18.4.5",
     "motion": "15.0.3",
     "next": "16.5.3",
@@ -41,7 +41,7 @@
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
