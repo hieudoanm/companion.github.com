@@ -11,7 +11,7 @@
 #   ./scripts/install-local.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-tauri|--all] [DEST]
 #
 #   --desktop-rune builds and installs the native Rust/Rune desktop app
-#   (packages/apps/desktop/rune) instead of a browser extension.
+#   (packages/apps/cross/rune) instead of a browser extension.
 #   --desktop-tauri builds and installs the Tauri desktop app as
 #   "GitHub Companion (Tauri).app" instead of a browser extension.
 set -euo pipefail
@@ -40,7 +40,7 @@ Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-ta
                download/github-companion-v2.zip for older browsers
   --desktop-rune
                Build the native Rust/Rune app
-               (packages/apps/desktop/rune) and install
+               (packages/apps/cross/rune) and install
                GitHub Companion.app
   --desktop-tauri
                Build the Tauri app
@@ -155,7 +155,7 @@ EOF
 
 # --- Desktop app (native Rust/Rune) -------------------------------------------
 install_desktop_rune() {
-  local rune_dir="$REPO_ROOT/packages/apps/desktop/rune"
+  local rune_dir="$REPO_ROOT/packages/apps/cross/rune"
   [ -f "$rune_dir/scripts/install-local.sh" ] ||
     die "Rune installer not found: $rune_dir/scripts/install-local.sh"
   bash "$rune_dir/scripts/install-local.sh"

@@ -68,7 +68,7 @@ See [`01-requirements.md`](01-requirements.md).
 | ------------------------------ | ------------------------------------------------------------------- |
 | `packages/extensions/browsers` | `@github-companion/browser` — TypeScript extension + Safari wrapper |
 | `packages/apps/desktop/tauri`  | `@github-companion/desktop-tauri` — Next.js + Tauri apps            |
-| `packages/apps/desktop/rune`   | Native Rust/Rune desktop app                                        |
+| `packages/apps/cross/rune`     | Native Rust/Rune desktop app                                        |
 | `packages/landing`             | `@github-companion/landing` — static marketing/downloads site       |
 | `assets/`                      | Branding SVG sources + sync scripts                                 |
 | `scripts/`                     | `install.sh` / `install-local.sh`                                   |

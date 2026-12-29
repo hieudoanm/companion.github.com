@@ -17,7 +17,7 @@ badge.
   static export + Tauri desktop shell for
   dashboard/pulls/issues/actions/artifacts/releases, Wrapped, and following
   apps. See its `AGENTS.md`.
-- `packages/apps/desktop/rune` — native Rust/Rune desktop implementation of the
+- `packages/apps/cross/rune` — native Rust/Rune desktop implementation of the
   same dashboard/pulls/issues/actions/artifacts/releases, Wrapped, and following
   surfaces; standalone crate with its own lockfile. See its `AGENTS.md`.
 - `packages/landing` — `@github-companion/landing`, Next.js static export under
@@ -49,7 +49,7 @@ pnpm --filter @github-companion/browser package   # dist + zip/xpi/crx artifacts
 cargo build --workspace && cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p github-cli -- dashboard             # TUI
 pnpm --filter @github-companion/desktop-tauri test:coverage
-cd packages/apps/desktop/rune && cargo test      # native Rune app
+cd packages/apps/cross/rune && cargo test      # native Rune app
 ```
 
 ## Conventions
@@ -82,4 +82,4 @@ and, in its `src-tauri` directory,
 `cargo llvm-cov --lib --summary-only --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80`
 (entry point excluded; testable shell at 80%+). The Rune app additionally
 requires `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`,
-and `cargo test` from `packages/apps/desktop/rune`.
+and `cargo test` from `packages/apps/cross/rune`.

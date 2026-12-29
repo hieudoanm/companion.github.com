@@ -1,4 +1,4 @@
-# packages/apps/desktop/rune — GitHub Companion
+# packages/apps/cross/rune — GitHub Companion
 
 Native Rust/Rune desktop implementation of the GitHub Companion dashboards. No
 webview: repositories, pull requests, issues, Actions, artifacts, releases, the

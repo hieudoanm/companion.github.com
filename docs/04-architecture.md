@@ -78,7 +78,7 @@ platform event loop so construction can be unit-tested with Tauri's mock
 runtime. macOS packaging produces `GitHub Companion.app` and the release DMG
 consumed by `scripts/install.sh --desktop-tauri`.
 
-`packages/apps/desktop/rune` implements the same product surfaces natively with
+`packages/apps/cross/rune` implements the same product surfaces natively with
 Rust, Rune, and rune-kit — no webview. It is a standalone crate outside the root
 Cargo workspace with its own lockfile. GitHub REST/GraphQL requests run on
 background workers and return through the app handle with generation checks; the

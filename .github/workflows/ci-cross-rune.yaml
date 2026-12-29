@@ -7,24 +7,24 @@ on:
   push:
     branches: ['master']
     paths:
-      - 'packages/apps/desktop/rune/**'
+      - 'packages/apps/cross/rune/**'
       - 'crates/**'
-      - '.github/workflows/ci-desktop-rune.yaml'
+      - '.github/workflows/ci-cross-rune.yaml'
       - 'assets/**'
       - 'scripts/**'
   pull_request:
     paths:
-      - 'packages/apps/desktop/rune/**'
+      - 'packages/apps/cross/rune/**'
       - 'crates/**'
-      - '.github/workflows/ci-desktop-rune.yaml'
+      - '.github/workflows/ci-cross-rune.yaml'
       - 'assets/**'
       - 'scripts/**'
   workflow_dispatch:
 
 concurrency:
   group:
-    ci-desktop-rune-${{ github.workflow }}-${{ github.event.pull_request.number
-    || github.ref }}
+    ci-cross-rune-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/apps/desktop/rune
+        working-directory: packages/apps/cross/rune
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -90,13 +90,13 @@ jobs:
         run: ovm component add --target "${{ matrix.target }}"
       - name: Package .app + DMG (macOS)
         if: runner.os == 'macOS'
-        working-directory: packages/apps/desktop/rune
+        working-directory: packages/apps/cross/rune
         shell: bash
         run: ./scripts/package-app.sh ${{ matrix.target }}
 
       - name: Build release executable (Windows)
         if: runner.os == 'Windows'
-        working-directory: packages/apps/desktop/rune
+        working-directory: packages/apps/cross/rune
         shell: bash
         run: |
           cargo build --release --locked --target ${{ matrix.target }}
@@ -106,7 +106,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist-rune
-          target_dir="$(cd packages/apps/desktop/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
+          target_dir="$(cd packages/apps/cross/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
           cp "$target_dir/${{ matrix.target }}/release/github-companion.exe" "dist-rune/github-companion-${{ matrix.target }}.exe"
           cd dist-rune && sha256sum "github-companion-${{ matrix.target }}.exe" > "github-companion-${{ matrix.target }}.exe.sha256"
 
@@ -116,8 +116,8 @@ jobs:
         with:
           name: github-companion-${{ matrix.target }}
           path: |
-            packages/apps/desktop/rune/target/dist/github-companion-${{ matrix.target }}.dmg
-            packages/apps/desktop/rune/target/dist/github-companion-${{ matrix.target }}.dmg.sha256
+            packages/apps/cross/rune/target/dist/github-companion-${{ matrix.target }}.dmg
+            packages/apps/cross/rune/target/dist/github-companion-${{ matrix.target }}.dmg.sha256
           if-no-files-found: error
           retention-days: 7
 

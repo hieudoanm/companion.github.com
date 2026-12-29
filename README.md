@@ -22,8 +22,8 @@
   persisted enable/disable toggle on `github.com`, `github.io`, and
   `githubusercontent.com` tabs — there is no toolbar popup. Ships as MV3
   (Chrome/Edge/Firefox ≥ 109) and MV2 (Firefox legacy).
-- **Desktop apps** (`packages/apps/desktop/tauri`, `packages/apps/desktop/rune`)
-  — local-first repository dashboard, pull/issue/action/artifact/release views,
+- **Desktop apps** (`packages/apps/desktop/tauri`, `packages/apps/cross/rune`) —
+  local-first repository dashboard, pull/issue/action/artifact/release views,
   GitHub Wrapped, and a following directory, available as a Next.js/Tauri shell
   and as a native Rust/Rune app.
 
@@ -92,11 +92,11 @@ Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 
 Desktop apps live in `packages/apps/desktop/tauri` (repository dashboard,
 pulls/issues/actions/artifacts/releases, GitHub Wrapped, following directory)
-and `packages/apps/desktop/rune` (the same surfaces as a native Rust/Rune app).
+and `packages/apps/cross/rune` (the same surfaces as a native Rust/Rune app).
 Run the Tauri app with `pnpm --filter @github-companion/desktop-tauri dev` or in
 its desktop shell with
 `pnpm --filter @github-companion/desktop-tauri tauri:dev`; run the native app
-with `cd packages/apps/desktop/rune && cargo run`. The installed apps coexist as
+with `cd packages/apps/cross/rune && cargo run`. The installed apps coexist as
 `GitHub Companion.app` (Rune) and `GitHub Companion (Tauri).app`.
 
 ## Validation
