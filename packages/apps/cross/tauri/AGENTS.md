@@ -1,4 +1,4 @@
-# AGENTS.md — packages/apps/desktop/tauri
+# AGENTS.md — packages/apps/cross/tauri
 
 GitHub Companion desktop apps: Next.js 16 + React 19 + Tailwind CSS 4 + daisyUI
 5 static export, packaged with Tauri 2. Migrated from the former

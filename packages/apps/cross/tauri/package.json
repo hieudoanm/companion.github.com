@@ -1,9 +1,9 @@
 {
-  "name": "@github-companion/desktop-tauri",
+  "name": "@github-companion/tauri",
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "GitHub Companion desktop apps — Next.js static export packaged with Tauri",
+  "description": "GitHub Companion desktop apps \u2014 Next.js static export packaged with Tauri",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

@@ -261,7 +261,7 @@ importers:
         specifier: 2.11.18
         version: 2.11.18
 
-  packages/apps/desktop/tauri:
+  packages/apps/cross/tauri:
     dependencies:
       html-to-image:
         specifier: 2.3.76

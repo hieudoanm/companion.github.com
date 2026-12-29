@@ -1,6 +1,6 @@
 [workspace]
 members = ["crates/github-core", "crates/github-cron", "crates/github-cli"]
-exclude = ["packages/apps/desktop/tauri/src-tauri", "packages/apps/cross/rune"]
+exclude = ["packages/apps/cross/tauri/src-tauri", "packages/apps/cross/rune"]
 resolver = "3"
 
 [workspace.package]

@@ -7,8 +7,8 @@ on:
   push:
     branches: ['master']
     paths:
-      - 'packages/apps/desktop/tauri/**'
-      - '.github/workflows/ci-desktop-tauri.yaml'
+      - 'packages/apps/cross/tauri/**'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -17,8 +17,8 @@ on:
       - 'scripts/**'
   pull_request:
     paths:
-      - 'packages/apps/desktop/tauri/**'
-      - '.github/workflows/ci-desktop-tauri.yaml'
+      - 'packages/apps/cross/tauri/**'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -29,7 +29,7 @@ on:
 
 concurrency:
   group:
-    ci-desktop-tauri-${{ github.workflow }}-${{ github.event.pull_request.number
+    ci-cross-tauri-${{ github.workflow }}-${{ github.event.pull_request.number
     || github.ref }}
   cancel-in-progress: true
 
@@ -50,26 +50,26 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm typecheck
 
       - name: Lint
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm lint
 
       - name: Test with coverage
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm test:coverage
 
       - name: Build web export
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm build
 
       - name: Upload web export artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: desktop-web-export
-          path: packages/apps/desktop/tauri/out
+          path: packages/apps/cross/tauri/out
           if-no-files-found: error
           retention-days: 7
 
@@ -78,7 +78,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/apps/desktop/tauri/src-tauri
+        working-directory: packages/apps/cross/tauri/src-tauri
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -129,7 +129,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Package GitHub Companion.app + DMG
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: ./scripts/package-dmg.sh
 
       - name: Upload artifact
@@ -137,7 +137,7 @@ jobs:
         with:
           name: github-companion-tauri-macos-arm64
           path: |
-            packages/apps/desktop/tauri/src-tauri/target/dist/github-companion-tauri-macos-arm64.dmg
-            packages/apps/desktop/tauri/src-tauri/target/dist/github-companion-tauri-macos-arm64.dmg.sha256
+            packages/apps/cross/tauri/src-tauri/target/dist/github-companion-tauri-macos-arm64.dmg
+            packages/apps/cross/tauri/src-tauri/target/dist/github-companion-tauri-macos-arm64.dmg.sha256
           if-no-files-found: error
           retention-days: 7

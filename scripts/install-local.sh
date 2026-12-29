@@ -44,7 +44,7 @@ Usage: install-local.sh [--chrome|--firefox|--legacy|--desktop-rune|--desktop-ta
                GitHub Companion.app
   --desktop-tauri
                Build the Tauri app
-               (packages/apps/desktop/tauri) and install
+               (packages/apps/cross/tauri) and install
                GitHub Companion (Tauri).app
   --all        Build and install both --chrome and --firefox
 
@@ -163,7 +163,7 @@ install_desktop_rune() {
 
 # --- Desktop app (Tauri) ------------------------------------------------------
 install_desktop_tauri() {
-  local tauri_dir="$REPO_ROOT/packages/apps/desktop/tauri"
+  local tauri_dir="$REPO_ROOT/packages/apps/cross/tauri"
   [ -f "$tauri_dir/scripts/install-local.sh" ] ||
     die "Tauri installer not found: $tauri_dir/scripts/install-local.sh"
   bash "$tauri_dir/scripts/install-local.sh"

@@ -4,8 +4,8 @@ Two desktop implementations of the GitHub Companion dashboards (repositories,
 pull requests, issues, Actions, artifacts, releases, Wrapped, categorized
 following directory):
 
-- `tauri/` (`@github-companion/desktop-tauri`) — Next.js 16 + React 19 +
-  Tailwind CSS 4 + daisyUI 5 static export packaged with Tauri 2
+- `tauri/` (`@github-companion/tauri`) — Next.js 16 + React 19 + Tailwind CSS
+  4 + daisyUI 5 static export packaged with Tauri 2
   (`github-companion-desktop`).
 - `rune/` (`github-companion-rune`) — native Rust/Rune implementation, no
   webview; synchronous GitHub REST/GraphQL client (`ureq`) with

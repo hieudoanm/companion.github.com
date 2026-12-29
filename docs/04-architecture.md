@@ -70,7 +70,7 @@ click anywhere ──► typescript/src/content/index.ts (capture phase)
 
 ## Desktop apps
 
-`packages/apps/desktop/tauri` packages the former landing `/apps` routes as a
+`packages/apps/cross/tauri` packages the former landing `/apps` routes as a
 standalone Next.js static export plus a thin Tauri 2 shell. The frontend calls
 the GitHub REST/GraphQL APIs directly from the webview; tokens remain in the
 app's local storage. The Rust shell separates application construction from the
