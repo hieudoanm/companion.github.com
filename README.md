@@ -43,29 +43,6 @@ More desktop screens:
 [Wrapped story](packages/apps/cross/tauri/screenshots/08-wrapped-story.png) and
 [Following](packages/apps/cross/tauri/screenshots/09-following.png).
 
-## Repository layout
-
-```text
-companion.github.com/
-├── packages/
-│   ├── extensions/
-│   │   └── browsers/   # @github-companion/browser workspace
-│   │       ├── typescript/  # webpack extension (MV2 + MV3)
-│   │       └── swift/       # Safari wrapper
-│   ├── apps/
-│   │   └── desktop/
-│   │       ├── tauri/  # @github-companion/tauri — Next.js + Tauri apps
-│   │       └── rune/   # github-companion — native Rust/Rune desktop app
-│   └── landing/        # @github-companion/landing — Next.js static site (Pages)
-├── crates/
-│   ├── github-core/     # GitHub API client, models and generators
-│   ├── github-cron/     # POSIX cron per GitHub Actions conventions (no deps)
-│   └── github-cli/      # `github` binary — dashboard TUI and repo generators
-├── scripts/            # install.sh / install-local.sh for the extension
-├── assets/             # branding, demo media + svg-to-png/sync-assets scripts
-└── docs/               # product & technical docs
-```
-
 ## Getting started
 
 ```bash
@@ -97,14 +74,6 @@ Run the Tauri app with `pnpm --filter @github-companion/tauri dev` or in its
 desktop shell with `pnpm --filter @github-companion/tauri tauri:dev`; run the
 native app with `cd packages/apps/cross/rune && cargo run`. The installed apps
 coexist as `GitHub Companion.app` (Rune) and `GitHub Companion (Tauri).app`.
-
-## Validation
-
-```bash
-pnpm typecheck && pnpm lint && pnpm test && pnpm build
-```
-
-Per-package conventions live in each package's `AGENTS.md`.
 
 ## License
 
