@@ -25,7 +25,7 @@
 
 ## Package
 
-`packages/extensions/browsers` — `@github-companion/browser` workspace. The
+`packages/extensions/browsers` — `@companion.github.com/browser` workspace. The
 TypeScript extension lives in `typescript/`; the Swift/Xcode Safari wrapper
 lives in `swift/` and consumes only the generated MV3 artifact.
 

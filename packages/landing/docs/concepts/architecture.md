@@ -11,14 +11,14 @@ workspace alongside it. Everything is local-first: the extension and apps call
 
 ## Repository layout
 
-| Path                           | Contents                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------- |
-| `packages/extensions/browsers` | `@github-companion/browser` — TypeScript extension + Swift Safari wrapper |
-| `packages/landing`             | `@github-companion/landing` — Next.js 16 static export → GitHub Pages     |
-| `crates/github-core`           | GitHub API client (REST + GraphQL), models, doc templates                 |
-| `crates/github-cli`            | `github` binary: dashboard TUI, repos, pulls, merge, docs, languages      |
-| `scripts/`                     | `install.sh` / `install-local.sh` release and local installers            |
-| `assets/`                      | Branding SVG sources                                                      |
+| Path                           | Contents                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `packages/extensions/browsers` | `@companion.github.com/browser` — TypeScript extension + Swift Safari wrapper |
+| `packages/landing`             | `@companion.github.com/landing` — Next.js 16 static export → GitHub Pages     |
+| `crates/github-core`           | GitHub API client (REST + GraphQL), models, doc templates                     |
+| `crates/github-cli`            | `github` binary: dashboard TUI, repos, pulls, merge, docs, languages          |
+| `scripts/`                     | `install.sh` / `install-local.sh` release and local installers                |
+| `assets/`                      | Branding SVG sources                                                          |
 
 ## Extension pipeline
 

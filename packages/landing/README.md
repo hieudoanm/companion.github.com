@@ -1,4 +1,4 @@
-# @github-companion/landing
+# @companion.github.com/landing
 
 Static landing site for
 [github.com](https://hieudoanm.github.io/companion.github.com/) — promotes the

@@ -1,14 +1,14 @@
 # AGENTS.md — packages/extensions/browsers
 
-Scope: the `@github-companion/browser` extension, shipped to users as **GitHub
-Companion**. Two jobs: intercept clicks on GitHub links from **external sites**
-and open them in a new tab (on github.com itself, links navigate normally); and
-on `github.com/<owner>/<repo>` pages inject a repositories link + CI status
-badge next to the Public/Private badge. Profile `?tab=repositories` lists get a
-per-repo CI pill after each repo-name link (same API + `storage.local` cache,
-re-scans on Turbo navigations and DOM mutations). Ships as **two variants**: MV3
-(`typescript/dist/v3`, Chrome/Edge/Firefox ≥ 109) and MV2 (`typescript/dist/v2`,
-Firefox legacy / older Chrome).
+Scope: the `@companion.github.com/browser` extension, shipped to users as
+**GitHub Companion**. Two jobs: intercept clicks on GitHub links from **external
+sites** and open them in a new tab (on github.com itself, links navigate
+normally); and on `github.com/<owner>/<repo>` pages inject a repositories link +
+CI status badge next to the Public/Private badge. Profile `?tab=repositories`
+lists get a per-repo CI pill after each repo-name link (same API +
+`storage.local` cache, re-scans on Turbo navigations and DOM mutations). Ships
+as **two variants**: MV3 (`typescript/dist/v3`, Chrome/Edge/Firefox ≥ 109) and
+MV2 (`typescript/dist/v2`, Firefox legacy / older Chrome).
 
 ## Structure
 
@@ -71,7 +71,7 @@ Validate the Firefox/legacy manifest directly after a build:
 ## Conventions
 
 - User-visible extension naming is exactly **GitHub Companion**. Package and
-  artifact identifiers stay `github-companion`/`@github-companion/browser`.
+  artifact identifiers stay `github-companion`/`@companion.github.com/browser`.
 - TypeScript only; webpack emits per-variant bundles into `typescript/dist/`.
 - Use the `@/` import alias for `src/` modules rather than relative parent
   imports; the alias is configured in `typescript/tsconfig.json`, webpack, and

@@ -10,18 +10,18 @@ badge.
 
 ## Structure
 
-- `packages/extensions/browsers` — `@github-companion/browser` workspace:
+- `packages/extensions/browsers` — `@companion.github.com/browser` workspace:
   `typescript/` holds the dual MV2/MV3 webpack extension and `swift/` holds the
   Safari wrapper. See its `AGENTS.md`.
-- `packages/apps/cross/tauri` — `@github-companion/tauri`, Next.js static
+- `packages/apps/cross/tauri` — `@companion.github.com/tauri`, Next.js static
   export + Tauri desktop shell for
   dashboard/pulls/issues/actions/artifacts/releases, Wrapped, and following
   apps. See its `AGENTS.md`.
 - `packages/apps/cross/rune` — native Rust/Rune desktop implementation of the
   same dashboard/pulls/issues/actions/artifacts/releases, Wrapped, and following
   surfaces; standalone crate with its own lockfile. See its `AGENTS.md`.
-- `packages/landing` — `@github-companion/landing`, Next.js static export under
-  `basePath: /companion.github.com`, deployed to GitHub Pages. See its
+- `packages/landing` — `@companion.github.com/landing`, Next.js static export
+  under `basePath: /companion.github.com`, deployed to GitHub Pages. See its
   `AGENTS.md`.
 - `scripts/` — `install.sh` (release artifacts) + `install-local.sh` (local
   build).
@@ -45,10 +45,10 @@ badge.
 ```bash
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
-pnpm --filter @github-companion/browser package   # dist + zip/xpi/crx artifacts
+pnpm --filter @companion.github.com/browser package   # dist + zip/xpi/crx artifacts
 cargo build --workspace && cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p github-cli -- dashboard             # TUI
-pnpm --filter @github-companion/tauri test:coverage
+pnpm --filter @companion.github.com/tauri test:coverage
 cd packages/apps/cross/rune && cargo test      # native Rune app
 ```
 
@@ -77,8 +77,8 @@ clean; `web-ext lint` clean on
 `packages/extensions/browsers/typescript/dist/v2`;
 `make -C packages/extensions/browsers package` produces all artifacts. The Tauri
 desktop app additionally requires
-`pnpm --filter @github-companion/tauri test:coverage` (80% thresholds) and, in
-its `src-tauri` directory,
+`pnpm --filter @companion.github.com/tauri test:coverage` (80% thresholds) and,
+in its `src-tauri` directory,
 `cargo llvm-cov --lib --summary-only --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80`
 (entry point excluded; testable shell at 80%+). The Rune app additionally
 requires `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`,

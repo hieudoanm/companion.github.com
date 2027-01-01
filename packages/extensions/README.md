@@ -1,7 +1,7 @@
 # packages/extensions — GitHub Companion browser extension
 
-`@github-companion/browser` — browser extension that makes github.com nicer to
-use. TypeScript, webpack dual build, vitest. See `browsers/AGENTS.md` for
+`@companion.github.com/browser` — browser extension that makes github.com nicer
+to use. TypeScript, webpack dual build, vitest. See `browsers/AGENTS.md` for
 details.
 
 ## Features

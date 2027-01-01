@@ -64,15 +64,15 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                        | Purpose                                                             |
-| ------------------------------ | ------------------------------------------------------------------- |
-| `packages/extensions/browsers` | `@github-companion/browser` — TypeScript extension + Safari wrapper |
-| `packages/apps/cross/tauri`    | `@github-companion/tauri` — Next.js + Tauri apps                    |
-| `packages/apps/cross/rune`     | Native Rust/Rune desktop app                                        |
-| `packages/landing`             | `@github-companion/landing` — static marketing/downloads site       |
-| `assets/`                      | Branding SVG sources + sync scripts                                 |
-| `scripts/`                     | `install.sh` / `install-local.sh`                                   |
-| `.github/workflows/`           | Browser/CLI/landing/desktop checks + release automation             |
+| Surface                        | Purpose                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| `packages/extensions/browsers` | `@companion.github.com/browser` — TypeScript extension + Safari wrapper |
+| `packages/apps/cross/tauri`    | `@companion.github.com/tauri` — Next.js + Tauri apps                    |
+| `packages/apps/cross/rune`     | Native Rust/Rune desktop app                                            |
+| `packages/landing`             | `@companion.github.com/landing` — static marketing/downloads site       |
+| `assets/`                      | Branding SVG sources + sync scripts                                     |
+| `scripts/`                     | `install.sh` / `install-local.sh`                                       |
+| `.github/workflows/`           | Browser/CLI/landing/desktop checks + release automation                 |
 
 ## 7. Technical architecture
 

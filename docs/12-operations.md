@@ -21,7 +21,7 @@ See the package `AGENTS.md` for detailed conventions.
 ```bash
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
-pnpm --filter @github-companion/browser package   # dist + zip/xpi/crx
+pnpm --filter @companion.github.com/browser package   # dist + zip/xpi/crx
 cd packages/extensions/browsers/typescript && pnpm exec web-ext lint --source-dir dist/v2
 ```
 

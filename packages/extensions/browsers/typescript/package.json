@@ -1,5 +1,5 @@
 {
-  "name": "@github-companion/browser",
+  "name": "@companion.github.com/browser",
   "version": "0.0.1",
   "private": true,
   "description": "GitHub Companion browser extension — open GitHub links in a new tab and add repository CI tools.",

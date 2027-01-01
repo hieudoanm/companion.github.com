@@ -47,8 +47,8 @@ More desktop screens:
 
 ```bash
 pnpm install
-pnpm --filter @github-companion/browser build     # extension → typescript/dist/v2 + dist/v3
-pnpm --filter @github-companion/browser package   # + download/github-companion-v*.{zip,xpi,crx}
+pnpm --filter @companion.github.com/browser build     # extension → typescript/dist/v2 + dist/v3
+pnpm --filter @companion.github.com/browser package   # + download/github-companion-v*.{zip,xpi,crx}
 ```
 
 Install from a release instead:
@@ -70,10 +70,11 @@ Site: <https://hieudoanm.github.io/companion.github.com/> — product page +
 Desktop apps live in `packages/apps/cross/tauri` (repository dashboard,
 pulls/issues/actions/artifacts/releases, GitHub Wrapped, following directory)
 and `packages/apps/cross/rune` (the same surfaces as a native Rust/Rune app).
-Run the Tauri app with `pnpm --filter @github-companion/tauri dev` or in its
-desktop shell with `pnpm --filter @github-companion/tauri tauri:dev`; run the
-native app with `cd packages/apps/cross/rune && cargo run`. The installed apps
-coexist as `GitHub Companion.app` (Rune) and `GitHub Companion (Tauri).app`.
+Run the Tauri app with `pnpm --filter @companion.github.com/tauri dev` or in its
+desktop shell with `pnpm --filter @companion.github.com/tauri tauri:dev`; run
+the native app with `cd packages/apps/cross/rune && cargo run`. The installed
+apps coexist as `GitHub Companion.app` (Rune) and
+`GitHub Companion (Tauri).app`.
 
 ## License
 
